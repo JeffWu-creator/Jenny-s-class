@@ -39,18 +39,13 @@
   .letter-font{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","PingFang TC",sans-serif}
 
   /* top bar */
-  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
   .hello{font-size:clamp(24px,5vw,36px);font-weight:900;letter-spacing:.02em;margin:0;flex:1 1 auto}
   .hello .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 80%}
   @keyframes wave{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}25%{transform:rotate(-8deg)}40%{transform:rotate(14deg)}}
   .pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:2px solid var(--line);
     border-radius:999px;padding:8px 16px;font-weight:800;font-size:18px;box-shadow:var(--shadow)}
   .pill .star-ico{font-size:22px}
-  .rate-btn{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:2px solid var(--line);
-    border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;box-shadow:var(--shadow);
-    transition:transform .15s,border-color .15s}
-  .rate-btn:hover{transform:translateY(-1px)}
-  .rate-btn[aria-pressed="true"]{border-color:var(--grape);color:var(--grape)}
   .icon-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--card);
     font-size:24px;box-shadow:var(--shadow);display:grid;place-items:center}
   .progress-row{display:flex;align-items:center;gap:12px;margin:2px 2px 20px;color:var(--muted);font-weight:700;font-size:15px}
@@ -131,7 +126,6 @@
   .opt .opt-letter{font-size:clamp(46px,11vw,64px);font-weight:900;line-height:1.05}
   .opt .opt-emoji{font-size:clamp(52px,12vw,72px);line-height:1.15}
   .opt .opt-word{font-size:clamp(19px,4.6vw,24px);font-weight:900;letter-spacing:.03em}
-  .opt .opt-guide{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.25}
   .opt.correct{border-color:var(--green);background:var(--green-bg);animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
   .opt.correct::after{content:"⭐";position:absolute;top:-18px;right:-8px;font-size:38px;animation:spin-in .6s ease}
   .opt.wrong{border-color:transparent;background:var(--wrong-bg);opacity:.45;animation:shake .45s ease}
@@ -156,7 +150,6 @@
   .memory-card .card-letter{font-size:clamp(46px,10vw,62px);font-weight:900;line-height:1.05}
   .memory-card .card-emoji{font-size:clamp(46px,10vw,60px);line-height:1.15}
   .memory-card .card-word{font-size:17px;font-weight:900;letter-spacing:.03em}
-  .memory-card .card-guide{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
   .memory-card.face-up{background:var(--card);animation:flip-in .35s ease}
   .memory-card.matched{border-color:var(--green);background:var(--green-bg);cursor:default}
   .memory-card.matched::after{content:"✓";position:absolute;top:4px;right:10px;color:var(--green);
@@ -195,14 +188,13 @@
   .hidden{display:none !important}
 
   /* alphabet */
-  .alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:11px}
-  .alpha-card{border:3px solid var(--line);background:var(--card);border-radius:20px;padding:12px 5px 10px;
+  .alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:11px}
+  .alpha-card{border:3px solid var(--line);background:var(--card);border-radius:20px;padding:12px 4px 10px;
     text-align:center;transition:transform .15s,border-color .15s,background .15s;position:relative}
   .alpha-card:hover{transform:translateY(-3px)}
   .alpha-card .a-letter{font-size:34px;font-weight:900;line-height:1.1;display:block}
   .alpha-card .a-emoji{font-size:30px;line-height:1.25;display:block}
-  .alpha-card .a-word{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:.02em;display:block}
-  .alpha-card .a-guide{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.25;display:block;margin-top:2px}
+  .alpha-card .a-word{font-size:14.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;display:block}
   .alpha-card .a-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
   .alpha-card .a-dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
   .alpha-card .a-dot.on{background:var(--coral)}
@@ -238,13 +230,12 @@
     .topbar{gap:8px}
     .hello{font-size:23px}
     .pill{padding:6px 12px;font-size:16px}
-    .rate-btn{padding:6px 11px;font-size:14px}
     .icon-btn{width:46px;height:46px;font-size:20px}
     .weeks{grid-template-columns:repeat(2,1fr);gap:8px}
-    .alpha-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+    .alpha-grid{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
     .stage{padding:22px 14px 20px}
     .opt{min-height:104px}
-    .options.memory-grid,.options.order-grid{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:9px}
+    .options.memory-grid,.options.order-grid{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:9px}
     .memory-card{min-height:96px;border-radius:18px}
     .memory-card .card-back{font-size:40px}
     .memory-card .card-word{font-size:14.5px}
@@ -262,7 +253,6 @@
 
   <div class="topbar">
     <h1 class="hello"><span class="wave" aria-hidden="true">👋</span> 一起來找字母！</h1>
-    <button class="rate-btn" id="rateToggle" type="button" aria-pressed="false" aria-label="切換語音速度" title="切換語音速度">🐢 慢速</button>
     <span class="pill" aria-label="星星數量"><span class="star-ico" aria-hidden="true">⭐</span><span id="starCount">0</span></span>
     <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="聲音開關" title="聲音開關">🔊</button>
   </div>
@@ -340,7 +330,6 @@
       <li>新進度：每週學 5 個字母（第 5 週 6 個），5 週學完 26 個字母；每個字母有 3 個單字，每週再加一個主題單字（顏色、數字、動物、身體、食物）。</li>
       <li>配合每週兩次、每次 30 分鐘：第 1 次教本週字母，玩聽音、配對、選圖片；第 2 次複習，玩翻牌、排排看、主題單字，最後用「本週挑戰」10 題收尾。</li>
       <li>答錯不會扣分，只會提示再試一次；答對得星星，字母會在字母表變綠色。挑戰成績算「第一次就答對」的題數。</li>
-      <li>右上角「🐢 慢速 / 🦥 更慢」可依孩子聽力調整朗讀速度；單字下方附有方便家長陪讀的音譯與音標提示。</li>
       <li>星星和學會的字母存在這台裝置的瀏覽器裡，換裝置不會同步；清除瀏覽器資料也會一起清掉。舊版進度會自動沿用。</li>
       <li>這是單一 HTML 檔、沒有外部圖片和音檔，之後可以放上 GitHub Pages 用網址開啟。公開頁面不要放孩子的姓名和照片。</li>
     </ul>
@@ -354,61 +343,44 @@
 (function(){
   "use strict";
 
-  /* 每個字母 3 個單字：[單字, emoji, 陪讀音譯＋音標] */
+  /* 每個字母 3 個單字：第一個是主單字（字母介紹用） */
   var LETTERS = [
-    {u:"A",sound:"ah",  words:[["apple","🍎","艾波 [ˈæp.əl]"],["ant","🐜","安特 [ænt]"],["alligator","🐊","艾利蓋特 [ˈæl.ə.ɡeɪ.tɚ]"]]},
-    {u:"B",sound:"buh", words:[["ball","⚽","波爾 [bɔːl]"],["bear","🐻","貝爾 [ber]"],["banana","🍌","巴娜娜 [bəˈnæn.ə]"]]},
-    {u:"C",sound:"kuh", words:[["cat","🐱","凱特 [kæt]"],["cake","🍰","給克 [keɪk]"],["cow","🐄","考 [kaʊ]"]]},
-    {u:"D",sound:"duh", words:[["dog","🐶","道格 [dɔːɡ]"],["duck","🦆","達克 [dʌk]"],["dinosaur","🦕","戴諾索 [ˈdaɪ.nə.sɔːr]"]]},
-    {u:"E",sound:"eh",  words:[["egg","🥚","艾格 [eɡ]"],["elephant","🐘","艾勒芬特 [ˈel.ə.fənt]"],["ear","👂","伊爾 [ɪr]"]]},
-    {u:"F",sound:"fff", words:[["fish","🐟","費許 [fɪʃ]"],["frog","🐸","弗拉格 [frɑːɡ]"],["flower","🌸","佛勞爾 [ˈflaʊ.ɚ]"]]},
-    {u:"G",sound:"guh", words:[["goat","🐐","溝特 [ɡoʊt]"],["grapes","🍇","葛瑞普斯 [ɡreɪps]"],["guitar","🎸","吉塔 [ɡɪˈtɑːr]"]]},
-    {u:"H",sound:"huh", words:[["hat","🎩","海特 [hæt]"],["horse","🐴","豪斯 [hɔːrs]"],["house","🏠","豪斯 [haʊs]"]]},
-    {u:"I",sound:"ih",  words:[["insect","🐞","因賽克特 [ˈɪn.sekt]"],["igloo","🧊","伊格魯 [ˈɪɡ.luː]"],["ice cream","🍦","艾斯克林 [ˈaɪs ˌkriːm]"]]},
-    {u:"J",sound:"juh", words:[["jam","🍓","詹姆 [dʒæm]"],["juice","🧃","橘斯 [dʒuːs]"],["jump","🤸","詹普 [dʒʌmp]"]]},
-    {u:"K",sound:"kuh", words:[["kite","🪁","凱特 [kaɪt]"],["kangaroo","🦘","肯格魯 [ˌkæŋ.ɡəˈruː]"],["key","🔑","奇 [kiː]"]]},
-    {u:"L",sound:"lll", words:[["lion","🦁","萊恩 [ˈlaɪ.ən]"],["lemon","🍋","雷蒙 [ˈlem.ən]"],["leaf","🍃","立夫 [liːf]"]]},
-    {u:"M",sound:"mmm", words:[["monkey","🐵","滿奇 [ˈmʌŋ.ki]"],["milk","🥛","米爾克 [mɪlk]"],["moon","🌙","姆恩 [muːn]"]]},
-    {u:"N",sound:"nnn", words:[["nose","👃","諾斯 [noʊz]"],["nut","🥜","納特 [nʌt]"],["net","🥅","奈特 [net]"]]},
-    {u:"O",sound:"oh",  words:[["octopus","🐙","歐克特帕斯 [ˈɑːk.tə.pəs]"],["orange","🍊","歐林吉 [ˈɔːr.ɪndʒ]"],["owl","🦉","奧爾 [aʊl]"]]},
-    {u:"P",sound:"puh", words:[["pig","🐷","皮格 [pɪɡ]"],["pizza","🍕","披薩 [ˈpiːt.sə]"],["panda","🐼","潘達 [ˈpæn.də]"]]},
-    {u:"Q",sound:"kwuh",words:[["queen","👸","昆恩 [kwiːn]"],["quilt","🛏️","葵爾特 [kwɪlt]"],["quiet","🤫","快艾特 [ˈkwaɪ.ət]"]]},
-    {u:"R",sound:"rrr", words:[["rabbit","🐰","瑞比特 [ˈræb.ɪt]"],["rain","🌧️","瑞恩 [reɪn]"],["robot","🤖","柔伯特 [ˈroʊ.bɑːt]"]]},
-    {u:"S",sound:"sss", words:[["sun","☀️","桑 [sʌn]"],["snake","🐍","斯內克 [sneɪk]"],["star","⭐","斯塔 [stɑːr]"]]},
-    {u:"T",sound:"tuh", words:[["tiger","🐯","泰格 [ˈtaɪ.ɡɚ]"],["tree","🌳","吹 [triː]"],["turtle","🐢","特特爾 [ˈtɝː.təl]"]]},
-    {u:"U",sound:"uh",  words:[["umbrella","☂️","安布瑞拉 [ʌmˈbrel.ə]"],["up","⬆️","阿普 [ʌp]"],["uncle","👨","安寇 [ˈʌŋ.kəl]"]]},
-    {u:"V",sound:"vvv", words:[["van","🚐","凡 [væn]"],["violin","🎻","外爾林 [ˌvaɪ.əˈlɪn]"],["vest","🦺","威斯特 [vest]"]]},
-    {u:"W",sound:"wuh", words:[["whale","🐳","威爾 [weɪl]"],["wolf","🐺","伍爾夫 [wʊlf]"],["window","🪟","溫朵 [ˈwɪn.doʊ]"]]},
-    {u:"X",sound:"ks",tail:true,words:[["box","📦","巴克思 [bɑːks]"],["fox","🦊","發克思 [fɑːks]"],["six","6️⃣","思克思 [sɪks]"]]},
-    {u:"Y",sound:"yuh", words:[["yo-yo","🪀","優優 [ˈjoʊ.joʊ]"],["yellow","🟨","葉婁 [ˈjel.oʊ]"],["yogurt","🥛","優格特 [ˈjoʊ.ɡɚt]"]]},
-    {u:"Z",sound:"zzz", words:[["zebra","🦓","茲布拉 [ˈziː.brə]"],["zoo","🦁","租 [zuː]"],["zero","0️⃣","茲柔 [ˈzɪr.oʊ]"]]}
+    {u:"A", words:[["apple","🍎"],["ant","🐜"],["alligator","🐊"]]},
+    {u:"B", words:[["ball","⚽"],["bear","🐻"],["banana","🍌"]]},
+    {u:"C", words:[["cat","🐱"],["cake","🍰"],["cow","🐄"]]},
+    {u:"D", words:[["dog","🐶"],["duck","🦆"],["dinosaur","🦕"]]},
+    {u:"E", words:[["egg","🥚"],["elephant","🐘"],["ear","👂"]]},
+    {u:"F", words:[["fish","🐟"],["frog","🐸"],["flower","🌸"]]},
+    {u:"G", words:[["goat","🐐"],["grapes","🍇"],["guitar","🎸"]]},
+    {u:"H", words:[["hat","🎩"],["horse","🐴"],["house","🏠"]]},
+    {u:"I", words:[["insect","🐞"],["igloo","🧊"],["ice cream","🍦"]]},
+    {u:"J", words:[["jam","🍓"],["juice","🧃"],["jump","🤸"]]},
+    {u:"K", words:[["kite","🪁"],["kangaroo","🦘"],["key","🔑"]]},
+    {u:"L", words:[["lion","🦁"],["lemon","🍋"],["leaf","🍃"]]},
+    {u:"M", words:[["monkey","🐵"],["milk","🥛"],["moon","🌙"]]},
+    {u:"N", words:[["nose","👃"],["nut","🥜"],["net","🥅"]]},
+    {u:"O", words:[["octopus","🐙"],["orange","🍊"],["owl","🦉"]]},
+    {u:"P", words:[["pig","🐷"],["pizza","🍕"],["panda","🐼"]]},
+    {u:"Q", words:[["queen","👸"],["quilt","🛏️"],["quiet","🤫"]]},
+    {u:"R", words:[["rabbit","🐰"],["rain","🌧️"],["robot","🤖"]]},
+    {u:"S", words:[["sun","☀️"],["snake","🐍"],["star","⭐"]]},
+    {u:"T", words:[["tiger","🐯"],["tree","🌳"],["turtle","🐢"]]},
+    {u:"U", words:[["umbrella","☂️"],["up","⬆️"],["uncle","👨"]]},
+    {u:"V", words:[["van","🚐"],["violin","🎻"],["vest","🦺"]]},
+    {u:"W", words:[["whale","🐳"],["wolf","🐺"],["window","🪟"]]},
+    {u:"X", tail:true, words:[["box","📦"],["fox","🦊"],["six","6️⃣"]]},
+    {u:"Y", words:[["yo-yo","🪀"],["yellow","🟨"],["yogurt","🥛"]]},
+    {u:"Z", words:[["zebra","🦓"],["zoo","🦁"],["zero","0️⃣"]]}
   ];
-
-  /* 每週主題單字：[單字, emoji, 陪讀音譯＋音標] */
+  /* 每週主題單字（和週次對齊） */
   var THEMES = [
-    {name:"顏色", items:[
-      ["red","🔴","瑞德 [red]"],["blue","🔵","布魯 [bluː]"],["yellow","🟡","葉婁 [ˈjel.oʊ]"],
-      ["green","🟢","格林 [ɡriːn]"],["pink","🩷","平克 [pɪŋk]"]
-    ]},
-    {name:"數字", items:[
-      ["one","1️⃣","萬 [wʌn]"],["two","2️⃣","吐 [tuː]"],["three","3️⃣","思吹 [θriː]"],
-      ["four","4️⃣","佛爾 [fɔːr]"],["five","5️⃣","發伊夫 [faɪv]"],["six","6️⃣","思克思 [sɪks]"],
-      ["seven","7️⃣","賽文 [ˈsev.ən]"],["eight","8️⃣","艾特 [eɪt]"],["nine","9️⃣","奈恩 [naɪn]"],["ten","🔟","田 [ten]"]
-    ]},
-    {name:"動物", items:[
-      ["cat","🐱","凱特 [kæt]"],["dog","🐶","道格 [dɔːɡ]"],["bird","🐦","伯德 [bɝːd]"],
-      ["fish","🐟","費許 [fɪʃ]"],["rabbit","🐰","瑞比特 [ˈræb.ɪt]"]
-    ]},
-    {name:"身體", items:[
-      ["head","🙂","海德 [hed]"],["eyes","👀","艾茲 [aɪz]"],["nose","👃","諾斯 [noʊz]"],
-      ["mouth","👄","毛斯 [maʊθ]"],["hand","✋","漢德 [hænd]"]
-    ]},
-    {name:"食物", items:[
-      ["apple","🍎","艾波 [ˈæp.əl]"],["banana","🍌","巴娜娜 [bəˈnæn.ə]"],["milk","🥛","米爾克 [mɪlk]"],
-      ["egg","🥚","艾格 [eɡ]"],["cake","🍰","給克 [keɪk]"]
-    ]}
+    {name:"顏色", items:[["red","🔴"],["blue","🔵"],["yellow","🟡"],["green","🟢"],["pink","🩷"]]},
+    {name:"數字", items:[["one","1️⃣"],["two","2️⃣"],["three","3️⃣"],["four","4️⃣"],["five","5️⃣"],
+                          ["six","6️⃣"],["seven","7️⃣"],["eight","8️⃣"],["nine","9️⃣"],["ten","🔟"]]},
+    {name:"動物", items:[["cat","🐱"],["dog","🐶"],["bird","🐦"],["fish","🐟"],["rabbit","🐰"]]},
+    {name:"身體", items:[["head","🙂"],["eyes","👀"],["nose","👃"],["mouth","👄"],["hand","✋"]]},
+    {name:"食物", items:[["apple","🍎"],["banana","🍌"],["milk","🥛"],["egg","🥚"],["cake","🍰"]]}
   ];
-
   var WEEKS = [
     {label:"第 1 週", letters:["A","B","C","D","E"]},
     {label:"第 2 週", letters:["F","G","H","I","J"]},
@@ -420,19 +392,19 @@
   var CHEERS = ["Great job!","Well done!","Excellent!","You did it!","Super!","Wonderful!"];
   var CHEERS_ZH = ["太棒了！","答對了！","好厲害！","你做到了！","超級棒！","太好了！"];
   var COLORS = ["#ff6b6b","#f59e0b","#12b5a5","#7c5cd6","#ef6fb0","#3b82f6","#2fbf71","#e05299"];
-  var STORE_KEY = "zi-mu-da-mou-xian-v1";
+  var STORE_KEY = "zi-mu-da-mou-xian-v1"; /* 沿用舊版儲存鍵，進度不消失 */
 
   var byLetter = {};
   LETTERS.forEach(function(l,i){
     l.lower = l.u.toLowerCase();
     l.color = COLORS[i % COLORS.length];
-    l.words = l.words.map(function(w){ return {word:w[0], emoji:w[1], guide:w[2]}; });
+    l.words = l.words.map(function(w){ return {word:w[0], emoji:w[1]}; });
     l.word = l.words[0].word;
     l.emoji = l.words[0].emoji;
     byLetter[l.u] = l;
   });
   THEMES.forEach(function(t){
-    t.items = t.items.map(function(w){ return {word:w[0], emoji:w[1], guide:w[2]}; });
+    t.items = t.items.map(function(w){ return {word:w[0], emoji:w[1]}; });
   });
 
   /* ---------- saved progress (this device only) ---------- */
@@ -448,86 +420,104 @@
     try{ localStorage.setItem(STORE_KEY, JSON.stringify({stars:stars, mastered:Object.keys(mastered)})); }catch(e){}
   }
 
-  /* ---------- speech (slow + clear American English en-US) ---------- */
-  var soundOn = true, extraSlow = false, enVoice = null;
-  var PREFERRED_US_VOICES = [
-    "Google US English",
-    "Samantha",
-    "Alex",
-    "Allison",
-    "Ava",
-    "Nicky",
-    "Aaron"
-  ];
-
-  function scoreUsVoice(v){
-    var lang = (v.lang || "").replace("_", "-").toLowerCase();
-    var name = v.name || "";
-    var score = 0;
-    if(lang === "en-us") score += 100;
-    else if(lang.indexOf("en-us") === 0) score += 80;
-    else if(lang.indexOf("en") === 0) score += 10;
-    else return -1;
-
-    for(var i=0;i<PREFERRED_US_VOICES.length;i++){
-      if(name.indexOf(PREFERRED_US_VOICES[i]) !== -1){
-        score += (50 - i * 5);
-        break;
-      }
-    }
-    if(/natural|enhanced|premium/i.test(name)) score += 20;
-    return score;
-  }
-
+  /* ---------- speech: natural American English ---------- */
+  var soundOn = true, enVoice = null;
+  /* 優先挑自然的美式聲音，其次任何 en-US，最後才退回其他英文聲音 */
+  var PREFERRED_VOICES = ["Google US English", "Samantha", "Microsoft Aria",
+                          "Microsoft Jenny", "Microsoft Zira"];
   function pickVoice(){
     if(!("speechSynthesis" in window)) return;
     var voices = window.speechSynthesis.getVoices() || [];
-    var best = null, bestScore = -1;
-    for(var i=0;i<voices.length;i++){
-      var s = scoreUsVoice(voices[i]);
-      if(s > bestScore){
-        bestScore = s;
-        best = voices[i];
+    enVoice = null;
+    function isUS(v){ return /^en[-_]US/i.test(v.lang || ""); }
+    function isEn(v){ return /^en/i.test(v.lang || ""); }
+    var i, j;
+    for(i=0;i<PREFERRED_VOICES.length && !enVoice;i++){
+      for(j=0;j<voices.length;j++){
+        if(isUS(voices[j]) && voices[j].name.indexOf(PREFERRED_VOICES[i]) !== -1){
+          enVoice = voices[j]; break;
+        }
       }
     }
-    enVoice = best;
+    if(!enVoice){
+      for(i=0;i<PREFERRED_VOICES.length && !enVoice;i++){
+        for(j=0;j<voices.length;j++){
+          if(voices[j].name.indexOf(PREFERRED_VOICES[i]) !== -1){
+            enVoice = voices[j]; break;
+          }
+        }
+      }
+    }
+    if(!enVoice){
+      for(j=0;j<voices.length;j++){
+        if(isUS(voices[j])){ enVoice = voices[j]; break; }
+      }
+    }
+    if(!enVoice){
+      for(j=0;j<voices.length;j++){
+        if(isEn(voices[j])){ enVoice = voices[j]; break; }
+      }
+    }
   }
   if("speechSynthesis" in window){
     pickVoice();
     window.speechSynthesis.onvoiceschanged = pickVoice;
   }
-
-  function currentRate(wordMode){
-    if(extraSlow) return wordMode ? 0.46 : 0.49;
-    return wordMode ? 0.50 : 0.56;
-  }
-
-  function speak(text, opts){
+  /* 一句一個 utterance 依序排隊，句子之間有自然停頓；
+     語速接近正常說話，單字本身只稍微放慢一點點 */
+  function speakParts(parts){
     if(!soundOn || !("speechSynthesis" in window)) return;
     try{
+      if(!enVoice) pickVoice();
       window.speechSynthesis.cancel();
-      var utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      if(enVoice) utter.voice = enVoice;
-      utter.rate = currentRate(!!(opts && opts.word));
-      utter.pitch = 1.05;
-      window.speechSynthesis.speak(utter);
+      parts.forEach(function(part){
+        var isText = typeof part === "string";
+        var utter = new SpeechSynthesisUtterance(isText ? part : part.text);
+        utter.lang = "en-US";
+        if(enVoice) utter.voice = enVoice;
+        utter.rate = (!isText && part.rate) ? part.rate : 0.94;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      });
     }catch(e){}
   }
+  function speak(text){ speakParts([text]); }
   function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
-  function fullPhrase(l, wordObj){
+  /* 自然句型，不用英文拼寫硬湊字母音 */
+  function letterWordSentence(l, wordObj){
     var w = wordObj || l.words[0];
-    var capWord = capitalize(w.word);
-    var base = l.u + "... " + l.u + " says " + l.sound + "... " + capWord + "... " + capWord + ".";
-    if(l.tail) base += " ... " + l.u + " is at the end of " + w.word + ".";
-    return base;
+    if(l.tail) return capitalize(w.word) + " ends with the letter " + l.u + ".";
+    return l.u + " is for " + w.word + ".";
   }
-  function shortPhrase(l){
-    return l.u + "... " + l.u + " says " + l.sound + ".";
+  /* 字母表點讀：「C.」→「Cat.」→「Cat starts with the letter C.」 */
+  function speakLetterIntro(l, wordObj){
+    var w = wordObj || l.words[0];
+    var wordPart = {text: capitalize(w.word) + ".", rate: 0.9};
+    if(l.tail){
+      speakParts([l.u + ".", wordPart, letterWordSentence(l, w)]);
+    }else{
+      speakParts([l.u + ".", wordPart,
+        capitalize(w.word) + " starts with the letter " + l.u + "."]);
+    }
   }
+  /* 聽音找字母題目：「Find the letter C. C is for cat.」 */
+  function speakListenPrompt(l){
+    speakParts(["Find the letter " + l.u + ".", letterWordSentence(l)]);
+  }
+  /* 大小寫配對 / 看字母選圖片的喇叭提示 */
+  function speakLetterHint(l, type){
+    if(type === "match"){
+      speakParts(["This is the letter " + l.u + ".",
+                  "Can you find the little " + l.lower + "?"]);
+    }else if(l.tail){
+      speak("Which picture ends with the letter " + l.u + "?");
+    }else{
+      speak("Which picture starts with the letter " + l.u + "?");
+    }
+  }
+  /* 聽單字 / 主題單字：「Listen. Cat.」 */
   function speakWord(word){
-    var cap = capitalize(word);
-    speak(cap + "... " + cap + ".", {word:true});
+    speakParts(["Listen.", {text: capitalize(word) + ".", rate: 0.9}]);
   }
 
   /* ---------- helpers ---------- */
@@ -566,6 +556,7 @@
   function isReview(){ return !!WEEKS[weekIndex].review; }
   function weekLetters(){ return WEEKS[weekIndex].letters; }
   function learnedPool(){
+    /* 本週 + 之前學過的字母（總複習 = 全部 26 個） */
     var seen = {}, pool = [];
     for(var i=0;i<=weekIndex;i++){
       WEEKS[i].letters.forEach(function(u){
@@ -666,7 +657,7 @@
     $("stage").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
   });
 
-  /* ---------- alphabet grid（點讀輪替 3 個單字＋陪讀音標） ---------- */
+  /* ---------- alphabet grid（點讀輪替 3 個單字） ---------- */
   function renderAlphabet(){
     var grid = $("alphaGrid");
     grid.innerHTML = "";
@@ -681,7 +672,6 @@
       card.appendChild(letter);
       card.appendChild(el("span","a-emoji"));
       card.appendChild(el("span","a-word letter-font"));
-      card.appendChild(el("span","a-guide"));
       var dots = el("span","a-dots");
       for(var d=0;d<3;d++) dots.appendChild(el("span","a-dot"));
       card.appendChild(dots);
@@ -691,7 +681,7 @@
         alphaDisplay[l.u] = idx;
         alphaNext[l.u] = (idx + 1) % 3;
         paintAlphaCard(card, l);
-        speak(fullPhrase(l, l.words[idx]), {word:true});
+        speakLetterIntro(l, l.words[idx]);
       });
       grid.appendChild(card);
     });
@@ -700,439 +690,490 @@
     var idx = alphaDisplay[l.u] || 0;
     card.querySelector(".a-emoji").textContent = l.words[idx].emoji;
     card.querySelector(".a-word").textContent = l.words[idx].word;
-    card.querySelector(".a-guide").textContent = l.words[idx].guide || "";
     Array.prototype.forEach.call(card.querySelectorAll(".a-dot"), function(dot, i){
       dot.classList.toggle("on", i === idx);
     });
   }
 
-  /* ---------- game modes ---------- */
-  function startCurrent(shouldSpeak){
+  /* ---------- confetti ---------- */
+  function confetti(){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("confetti");
+    for(var i=0;i<70;i++){
+      var piece = el("span","confetti-piece");
+      var size = 7 + Math.random()*8;
+      piece.style.left = (Math.random()*100) + "vw";
+      piece.style.width = size + "px";
+      piece.style.height = (size*0.55) + "px";
+      piece.style.background = COLORS[Math.floor(Math.random()*COLORS.length)];
+      piece.style.animationDuration = (1.6 + Math.random()*1.4) + "s";
+      piece.style.animationDelay = (Math.random()*0.35) + "s";
+      if(Math.random() < 0.3) piece.style.borderRadius = "50%";
+      box.appendChild(piece);
+      (function(p){ setTimeout(function(){ p.remove(); }, 3600); })(piece);
+    }
+  }
+
+  /* ---------- letter questions: listen / match / picture / word ---------- */
+  var PROMPTS = {
+    listen:  {title:"聽聽看，是哪個字母？", sub:"點紅色喇叭可以再聽一次"},
+    match:   {title:"大寫的好朋友是誰？",   sub:"找出跟上面一樣的小寫字母"},
+    picture: {title:"哪張圖是這個字母？",   sub:"點喇叭聽聽字母的聲音"},
+    word:    {title:"聽聽看，是哪個單字？", sub:"點紅色喇叭可以再聽一次"}
+  };
+
+  function newLetterQuestion(type, pool, autoSpeak, inChallenge){
+    currentType = type;
+    answered = false;
+    questionMistakes = 0;
     hideNext();
-    $("challengeProgress").classList.toggle("hidden", mode !== "challenge");
-    if(mode === "challenge"){
-      if(!challenge || challengeComplete){
-        challenge = {index:0, total:10, firstTry:0, types:buildChallengeTypes()};
-        challengeComplete = false;
+    setSkip(inChallenge ? "跳過這題" : "換一題", true);
+    clearStage(false);
+
+    var candidates = pool.filter(function(u){ return u !== lastTargetU; });
+    if(!candidates.length) candidates = pool;
+    target = byLetter[randomItem(candidates)];
+    lastTargetU = target.u;
+    targetWord = (type === "picture" || type === "word") ? randomWord(target) : target.words[0];
+
+    var distractors = shuffle(learnedPool().filter(function(u){ return u !== target.u; })).slice(0, 3);
+    var optionUs = shuffle([target.u].concat(distractors));
+
+    var prompt = PROMPTS[type];
+    var sub = prompt.sub;
+    if(type === "picture" && target.tail) sub = "X 常常躲在單字最後面喔！";
+    setPrompt(prompt.title, sub);
+    renderLetterDisplay(type);
+    renderLetterOptions(type, optionUs);
+
+    if(autoSpeak && type === "listen") speakListenPrompt(target);
+    if(autoSpeak && type === "word") speakWord(targetWord.word);
+  }
+
+  function speakerButton(small, label, onClick){
+    var sp = el("button","speaker" + (small ? " small" : ""),"🔊");
+    sp.type = "button";
+    sp.setAttribute("aria-label", label);
+    sp.addEventListener("click", onClick);
+    return sp;
+  }
+
+  function renderLetterDisplay(type){
+    var box = $("bigDisplay");
+    if(type === "listen"){
+      box.appendChild(speakerButton(false, "再聽一次題目", function(){ speakListenPrompt(target); }));
+    }else if(type === "word"){
+      box.appendChild(speakerButton(false, "再聽一次單字", function(){ speakWord(targetWord.word); }));
+    }else{
+      var big = el("div","big-letter letter-font");
+      big.style.color = target.color;
+      if(type === "match"){
+        big.textContent = target.u;
+      }else{
+        big.appendChild(document.createTextNode(target.u));
+        big.appendChild(el("span","lower", target.lower));
       }
-      renderChallengeStep(shouldSpeak);
-      return;
+      box.appendChild(big);
+      box.appendChild(speakerButton(true, "聽這個字母的聲音", function(){ speakLetterHint(target, type); }));
     }
-    challenge = null;
-    currentType = mode;
-    if(mode === "memory") startMemory();
-    else if(mode === "order") startOrder(shouldSpeak);
-    else if(mode === "theme") startTheme(shouldSpeak);
-    else startQuiz(mode, shouldSpeak);
   }
 
-  function buildChallengeTypes(){
-    var pool = ["listen","match","picture","word","theme"];
-    var list = [];
-    for(var i=0;i<10;i++) list.push(pool[i % pool.length]);
-    return shuffle(list);
+  function renderLetterOptions(type, optionUs){
+    var box = $("options");
+    optionUs.forEach(function(u){
+      var l = byLetter[u];
+      var btn = el("button","opt");
+      btn.type = "button";
+      var shownWord = null;
+      if(type === "listen"){
+        var letter = el("span","opt-letter letter-font", l.u + l.lower);
+        letter.style.color = l.color;
+        btn.appendChild(letter);
+        btn.setAttribute("aria-label","字母 " + l.u);
+      }else if(type === "match"){
+        var lower = el("span","opt-letter letter-font", l.lower);
+        lower.style.color = l.color;
+        btn.appendChild(lower);
+        btn.setAttribute("aria-label","小寫字母 " + l.lower);
+      }else{
+        shownWord = (l === target) ? targetWord : randomWord(l);
+        btn.appendChild(el("span","opt-emoji", shownWord.emoji));
+        btn.appendChild(el("span","opt-word letter-font", shownWord.word));
+        btn.setAttribute("aria-label", shownWord.word);
+      }
+      btn.addEventListener("click", function(){ chooseLetter(btn, l, shownWord); });
+      box.appendChild(btn);
+    });
   }
 
-  function renderChallengeStep(shouldSpeak){
-    if(challenge.index >= challenge.total){
-      finishChallenge();
-      return;
+  function chooseLetter(btn, chosen, shownWord){
+    if(answered || btn.disabled) return;
+    if(chosen.u === target.u){
+      answered = true;
+      btn.classList.add("correct");
+      Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){ b.disabled = true; });
+      awardStars(1);
+      markMastered(target.u);
+      var c = cheer();
+      var w = shownWord || targetWord;
+      setFeedback("🎉 " + c.en + " " + c.zh + "  " +
+        target.u + target.lower + " — " + w.emoji + " " + w.word, "good");
+      speakParts([c.en, letterWordSentence(target, w)]);
+      confetti();
+      setSkip("", false);
+      if(mode === "challenge" && challenge){
+        challenge.starsEarned += 1;
+        if(questionMistakes === 0) challenge.score += 1;
+        showNext(challenge.index >= 10 ? "看成績 🏆" : "下一題 ➜");
+      }else{
+        showNext("下一題 ➜");
+      }
+    }else{
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      questionMistakes += 1;
+      setFeedback("差一點點，再試一次，你可以的！💪", "try");
+      speak("Try again!");
     }
-    $("challengeProgressText").textContent = "第 " + (challenge.index + 1) + " 題 / 共 " + challenge.total + " 題";
-    $("challengeProgressFill").style.width = (challenge.index / challenge.total * 100) + "%";
-    var t = challenge.types[challenge.index];
-    currentType = t;
-    if(t === "theme") startTheme(shouldSpeak);
-    else startQuiz(t, shouldSpeak);
   }
 
+  /* ---------- theme words ---------- */
+  function themePool(){
+    if(!isReview()) return THEMES[weekIndex].items;
+    var seen = {}, all = [];
+    THEMES.forEach(function(t){
+      t.items.forEach(function(item){
+        if(!seen[item.word]){ seen[item.word] = true; all.push(item); }
+      });
+    });
+    return all;
+  }
+  function newThemeQuestion(autoSpeak){
+    currentType = "theme";
+    answered = false;
+    questionMistakes = 0;
+    hideNext();
+    setSkip("換一題", true);
+    clearStage(false);
+
+    var pool = themePool();
+    var candidates = pool.filter(function(item){ return item.word !== lastThemeWord; });
+    if(!candidates.length) candidates = pool;
+    themeTarget = randomItem(candidates);
+    lastThemeWord = themeTarget.word;
+    var options = shuffle([themeTarget].concat(
+      shuffle(pool.filter(function(item){ return item.word !== themeTarget.word; })).slice(0, 3)));
+
+    setPrompt("主題單字：" + (isReview() ? "全部主題" : THEMES[weekIndex].name),
+              "聽聽看，選出正確的圖片");
+    $("bigDisplay").appendChild(
+      speakerButton(false, "再聽一次單字", function(){ speakWord(themeTarget.word); }));
+
+    var box = $("options");
+    options.forEach(function(item){
+      var btn = el("button","opt");
+      btn.type = "button";
+      btn.appendChild(el("span","opt-emoji", item.emoji));
+      btn.appendChild(el("span","opt-word letter-font", item.word));
+      btn.setAttribute("aria-label", item.word);
+      btn.addEventListener("click", function(){ chooseTheme(btn, item); });
+      box.appendChild(btn);
+    });
+
+    if(autoSpeak) speakWord(themeTarget.word);
+  }
+  function chooseTheme(btn, chosen){
+    if(answered || btn.disabled) return;
+    if(chosen.word === themeTarget.word){
+      answered = true;
+      btn.classList.add("correct");
+      Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){ b.disabled = true; });
+      awardStars(1);
+      var c = cheer();
+      setFeedback("🎉 " + c.en + " " + c.zh + "  " + themeTarget.emoji + " " + themeTarget.word, "good");
+      speakParts([c.en, {text: capitalize(themeTarget.word) + ".", rate: 0.9}]);
+      confetti();
+      setSkip("", false);
+      showNext("下一題 ➜");
+    }else{
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      questionMistakes += 1;
+      setFeedback("差一點點，再試一次，你可以的！💪", "try");
+      speak("Try again!");
+    }
+  }
+
+  /* ---------- memory flip matching ---------- */
+  function startMemory(){
+    currentType = "memory";
+    answered = false;
+    memoryGameId += 1;
+    hideNext();
+    setSkip("重新洗牌", true);
+    clearStage(true);
+
+    var letters = isReview() ? shuffle(weekLetters()).slice(0, 6) : weekLetters().slice();
+    var cards = [];
+    letters.forEach(function(u){
+      var l = byLetter[u];
+      cards.push({u:u, kind:"letter", wordObj:randomWord(l), faceUp:false, matched:false});
+      cards.push({u:u, kind:"picture", wordObj:cards[cards.length-1].wordObj, faceUp:false, matched:false});
+    });
+    memory = {
+      id: memoryGameId,
+      cards: shuffle(cards),
+      flipped: [],
+      matchedPairs: 0,
+      totalPairs: letters.length,
+      lock: false
+    };
+
+    setPrompt("翻牌記憶配對",
+      isReview() ? "隨機 6 個字母，把大寫字母和圖片配成一對" : "把本週的大寫字母和圖片配成一對");
+    var status = el("div","game-status");
+    status.id = "memoryStatus";
+    $("bigDisplay").appendChild(status);
+    $("options").className = "options memory-grid";
+    renderMemory();
+  }
+  function renderMemory(){
+    $("memoryStatus").textContent =
+      "配對成功 " + memory.matchedPairs + " / " + memory.totalPairs + " 對";
+    var box = $("options");
+    box.innerHTML = "";
+    memory.cards.forEach(function(card){
+      var l = byLetter[card.u];
+      var btn = el("button","memory-card" +
+        (card.faceUp || card.matched ? " face-up" : "") +
+        (card.matched ? " matched" : ""));
+      btn.type = "button";
+      if(card.faceUp || card.matched){
+        if(card.kind === "letter"){
+          var letter = el("span","card-letter letter-font", l.u);
+          letter.style.color = l.color;
+          btn.appendChild(letter);
+          btn.setAttribute("aria-label","字母 " + l.u + (card.matched ? "，已配對" : ""));
+        }else{
+          btn.appendChild(el("span","card-emoji", card.wordObj.emoji));
+          btn.appendChild(el("span","card-word letter-font", card.wordObj.word));
+          btn.setAttribute("aria-label", card.wordObj.word + (card.matched ? "，已配對" : ""));
+        }
+      }else{
+        btn.appendChild(el("span","card-back","?"));
+        btn.setAttribute("aria-label","還沒翻開的牌");
+      }
+      btn.disabled = card.matched;
+      btn.addEventListener("click", function(){ flipCard(card); });
+      box.appendChild(btn);
+    });
+  }
+  function flipCard(card){
+    if(!memory || memory.lock || card.faceUp || card.matched) return;
+    card.faceUp = true;
+    memory.flipped.push(card);
+    renderMemory();
+    if(memory.flipped.length < 2) return;
+
+    var a = memory.flipped[0], b = memory.flipped[1];
+    if(a.u === b.u && a.kind !== b.kind){
+      a.matched = true;
+      b.matched = true;
+      memory.flipped = [];
+      memory.matchedPairs += 1;
+      var l = byLetter[a.u];
+      markMastered(a.u);
+      renderMemory();
+      if(memory.matchedPairs >= memory.totalPairs){
+        answered = true;
+        awardStars(memory.totalPairs);
+        var c = cheer();
+        setFeedback("🎉 " + c.en + " " + c.zh + " 全部配完了，得到 " + memory.totalPairs + " 顆星星！", "good");
+        speakParts([c.en, "You matched them all!"]);
+        confetti();
+        setSkip("", false);
+        showNext("再玩一次 ↻");
+      }else{
+        setFeedback("配對成功！" + l.u + l.lower + " — " + a.wordObj.emoji + " " + a.wordObj.word, "good");
+        speak(letterWordSentence(l, a.wordObj));
+      }
+    }else{
+      memory.lock = true;
+      setFeedback("不是一對喔，記住它們的位置，再試一次！💪", "try");
+      var gameId = memory.id;
+      setTimeout(function(){
+        if(!memory || memory.id !== gameId || mode !== "memory") return;
+        a.faceUp = false;
+        b.faceUp = false;
+        memory.flipped = [];
+        memory.lock = false;
+        renderMemory();
+      }, 900);
+    }
+  }
+
+  /* ---------- letter ordering ---------- */
+  function startOrder(){
+    currentType = "order";
+    answered = false;
+    hideNext();
+    setSkip("重新打散", true);
+    clearStage(true);
+
+    var sequence;
+    if(isReview()){
+      var start = Math.floor(Math.random() * (26 - 8 + 1));
+      sequence = LETTERS.slice(start, start + 8).map(function(l){ return l.u; });
+    }else{
+      sequence = weekLetters().slice();
+    }
+    var shuffled = shuffle(sequence);
+    var guard = 0;
+    while(shuffled.join("") === sequence.join("") && guard < 12){
+      shuffled = shuffle(sequence);
+      guard += 1;
+    }
+    orderGame = {sequence:sequence, shuffled:shuffled, nextIndex:0, done:{}};
+
+    setPrompt("字母排排看",
+      isReview() ? "隨機 8 個連續字母，照字母順序依序點" : "照字母順序，依序點本週的字母");
+    renderOrder();
+  }
+  function renderOrder(){
+    var big = $("bigDisplay");
+    big.innerHTML = "";
+    var slots = el("div","order-slots");
+    orderGame.sequence.forEach(function(u, i){
+      var filled = i < orderGame.nextIndex;
+      var slot = el("span","order-slot letter-font" + (filled ? " filled" : ""), filled ? u : "·");
+      if(filled) slot.style.color = byLetter[u].color;
+      slots.appendChild(slot);
+    });
+    big.appendChild(slots);
+
+    var box = $("options");
+    box.className = "options order-grid";
+    box.innerHTML = "";
+    orderGame.shuffled.forEach(function(u){
+      var l = byLetter[u];
+      var btn = el("button","order-card" + (orderGame.done[u] ? " done" : ""));
+      btn.type = "button";
+      var letter = el("span","opt-letter letter-font", l.u + l.lower);
+      letter.style.color = l.color;
+      btn.appendChild(letter);
+      btn.setAttribute("aria-label","字母 " + l.u + (orderGame.done[u] ? "，已排好" : ""));
+      btn.disabled = !!orderGame.done[u];
+      btn.addEventListener("click", function(){ chooseOrder(btn, u); });
+      box.appendChild(btn);
+    });
+  }
+  function chooseOrder(btn, u){
+    if(!orderGame || answered || btn.disabled) return;
+    var expected = orderGame.sequence[orderGame.nextIndex];
+    var l = byLetter[u];
+    if(u === expected){
+      orderGame.done[u] = true;
+      orderGame.nextIndex += 1;
+      markMastered(u);
+      renderOrder();
+      if(orderGame.nextIndex >= orderGame.sequence.length){
+        answered = true;
+        awardStars(orderGame.sequence.length);
+        var c = cheer();
+        setFeedback("🎉 " + c.en + " " + c.zh + " 排好了，得到 " + orderGame.sequence.length + " 顆星星！", "good");
+        speakParts([u + ".", c.en, "You put the letters in order!"]);
+        confetti();
+        setSkip("", false);
+        showNext("再玩一次 ↻");
+      }else{
+        setFeedback(u + "！很好，下一個是誰呢？", "good");
+        speak(letterWordSentence(l));
+      }
+    }else{
+      btn.classList.add("shake");
+      setFeedback("差一點點，先找 " + expected + expected.toLowerCase() + " 喔！💪", "try");
+      speak("Try again!");
+      setTimeout(function(){ btn.classList.remove("shake"); }, 500);
+    }
+  }
+
+  /* ---------- weekly challenge: 10 mixed questions ---------- */
+  function updateChallengeProgress(done){
+    var box = $("challengeProgress");
+    box.classList.remove("hidden");
+    if(done){
+      $("challengeProgressText").textContent = "挑戰完成！共 10 題";
+      $("challengeProgressFill").style.width = "100%";
+    }else{
+      $("challengeProgressText").textContent = "第 " + challenge.index + " 題 / 共 10 題";
+      $("challengeProgressFill").style.width = (challenge.index / 10 * 100) + "%";
+    }
+  }
+  function startChallenge(autoSpeak){
+    challenge = {index:1, score:0, starsEarned:0};
+    challengeComplete = false;
+    nextChallengeQuestion(autoSpeak);
+  }
+  function nextChallengeQuestion(autoSpeak){
+    updateChallengeProgress(false);
+    var type = randomItem(["listen","match","picture"]);
+    newLetterQuestion(type, learnedPool(), autoSpeak, true);
+  }
   function finishChallenge(){
     challengeComplete = true;
+    answered = true;
+    updateChallengeProgress(true);
     clearStage(false);
-    $("challengeProgressText").textContent = "完成 10 題挑戰！";
-    $("challengeProgressFill").style.width = "100%";
-    setPrompt("🎉 本週挑戰過關！", "一次就答對了 " + challenge.firstTry + " / " + challenge.total + " 題");
+    setPrompt("挑戰完成！", WEEKS[weekIndex].label + "的 10 題混合挑戰");
     $("bigDisplay").appendChild(el("div","big-trophy","🏆"));
-    var bonus = challenge.firstTry >= 8 ? 5 : 3;
-    awardStars(bonus);
-    setFeedback("額外獲得 " + bonus + " 顆星星！⭐", "good");
-    launchConfetti(42);
-    speak("Congratulations! You finished the challenge!");
-    showNext("再挑戰一次 🔄");
+    setFeedback("🏆 成績 " + challenge.score + " / 10，得到 " + challenge.starsEarned + " 顆星星！", "good");
+    speakParts(["Great job!", "You finished the challenge!",
+      "You got " + challenge.score + " out of 10!"]);
+    confetti();
     setSkip("", false);
+    showNext("再挑戰一次 ↻");
   }
 
-  /* 單選題模式：listen / match / picture / word */
-  function startQuiz(type, shouldSpeak){
-    answered = false;
-    questionMistakes = 0;
-    clearStage(false);
-    setSkip("換一題", true);
-
-    var pool = weekLetters();
-    var candidates = pool.filter(function(u){ return u !== lastTargetU; });
-    var chosenU = randomItem(candidates.length ? candidates : pool);
-    lastTargetU = chosenU;
-    target = byLetter[chosenU];
-    targetWord = (type === "listen" || type === "match") ? target.words[0] : randomWord(target);
-
-    var distractPool = learnedPool().filter(function(u){ return u !== chosenU; });
-    if(distractPool.length < 3){
-      LETTERS.forEach(function(l){
-        if(l.u !== chosenU && distractPool.indexOf(l.u) === -1) distractPool.push(l.u);
-      });
-    }
-    var choiceLetters = shuffle([chosenU].concat(shuffle(distractPool).slice(0, 3))).map(function(u){
-      return byLetter[u];
-    });
-
-    var big = $("bigDisplay");
-    if(type === "listen"){
-      setPrompt("聽聽看，是哪個字母？", "點紅色喇叭可以再聽一次");
-      var spk = el("button","speaker","🔊");
-      spk.type = "button";
-      spk.setAttribute("aria-label","再聽一次字母發音");
-      spk.addEventListener("click", function(){ speak(shortPhrase(target)); });
-      big.appendChild(spk);
-      if(shouldSpeak) speak(shortPhrase(target));
-    }else if(type === "match"){
-      setPrompt("大寫 " + target.u + " 的小寫好朋友是誰？", "點字母可以聽發音");
-      var box = el("div","big-letter letter-font", target.u);
-      box.style.color = target.color;
-      big.appendChild(box);
-      var spkSmall = el("button","speaker small","🔊");
-      spkSmall.type = "button";
-      spkSmall.setAttribute("aria-label","聽發音");
-      spkSmall.addEventListener("click", function(){ speak(shortPhrase(target)); });
-      big.appendChild(spkSmall);
-      if(shouldSpeak) speak(shortPhrase(target));
-    }else if(type === "picture"){
-      setPrompt("哪張圖是 " + target.u + target.lower + " 的單字？", "點喇叭聽字母和發音");
-      var letterEl = el("div","big-letter letter-font");
-      letterEl.appendChild(document.createTextNode(target.u));
-      letterEl.appendChild(el("span","lower", target.lower));
-      big.appendChild(letterEl);
-      var spkPic = el("button","speaker small","🔊");
-      spkPic.type = "button";
-      spkPic.setAttribute("aria-label","聽字母發音");
-      spkPic.addEventListener("click", function(){ speak(shortPhrase(target)); });
-      big.appendChild(spkPic);
-      if(shouldSpeak) speak(shortPhrase(target));
-    }else if(type === "word"){
-      setPrompt("聽單字，找出正確的圖片！", "點紅色喇叭可以再聽一次");
-      var spkWord = el("button","speaker","🔊");
-      spkWord.type = "button";
-      spkWord.setAttribute("aria-label","再聽一次單字");
-      spkWord.addEventListener("click", function(){ speakWord(targetWord.word); });
-      big.appendChild(spkWord);
-      if(shouldSpeak) speakWord(targetWord.word);
-    }
-
-    var opts = $("options");
-    choiceLetters.forEach(function(item){
-      var btn = el("button","opt");
-      btn.type = "button";
-      var wObj = (item.u === target.u) ? targetWord : item.words[0];
-
-      if(type === "listen"){
-        var lSpan = el("span","opt-letter letter-font", item.u + item.lower);
-        lSpan.style.color = item.color;
-        btn.appendChild(lSpan);
-      }else if(type === "match"){
-        var mSpan = el("span","opt-letter letter-font", item.lower);
-        mSpan.style.color = item.color;
-        btn.appendChild(mSpan);
-      }else{
-        btn.appendChild(el("span","opt-emoji", wObj.emoji));
-        btn.appendChild(el("span","opt-word letter-font", wObj.word));
-        if(wObj.guide) btn.appendChild(el("span","opt-guide", wObj.guide));
-      }
-
-      btn.addEventListener("click", function(){
-        if(answered) return;
-        if(item.u === target.u){
-          answered = true;
-          btn.classList.add("correct");
-          Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){ b.disabled = true; });
-          var c = cheer();
-          setFeedback(c.zh + " " + c.en + " ⭐", "good");
-          awardStars(1);
-          markMastered(target.u);
-          if(challenge && questionMistakes === 0) challenge.firstTry++;
-          launchConfetti(18);
-          speak(c.en + " " + fullPhrase(target, targetWord), {word:true});
-          setSkip("", false);
-          showNext(challenge ? "下一題 ➜" : "再玩一題 ➜");
-        }else{
-          questionMistakes++;
-          btn.classList.add("wrong");
-          btn.disabled = true;
-          setFeedback("再聽一次試試看喔！", "try");
-          if(type === "word") speakWord(targetWord.word);
-          else speak(shortPhrase(target));
-        }
-      });
-      opts.appendChild(btn);
-    });
+  /* ---------- mode dispatch ---------- */
+  function startCurrent(autoSpeak){
+    challengeComplete = false;
+    if(mode !== "challenge") $("challengeProgress").classList.add("hidden");
+    if(mode === "memory") startMemory();
+    else if(mode === "order") startOrder();
+    else if(mode === "theme") newThemeQuestion(autoSpeak);
+    else if(mode === "challenge") startChallenge(autoSpeak);
+    else newLetterQuestion(mode, weekLetters(), autoSpeak, false);
   }
 
-  /* 主題單字模式 */
-  function startTheme(shouldSpeak){
-    answered = false;
-    questionMistakes = 0;
-    clearStage(false);
-    setSkip("換一題", true);
-
-    var themeObj = isReview()
-      ? randomItem(THEMES)
-      : THEMES[weekIndex];
-    var candidates = themeObj.items.filter(function(it){ return it.word !== lastThemeWord; });
-    themeTarget = randomItem(candidates.length ? candidates : themeObj.items);
-    lastThemeWord = themeTarget.word;
-
-    var others = themeObj.items.filter(function(it){ return it.word !== themeTarget.word; });
-    var choices = shuffle([themeTarget].concat(shuffle(others).slice(0, 3)));
-
-    setPrompt("主題【" + themeObj.name + "】聽聽看是哪一個？", "點紅色喇叭可以再聽一次");
-    var spk = el("button","speaker","🔊");
-    spk.type = "button";
-    spk.setAttribute("aria-label","再聽一次主題單字");
-    spk.addEventListener("click", function(){ speakWord(themeTarget.word); });
-    $("bigDisplay").appendChild(spk);
-    if(shouldSpeak) speakWord(themeTarget.word);
-
-    var opts = $("options");
-    choices.forEach(function(it){
-      var btn = el("button","opt");
-      btn.type = "button";
-      btn.appendChild(el("span","opt-emoji", it.emoji));
-      btn.appendChild(el("span","opt-word letter-font", it.word));
-      if(it.guide) btn.appendChild(el("span","opt-guide", it.guide));
-      btn.addEventListener("click", function(){
-        if(answered) return;
-        if(it.word === themeTarget.word){
-          answered = true;
-          btn.classList.add("correct");
-          Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function(b){ b.disabled = true; });
-          var c = cheer();
-          setFeedback(c.zh + " " + capitalize(it.word) + " ⭐", "good");
-          awardStars(1);
-          if(challenge && questionMistakes === 0) challenge.firstTry++;
-          launchConfetti(18);
-          speak(c.en + " " + capitalize(it.word) + ".", {word:true});
-          setSkip("", false);
-          showNext("下一題 ➜");
-        }else{
-          questionMistakes++;
-          btn.classList.add("wrong");
-          btn.disabled = true;
-          setFeedback("不是這個喔，再聽一次！", "try");
-          speakWord(themeTarget.word);
-        }
-      });
-      opts.appendChild(btn);
-    });
-  }
-
-  /* 翻牌記憶配對 */
-  function startMemory(){
-    memoryGameId++;
-    var gid = memoryGameId;
-    clearStage(true);
-    setSkip("重新發牌", true);
-    setPrompt("翻翻看，把字母和圖片配成一對！", "每次翻兩張牌");
-
-    var pool = shuffle(weekLetters()).slice(0, isReview() ? 4 : Math.min(4, weekLetters().length));
-    var deck = [];
-    pool.forEach(function(u){
-      var l = byLetter[u];
-      var w = randomWord(l);
-      deck.push({id:u + "-L", key:u, kind:"letter", letter:l, word:w});
-      deck.push({id:u + "-W", key:u, kind:"word", letter:l, word:w});
-    });
-    deck = shuffle(deck);
-
-    memory = {flipped:[], matched:0, total:pool.length, locked:false};
-    var status = el("div","game-status","已配對：0 / " + memory.total + " 組");
-    $("bigDisplay").appendChild(status);
-
-    var opts = $("options");
-    opts.className = "options memory-grid";
-
-    deck.forEach(function(cardData){
-      var btn = el("button","memory-card");
-      btn.type = "button";
-      btn.setAttribute("aria-label","蓋著的牌");
-      var back = el("span","card-back","❓");
-      btn.appendChild(back);
-
-      function showFront(){
-        btn.innerHTML = "";
-        btn.classList.add("face-up");
-        if(cardData.kind === "letter"){
-          var sp = el("span","card-letter letter-font", cardData.letter.u + cardData.letter.lower);
-          sp.style.color = cardData.letter.color;
-          btn.appendChild(sp);
-          btn.setAttribute("aria-label","字母 " + cardData.letter.u);
-        }else{
-          btn.appendChild(el("span","card-emoji", cardData.word.emoji));
-          btn.appendChild(el("span","card-word letter-font", cardData.word.word));
-          if(cardData.word.guide) btn.appendChild(el("span","card-guide", cardData.word.guide));
-          btn.setAttribute("aria-label","圖片 " + cardData.word.word);
-        }
-      }
-      function showBack(){
-        btn.innerHTML = "";
-        btn.classList.remove("face-up");
-        btn.appendChild(el("span","card-back","❓"));
-        btn.setAttribute("aria-label","蓋著的牌");
-      }
-
-      btn.addEventListener("click", function(){
-        if(memory.locked || btn.classList.contains("face-up") || btn.classList.contains("matched")) return;
-        showFront();
-        if(cardData.kind === "letter") speak(shortPhrase(cardData.letter));
-        else speakWord(cardData.word.word);
-
-        memory.flipped.push({btn:btn, data:cardData, showBack:showBack});
-        if(memory.flipped.length < 2) return;
-
-        var first = memory.flipped[0];
-        var second = memory.flipped[1];
-        memory.flipped = [];
-
-        if(first.data.key === second.data.key){
-          first.btn.classList.add("matched");
-          second.btn.classList.add("matched");
-          first.btn.disabled = true;
-          second.btn.disabled = true;
-          memory.matched++;
-          status.textContent = "已配對：" + memory.matched + " / " + memory.total + " 組";
-          markMastered(first.data.key);
-          var c = cheer();
-          setFeedback(c.zh + " 配對成功！", "good");
-          if(memory.matched === memory.total){
-            awardStars(2);
-            launchConfetti(26);
-            setFeedback("全部配對成功！獲得 2 顆星星 ⭐", "good");
-            speak(c.en + " All matched!");
-            setSkip("", false);
-            showNext("再玩一局 ➜");
-          }
-        }else{
-          memory.locked = true;
-          setFeedback("不一樣喔，記住位置再試一次！", "try");
-          setTimeout(function(){
-            if(gid !== memoryGameId) return;
-            first.showBack();
-            second.showBack();
-            memory.locked = false;
-          }, 850);
-        }
-      });
-      opts.appendChild(btn);
-    });
-  }
-
-  /* 字母排排看 */
-  function startOrder(shouldSpeak){
-    clearStage(false);
-    setSkip("換一組", true);
-    var pool = weekLetters();
-    var seq = isReview() ? shuffle(pool).slice(0, 6).sort() : pool.slice();
-    orderGame = {seq:seq, step:0, slots:[]};
-
-    setPrompt("照字母順序點一點！", "從 " + seq[0] + " 開始排到 " + seq[seq.length - 1]);
-    var slotWrap = el("div","order-slots");
-    seq.forEach(function(){
-      var s = el("div","order-slot letter-font","?");
-      orderGame.slots.push(s);
-      slotWrap.appendChild(s);
-    });
-    $("bigDisplay").appendChild(slotWrap);
-    if(shouldSpeak) speak(seq.join("... ") + ".");
-
-    var opts = $("options");
-    opts.className = "options order-grid";
-    shuffle(seq).forEach(function(u){
-      var l = byLetter[u];
-      var btn = el("button","order-card");
-      btn.type = "button";
-      var sp = el("span","opt-letter letter-font", l.u + l.lower);
-      sp.style.color = l.color;
-      btn.appendChild(sp);
-
-      btn.addEventListener("click", function(){
-        if(btn.disabled) return;
-        var expected = orderGame.seq[orderGame.step];
-        if(u === expected){
-          btn.disabled = true;
-          btn.classList.add("done");
-          var slot = orderGame.slots[orderGame.step];
-          slot.textContent = u;
-          slot.classList.add("filled");
-          orderGame.step++;
-          markMastered(u);
-          speak(l.u + ".");
-          if(orderGame.step === orderGame.seq.length){
-            var c = cheer();
-            awardStars(2);
-            launchConfetti(26);
-            setFeedback(c.zh + " 順序完全正確！獲得 2 顆星星 ⭐", "good");
-            speak(c.en + " " + orderGame.seq.join("... ") + ".");
-            setSkip("", false);
-            showNext("再排一次 ➜");
-          }else{
-            setFeedback("答對了！下一個是哪個字母？", "good");
-          }
-        }else{
-          btn.classList.remove("shake");
-          void btn.offsetWidth;
-          btn.classList.add("shake");
-          setFeedback("現在要找的是 " + expected + " 喔！", "try");
-          speak(expected + ".");
-        }
-      });
-      opts.appendChild(btn);
-    });
-  }
-
-  /* ---------- next / skip / rate / sound / reset ---------- */
   $("nextBtn").addEventListener("click", function(){
     if(mode === "challenge"){
-      if(challengeComplete){
-        challenge = null;
-        challengeComplete = false;
-      }else{
-        challenge.index++;
-      }
-      renderChallengeStep(true);
+      if(challengeComplete) startChallenge(true);
+      else if(challenge.index >= 10) finishChallenge();
+      else { challenge.index += 1; nextChallengeQuestion(true); }
     }else{
       startCurrent(true);
     }
   });
   $("skipBtn").addEventListener("click", function(){
-    if(mode === "challenge" && !challengeComplete){
-      renderChallengeStep(true);
+    if(mode === "challenge" && challenge && !challengeComplete){
+      if(challenge.index >= 10) finishChallenge();
+      else { challenge.index += 1; nextChallengeQuestion(true); }
     }else{
       startCurrent(true);
     }
   });
 
-  $("rateToggle").addEventListener("click", function(){
-    extraSlow = !extraSlow;
-    this.setAttribute("aria-pressed", extraSlow ? "true" : "false");
-    this.textContent = extraSlow ? "🦥 更慢" : "🐢 慢速";
-    setFeedback(extraSlow ? "已切換為「更慢」語速，發音更從容。" : "已切換為「慢速」語速。", "try");
-    if(target) speak(shortPhrase(target));
-  });
-
+  /* ---------- sound toggle + reset ---------- */
   $("soundToggle").addEventListener("click", function(){
     soundOn = !soundOn;
-    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
     this.textContent = soundOn ? "🔊" : "🔇";
-    if(!soundOn && "speechSynthesis" in window){
-      try{ window.speechSynthesis.cancel(); }catch(e){}
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if(!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if(soundOn && !answered){
+      if(mode === "theme" && themeTarget) speakWord(themeTarget.word);
+      else if(currentType === "listen" && target) speakListenPrompt(target);
+      else if(currentType === "word" && targetWord) speakWord(targetWord.word);
+      else if((currentType === "match" || currentType === "picture") && target) speakLetterHint(target, currentType);
     }
   });
 
@@ -1142,7 +1183,7 @@
     if(!resetArmed){
       resetArmed = true;
       btn.classList.add("armed");
-      btn.textContent = "確定要清除嗎？再按一次清除";
+      btn.textContent = "真的要清除嗎？再點一次確認";
       resetTimer = setTimeout(function(){
         resetArmed = false;
         btn.classList.remove("armed");
@@ -1152,39 +1193,21 @@
     }
     clearTimeout(resetTimer);
     resetArmed = false;
-    btn.classList.remove("armed");
-    btn.textContent = "清除星星和進度";
     stars = 0;
     mastered = {};
     save();
     renderProgress();
     renderAlphabet();
-    setFeedback("已清除所有星星和學習進度。", "try");
+    btn.classList.remove("armed");
+    btn.textContent = "已清除 ✓";
+    setTimeout(function(){ btn.textContent = "清除星星和進度"; }, 2000);
   });
 
-  /* ---------- confetti ---------- */
-  function launchConfetti(count){
-    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var box = $("confetti");
-    for(var i=0;i<count;i++){
-      var p = el("span","confetti-piece");
-      var size = 8 + Math.random()*8;
-      p.style.width = size + "px";
-      p.style.height = (size * 1.4) + "px";
-      p.style.left = (Math.random()*100) + "vw";
-      p.style.background = COLORS[i % COLORS.length];
-      p.style.animationDuration = (1.4 + Math.random()*1.2) + "s";
-      p.style.animationDelay = (Math.random()*0.25) + "s";
-      box.appendChild(p);
-      setTimeout((function(node){ return function(){ if(node.parentNode) node.parentNode.removeChild(node); }; })(p), 2900);
-    }
-  }
-
-  /* ---------- init ---------- */
-  renderProgress();
+  /* ---------- start ---------- */
   renderWeeks();
   renderAlphabet();
-  startCurrent(false);
+  renderProgress();
+  startCurrent(false); /* first sound waits for a tap, so browsers allow speech */
 })();
 </script>
 </body>
