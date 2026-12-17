@@ -30,6 +30,19 @@
   button{font-family:inherit; cursor:pointer; border:none; min-height:48px; color:inherit}
   button:focus-visible{outline:4px solid var(--sky); outline-offset:2px}
   .wrap{max-width:1280px;margin:0 auto}
+  .top-nav{display:flex;justify-content:center;margin:2px 0 10px}
+  .back-home{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:58px;padding:13px 34px;border-radius:999px;text-decoration:none;
+    font-size:clamp(20px,3.2vw,24px);font-weight:900;color:#fff;letter-spacing:.03em;
+    background:linear-gradient(90deg,#2bb3d8,var(--mint));
+    border:3px solid #ffffff;box-shadow:0 6px 0 #178a70,0 12px 22px rgba(23,138,112,.28);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .back-home:hover{filter:brightness(1.05)}
+  .back-home:active{transform:translateY(4px);box-shadow:0 2px 0 #178a70}
+  .back-home:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+  @media (max-width:560px){ .back-home{width:100%;padding:13px 16px} }
   h1{font-size:clamp(24px,4vw,38px);margin:4px 0 2px;text-align:center;letter-spacing:.02em}
   .subtitle{text-align:center;color:var(--ink2);font-size:clamp(15px,2.4vw,19px);margin:0 0 14px;font-weight:700}
   .layout{display:grid;grid-template-columns:minmax(320px,5fr) minmax(340px,6fr);gap:16px;align-items:start}
@@ -236,6 +249,9 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="top-nav" aria-label="回到字母遊戲">
+    <a class="back-home" href="../">🔤 回字母遊戲</a>
+  </nav>
   <h1>👑 夢幻公主與魔法少女衣櫥 🪄</h1>
   <p class="subtitle">小一闖關派對（南一版小一基礎）：答題賺星星 ➔ 轉扭蛋 ➔ 幫小公主換裝打扮！</p>
 
