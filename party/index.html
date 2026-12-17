@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>夢幻公主與魔法少女衣櫥：小一闖關派對</title>
+<style>
+  :root{
+    --bg:#fff0f7; --bg2:#efe6ff; --panel:#ffffff; --panel2:#fff7fb;
+    --ink:#5b2a5e; --ink2:#8a5a8f; --line:#f3c6e3;
+    --pink:#ff6fb5; --pink-d:#e84e9b; --purple:#9b6bff; --purple-d:#7c4dff;
+    --mint:#3ec6a7; --sun:#ffb020; --sky:#4db6ff; --red:#ff6b6b;
+    --shadow:0 10px 28px rgba(190,90,180,.18);
+    --radius:26px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#2a1838; --bg2:#1e1230; --panel:#3a2150; --panel2:#43275c;
+      --ink:#ffe9f7; --ink2:#e3bde8; --line:#6b4390; --shadow:0 10px 28px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:ui-rounded,"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--bg),var(--bg2));
+    color:var(--ink); min-height:100vh;
+    padding:14px 14px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit; cursor:pointer; border:none; min-height:48px; color:inherit}
+  button:focus-visible{outline:4px solid var(--sky); outline-offset:2px}
+  .wrap{max-width:1280px;margin:0 auto}
+  h1{font-size:clamp(24px,4vw,38px);margin:4px 0 2px;text-align:center;letter-spacing:.02em}
+  .subtitle{text-align:center;color:var(--ink2);font-size:clamp(15px,2.4vw,19px);margin:0 0 14px;font-weight:700}
+  .layout{display:grid;grid-template-columns:minmax(320px,5fr) minmax(340px,6fr);gap:16px;align-items:start}
+  @media (max-width:920px){ .layout{grid-template-columns:1fr} }
+
+  /* ---------- stage ---------- */
+  .stage-card{background:var(--panel);border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;position:sticky;top:12px}
+  @media (max-width:920px){ .stage-card{position:static} }
+  .stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:400/500;max-height:72vh;margin:0 auto;width:100%}
+  .stage.bg-castle{background:linear-gradient(180deg,#ffe3f3 0%,#ffd1ec 45%,#fff3d6 100%)}
+  .stage.bg-starry{background:linear-gradient(180deg,#24104d 0%,#4a1e7d 55%,#7c3fae 100%)}
+  .stage.bg-forest{background:linear-gradient(180deg,#cdeffd 0%,#d9f7d0 55%,#a8e6a1 100%)}
+  .scenery{position:absolute;inset:0;pointer-events:none}
+  .scenery span{position:absolute;line-height:1}
+  .stage svg.girl{position:absolute;inset:0;width:100%;height:100%}
+  .photo-banner{
+    position:absolute;left:50%;top:16px;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;
+    background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;font-weight:900;
+    font-size:clamp(20px,3.4vw,30px);padding:10px 22px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 8px 22px rgba(200,60,160,.45);transition:all .35s cubic-bezier(.2,1.6,.4,1);z-index:5;
+  }
+  .photo-banner.show{opacity:1;transform:translateX(-50%) scale(1)}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+  .flash.go{animation:flash .5s ease-out}
+  @keyframes flash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+  .particle{position:absolute;pointer-events:none;z-index:6;font-size:26px;animation:burst 1.5s ease-out forwards}
+  @keyframes burst{0%{transform:translate(0,0) scale(.5) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot));opacity:0}}
+  .bg-switch{display:flex;gap:10px;margin-top:12px}
+  .bg-switch button{flex:1;font-size:17px;font-weight:800;border-radius:16px;background:var(--panel2);border:3px solid var(--line);padding:8px 4px}
+  .bg-switch button.active{background:linear-gradient(90deg,#ffd6ec,#e3d4ff);border-color:var(--pink);color:#7a1f5c}
+  @media (prefers-color-scheme: dark){ .bg-switch button.active{color:#5b1450} }
+  .photo-btn{
+    width:100%;margin-top:12px;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:#fff;
+    background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:20px;padding:14px;
+    box-shadow:0 8px 0 #c93a8d,0 14px 24px rgba(200,60,160,.35);transition:transform .08s, box-shadow .08s;
+  }
+  .photo-btn:active{transform:translateY(5px);box-shadow:0 3px 0 #c93a8d}
+
+  /* ---------- right panel ---------- */
+  .panel{background:var(--panel);border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .status{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .stat{flex:1;min-width:130px;background:var(--panel2);border:3px solid var(--line);border-radius:18px;padding:8px 12px;text-align:center}
+  .stat .big{font-size:30px;font-weight:900;line-height:1.15}
+  .stat .lbl{font-size:15px;font-weight:800;color:var(--ink2)}
+  .sound-test{background:linear-gradient(180deg,#b8ecff,#8fd8ff);color:#14507a;font-weight:900;font-size:16px;border-radius:18px;padding:8px 14px;border:3px solid #6fc4f5}
+  .progress-track{height:18px;background:var(--panel2);border:3px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+  .progress-fill{height:100%;width:20%;background:linear-gradient(90deg,var(--pink),var(--sun));border-radius:999px;transition:width .5s}
+  .tabs{display:flex;gap:10px;margin:16px 0 14px}
+  .tabs button{flex:1;font-size:clamp(16px,2.6vw,20px);font-weight:900;border-radius:18px;padding:12px 4px;background:var(--panel2);border:3px solid var(--line)}
+  .tabs button.active{background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(200,60,160,.35)}
+  .tabpage{display:none}
+  .tabpage.show{display:block}
+
+  /* quiz */
+  .subjects{display:flex;gap:10px;flex-wrap:wrap}
+  .subjects button{flex:1;min-width:100px;font-size:19px;font-weight:900;border-radius:18px;padding:14px 6px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+  .subjects button:active{transform:translateY(3px);box-shadow:none}
+  .subj-chinese{background:linear-gradient(180deg,#ff8fc0,var(--pink-d))}
+  .subj-math{background:linear-gradient(180deg,#4fd8b8,#1fa88a)}
+  .subj-english{background:linear-gradient(180deg,#7cc4ff,#3d8fe8)}
+  .subjects button.active{outline:4px solid var(--sun);outline-offset:2px}
+  .q-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 2px 8px;font-weight:900;font-size:17px;color:var(--ink2)}
+  .q-card{background:var(--panel2);border:3px dashed var(--line);border-radius:22px;padding:18px 16px;text-align:center}
+  .q-visual{font-size:clamp(52px,10vw,84px);line-height:1.25;word-break:break-all;white-space:pre-line}
+  .q-visual.small{font-size:clamp(38px,7vw,56px);letter-spacing:.12em}
+  .q-text{font-size:clamp(22px,3.6vw,30px);font-weight:900;margin:8px 0 2px;line-height:1.4}
+  .q-hint{font-size:19px;color:var(--ink2);font-weight:800;min-height:28px}
+  .speak-btn{
+    margin-top:12px;font-size:21px;font-weight:900;color:#fff;padding:12px 26px;border-radius:999px;
+    background:linear-gradient(90deg,#ff9d3c,var(--sun));box-shadow:0 5px 0 #d97e06;
+  }
+  .speak-btn:active{transform:translateY(3px);box-shadow:none}
+  .options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media (max-width:480px){ .options{grid-template-columns:1fr} }
+  .options button{
+    font-size:clamp(24px,4.4vw,34px);font-weight:900;padding:16px 8px;border-radius:20px;
+    background:var(--panel);border:4px solid var(--line);min-height:76px;line-height:1.25;
+  }
+  .options button:hover{border-color:var(--pink)}
+  .options button.correct{background:#d9fbe8;border-color:var(--mint);color:#0c6b52}
+  .options button.tried{opacity:.45}
+  .options button.shake{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .feedback{min-height:40px;text-align:center;font-size:clamp(19px,3.2vw,24px);font-weight:900;margin-top:14px;line-height:1.4}
+  .feedback.good{color:#0c9a6c}
+  .feedback.gentle{color:#e07b1f}
+  .next-btn{
+    display:none;width:100%;margin-top:8px;font-size:24px;font-weight:900;color:#fff;padding:14px;border-radius:20px;
+    background:linear-gradient(90deg,var(--mint),#2bb3d8);box-shadow:0 6px 0 #178a70;
+  }
+  .next-btn.show{display:block}
+  .celebrate{animation:pop .55s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+
+
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media (max-width:560px){ .levels{grid-template-columns:1fr 1fr} .level-btn{font-size:16px;min-height:96px} .level-btn .licon{font-size:28px} }
+  .level-btn{background:var(--panel2);border:4px solid var(--line);border-radius:20px;padding:14px 8px;font-size:18px;font-weight:900;line-height:1.45;min-height:104px}
+  .level-btn .licon{font-size:36px;display:block;line-height:1.2}
+  .level-btn .lprog{display:block;font-size:15px;color:var(--ink2);font-weight:800;margin-top:2px}
+  .level-btn.done{border-color:var(--sun);background:linear-gradient(180deg,#fff6d9,#ffe9f5);color:#7a4a00}
+  @media (prefers-color-scheme: dark){ .level-btn.done{color:#ffe9b8;background:linear-gradient(180deg,#5c4a1e,#43275c)} }
+  .level-btn.active{outline:4px solid var(--pink);outline-offset:2px}
+  .levels-title{font-size:19px;font-weight:900;text-align:center;margin-top:16px}
+  .done-panel{display:none;margin-top:16px;text-align:center;background:linear-gradient(180deg,#fff6d9,#ffe9f5);border:4px solid var(--sun);border-radius:24px;padding:20px 16px;color:#7a4a00}
+  .done-panel.show{display:block;animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+  .done-panel .big-icon{font-size:72px;line-height:1.15}
+  .done-panel .done-title{font-size:28px;font-weight:900}
+  .done-panel .done-sub{font-size:18px;font-weight:800;margin-top:4px}
+  .done-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .done-btns button{font-size:19px;font-weight:900;color:#fff;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 5px 0 #c93a8d}
+  .done-btns button.alt{background:linear-gradient(90deg,var(--mint),#2bb3d8);box-shadow:0 5px 0 #178a70}
+  .back-levels{background:var(--panel2);border:3px solid var(--line);border-radius:999px;font-size:16px;font-weight:900;padding:8px 16px}
+
+  .level-btn .ltopic{display:block;font-size:16px;color:var(--ink2);font-weight:800}
+  .level-btn .lstars{display:inline-block;margin-top:4px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--pink),var(--purple));padding:3px 12px;border-radius:999px}
+  .options button .opt-zhuyin{display:block;font-size:clamp(16px,2.8vw,21px);font-weight:800;color:var(--ink2);margin-top:2px;letter-spacing:.06em}
+  .options button.correct .opt-zhuyin{color:#0c6b52}
+  .match-board{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
+  .match-col{display:flex;flex-direction:column;gap:12px}
+  .match-col-title{font-size:16px;font-weight:900;color:var(--ink2);text-align:center}
+  .match-mid{align-self:center;font-size:30px}
+  .match-tile{font-size:clamp(34px,7vw,46px);font-weight:900;padding:10px 6px 8px;border-radius:20px;background:var(--panel);border:4px solid var(--line);min-height:92px;line-height:1.15;width:100%}
+  .match-tile .opt-zhuyin{display:block;font-size:clamp(16px,2.8vw,21px);font-weight:800;color:var(--ink2);margin-top:2px}
+  .match-tile.selected{border-color:var(--sun);background:#fff6d9;outline:4px solid var(--pink);outline-offset:2px;transform:scale(1.04);color:#7a4a00}
+  .match-tile.matched{background:#d9fbe8;border-color:var(--mint);color:#0c6b52;opacity:1}
+  .match-tile.matched .opt-zhuyin{color:#0c6b52}
+  .match-tile.shake{animation:shake .45s}
+  .match-done{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:44px}
+  .match-chip{font-size:22px;font-weight:900;background:#d9fbe8;border:3px solid var(--mint);color:#0c6b52;border-radius:999px;padding:6px 18px}
+  .match-chip .opt-zhuyin{font-size:15px;font-weight:800;margin-left:6px}
+  @media (max-width:480px){ .match-board{gap:6px} .match-mid{font-size:20px} }
+
+  /* wardrobe */
+  .series-title{font-size:20px;font-weight:900;margin:16px 0 10px}
+  .series-title:first-child{margin-top:2px}
+  .wardrobe{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+  .item{
+    background:var(--panel2);border:4px solid var(--line);border-radius:20px;padding:12px 6px 10px;text-align:center;
+    font-size:15px;font-weight:800;line-height:1.35;min-height:118px;
+  }
+  .item .icon{font-size:46px;display:block;line-height:1.2}
+  .item.equipped{border-color:var(--pink);background:linear-gradient(180deg,#ffe3f2,#f3e8ff);color:#7a1f5c}
+  @media (prefers-color-scheme: dark){ .item.equipped{color:#ffd9ee;background:linear-gradient(180deg,#5c2a63,#43275c)} }
+  .item .badge{display:inline-block;margin-top:4px;font-size:13px;font-weight:900;padding:2px 10px;border-radius:999px;background:var(--pink);color:#fff}
+  .item.locked{opacity:.55;filter:grayscale(.7)}
+  .wardrobe-tip{font-size:16px;font-weight:700;color:var(--ink2);text-align:center;margin-top:14px;line-height:1.5}
+
+  /* gacha */
+  .gacha-box{text-align:center;padding:6px 0 2px}
+  .machine{position:relative;width:min(300px,80vw);margin:0 auto}
+  .machine.shaking{animation:mshake .12s infinite}
+  @keyframes mshake{0%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(2px,-2px) rotate(1deg)}100%{transform:translate(-2px,1px) rotate(-1deg)}}
+  .globe{
+    width:230px;height:230px;margin:0 auto;border-radius:50%;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(210,235,255,.55) 45%,rgba(180,200,255,.35));
+    border:6px solid #ffb9dd;box-shadow:inset 0 -18px 30px rgba(155,107,255,.25),0 12px 26px rgba(190,90,180,.25);
+  }
+  .capsule{position:absolute;width:52px;height:52px;border-radius:50%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 6px 8px 0 rgba(255,255,255,.55)}
+  .capsule::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.85)}
+  .machine-base{width:250px;margin:-14px auto 0;background:linear-gradient(180deg,#ff8fc0,var(--pink-d));border-radius:24px;padding:16px 10px 14px;color:#fff;position:relative;z-index:2;box-shadow:0 8px 0 #c93a8d}
+  .knob{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,var(--sun));border:5px solid #fff;margin:0 auto;position:relative;transition:transform .6s}
+  .knob::after{content:"";position:absolute;left:50%;top:6px;width:8px;height:22px;margin-left:-4px;border-radius:4px;background:#d97e06}
+  .knob.turn{transform:rotate(360deg)}
+  .slot{width:96px;height:54px;background:#7a1f5c;border-radius:14px;margin:12px auto 0;position:relative;overflow:hidden}
+  .drop-ball{position:absolute;left:50%;top:-56px;width:50px;height:50px;margin-left:-25px;border-radius:50%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 6px 8px 0 rgba(255,255,255,.55)}
+  .drop-ball::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.85)}
+  .drop-ball.fall{animation:fall .8s cubic-bezier(.3,1.4,.5,1) forwards}
+  @keyframes fall{0%{top:-56px}70%{top:6px}85%{top:-2px}100%{top:3px}}
+  .gacha-btn{
+    margin-top:18px;font-size:clamp(21px,3.6vw,26px);font-weight:900;color:#fff;padding:15px 30px;border-radius:999px;
+    background:linear-gradient(90deg,var(--purple),var(--pink));box-shadow:0 7px 0 #6a3fd4;max-width:100%;
+  }
+  .gacha-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 #6a3fd4}
+  .gacha-btn:disabled{opacity:.55;cursor:default}
+  .gacha-msg{min-height:38px;font-size:19px;font-weight:900;margin-top:14px;line-height:1.5}
+  .reveal{display:none;margin-top:8px;background:linear-gradient(180deg,#fff6d9,#ffe9f5);border:4px solid var(--sun);border-radius:24px;padding:18px;color:#7a4a00}
+  .reveal.show{display:block;animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+  .reveal .icon{font-size:76px;line-height:1.15}
+  .reveal .name{font-size:28px;font-weight:900}
+  .reveal .series{font-size:17px;font-weight:800;color:#b06a00}
+  .wear-btn{margin-top:12px;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--pink),var(--purple));padding:12px 28px;border-radius:999px;box-shadow:0 5px 0 #c93a8d}
+  .go-quiz-btn{margin-top:6px;font-size:19px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--mint),#2bb3d8);padding:12px 24px;border-radius:999px;box-shadow:0 5px 0 #178a70;display:none}
+  .go-quiz-btn.show{display:inline-block}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:50;
+    background:#5b2a5e;color:#fff;font-size:17px;font-weight:800;line-height:1.5;
+    padding:13px 20px;border-radius:18px;max-width:min(92vw,520px);text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.3);transition:all .3s;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .parent-zone{margin-top:20px;border-top:2px dashed var(--line);padding-top:12px;text-align:center}
+  .parent-zone summary{font-size:14px;color:var(--ink2);font-weight:700;cursor:pointer;padding:8px;min-height:36px}
+  .clear-btn{margin-top:8px;font-size:15px;font-weight:800;background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:10px 18px;color:var(--ink2)}
+  .clear-btn.confirm{background:#ffe1e1;border-color:var(--red);color:#b02a2a}
+  .parent-note{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){
+    .particle,.machine.shaking{animation:none}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>👑 夢幻公主與魔法少女衣櫥 🪄</h1>
+  <p class="subtitle">小一闖關派對（南一版小一基礎）：答題賺星星 ➔ 轉扭蛋 ➔ 幫小公主換裝打扮！</p>
+
+  <div class="layout">
+    <!-- ===== left stage ===== -->
+    <section class="stage-card" aria-label="夢幻更衣室">
+      <div class="stage bg-castle" id="stage">
+        <div class="scenery" id="scenery"></div>
+        <svg class="girl" viewBox="0 0 400 500" role="img" aria-label="穿著夢幻服飾的 Q 版小女孩">
+          <!-- rainbow wings (behind) -->
+          <g id="layer-wings" style="display:none">
+            <g opacity=".92">
+              <ellipse cx="92" cy="235" rx="86" ry="40" fill="#ff8fc0" transform="rotate(-32 92 235)"/>
+              <ellipse cx="98" cy="248" rx="72" ry="32" fill="#ffb020" transform="rotate(-32 98 248)"/>
+              <ellipse cx="104" cy="260" rx="58" ry="25" fill="#7ee2a8" transform="rotate(-32 104 260)"/>
+              <ellipse cx="110" cy="271" rx="44" ry="18" fill="#7cc4ff" transform="rotate(-32 110 271)"/>
+              <ellipse cx="308" cy="235" rx="86" ry="40" fill="#ff8fc0" transform="rotate(32 308 235)"/>
+              <ellipse cx="302" cy="248" rx="72" ry="32" fill="#ffb020" transform="rotate(32 302 248)"/>
+              <ellipse cx="296" cy="260" rx="58" ry="25" fill="#7ee2a8" transform="rotate(32 296 260)"/>
+              <ellipse cx="290" cy="271" rx="44" ry="18" fill="#7cc4ff" transform="rotate(32 290 271)"/>
+              <text x="52" y="205" font-size="24">✨</text><text x="326" y="205" font-size="24">✨</text>
+              <text x="70" y="300" font-size="20">⭐</text><text x="308" y="300" font-size="20">⭐</text>
+            </g>
+          </g>
+
+          <!-- back: butterfly fairy wings -->
+          <g id="layer-fairywings" style="display:none">
+            <g opacity=".95">
+              <path d="M196 252 C130 168 52 150 34 196 C18 238 74 282 188 282 Z" fill="#ffb3e2" stroke="#e84e9b" stroke-width="4"/>
+              <path d="M204 252 C270 168 348 150 366 196 C382 238 326 282 212 282 Z" fill="#ffb3e2" stroke="#e84e9b" stroke-width="4"/>
+              <path d="M192 286 C126 272 66 292 72 330 C78 366 140 362 194 322 Z" fill="#c9b3ff" stroke="#7c4dff" stroke-width="4"/>
+              <path d="M208 286 C274 272 334 292 328 330 C322 366 260 362 206 322 Z" fill="#c9b3ff" stroke="#7c4dff" stroke-width="4"/>
+              <circle cx="96" cy="216" r="17" fill="#ff6fb5"/><circle cx="304" cy="216" r="17" fill="#ff6fb5"/>
+              <circle cx="140" cy="240" r="11" fill="#7cc4ff"/><circle cx="260" cy="240" r="11" fill="#7cc4ff"/>
+              <circle cx="122" cy="322" r="12" fill="#ffd23c"/><circle cx="278" cy="322" r="12" fill="#ffd23c"/>
+              <text x="52" y="182" font-size="20">✨</text><text x="330" y="182" font-size="20">✨</text>
+            </g>
+          </g>
+
+          <!-- back hair -->
+          <path d="M200 52 C128 52 104 118 108 190 C111 248 96 300 118 330 C132 348 150 336 154 318 L246 318 C250 336 268 348 282 330 C304 300 289 248 292 190 C296 118 272 52 200 52 Z" fill="#8a4b2a"/>
+          <path d="M200 52 C140 52 116 104 116 170 C132 120 160 92 200 92 C240 92 268 120 284 170 C284 104 260 52 200 52 Z" fill="#a35c33"/>
+
+          <!-- legs -->
+          <rect x="168" y="352" width="24" height="86" rx="12" fill="#ffd9c2"/>
+          <rect x="208" y="352" width="24" height="86" rx="12" fill="#ffd9c2"/>
+          <rect x="166" y="402" width="28" height="20" rx="8" fill="#ffffff"/>
+          <rect x="206" y="402" width="28" height="20" rx="8" fill="#ffffff"/>
+
+          <!-- shoes: crystal -->
+          <g id="layer-crystal" style="display:none">
+            <path d="M158 448 C158 430 176 424 188 432 L196 446 C198 456 190 462 178 462 L166 462 C160 462 158 456 158 448 Z" fill="#bfe9ff" stroke="#7cc4ff" stroke-width="3"/>
+            <path d="M242 448 C242 430 224 424 212 432 L204 446 C202 456 210 462 222 462 L234 462 C240 462 242 456 242 448 Z" fill="#bfe9ff" stroke="#7cc4ff" stroke-width="3"/>
+            <text x="166" y="446" font-size="17">💎</text><text x="216" y="446" font-size="17">💎</text>
+          </g>
+          <!-- shoes: magic boots -->
+          <g id="layer-boots" style="display:none">
+            <path d="M162 368 L196 368 L196 446 C196 458 188 464 176 464 L166 464 C162 464 160 460 160 454 L160 448 C160 440 162 434 162 428 Z" fill="#7c4dff"/>
+            <path d="M238 368 L204 368 L204 446 C204 458 212 464 224 464 L234 464 C238 464 240 460 240 454 L240 448 C240 440 238 434 238 428 Z" fill="#7c4dff"/>
+            <rect x="160" y="360" width="38" height="18" rx="9" fill="#ff6fb5"/>
+            <rect x="202" y="360" width="38" height="18" rx="9" fill="#ff6fb5"/>
+            <text x="168" y="412" font-size="20">⭐</text><text x="212" y="412" font-size="20">⭐</text>
+            <text x="172" y="442" font-size="15">✨</text><text x="214" y="442" font-size="15">✨</text>
+          </g>
+
+          <!-- shoes: rainbow ballet shoes -->
+          <g id="layer-ballet" style="display:none">
+            <path d="M164 392 L194 380 M194 392 L164 380 M164 416 L194 404 M194 416 L164 404" stroke="#ff6fb5" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 392 L236 380 M236 392 L206 380 M206 416 L236 404 M236 416 L206 404" stroke="#ff6fb5" stroke-width="7" stroke-linecap="round"/>
+            <path d="M158 450 C158 430 176 422 190 432 L198 448 C200 458 192 464 178 464 L166 464 C160 464 158 458 158 450 Z" fill="#ff8fc0" stroke="#e84e9b" stroke-width="3"/>
+            <path d="M242 450 C242 430 224 422 210 432 L202 448 C200 458 208 464 222 464 L234 464 C240 464 242 458 242 450 Z" fill="#ff8fc0" stroke="#e84e9b" stroke-width="3"/>
+            <path d="M160 452 L196 452" stroke="#ffd23c" stroke-width="6" stroke-linecap="round"/>
+            <path d="M204 452 L240 452" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>
+            <text x="166" y="446" font-size="16">🎀</text><text x="218" y="446" font-size="16">🎀</text>
+          </g>
+
+          <!-- base outfit (under dresses) -->
+          <path d="M164 238 L236 238 L252 360 L148 360 Z" fill="#d9c8ff"/>
+          <rect x="186" y="214" width="28" height="34" rx="10" fill="#ffd9c2"/>
+
+          <!-- dress: princess -->
+          <g id="layer-princess-dress" style="display:none">
+            <path d="M200 228 C168 228 156 248 158 272 C132 300 116 340 112 382 C150 404 250 404 288 382 C284 340 268 300 242 272 C244 248 232 228 200 228 Z" fill="#ff9ecd"/>
+            <path d="M158 272 C132 300 116 340 112 382 C150 404 250 404 288 382 C284 340 268 300 242 272 C228 288 172 288 158 272 Z" fill="#ff7fb8"/>
+            <path d="M112 382 C150 404 250 404 288 382 L284 364 C246 384 154 384 116 364 Z" fill="#ffffff" opacity=".9"/>
+            <circle cx="146" cy="372" r="9" fill="#fff"/><circle cx="176" cy="382" r="9" fill="#fff"/>
+            <circle cx="206" cy="384" r="9" fill="#fff"/><circle cx="236" cy="380" r="9" fill="#fff"/>
+            <circle cx="262" cy="368" r="9" fill="#fff"/>
+            <path d="M168 236 Q200 256 232 236 L226 262 Q200 276 174 262 Z" fill="#ffffff"/>
+            <text x="188" y="322" font-size="26">🎀</text>
+            <text x="140" y="330" font-size="18">✨</text><text x="244" y="330" font-size="18">✨</text>
+            <circle cx="200" cy="252" r="8" fill="#ff4f9a"/><circle cx="200" cy="252" r="3.5" fill="#ffd6ec"/>
+          </g>
+          <!-- dress: magic -->
+          <g id="layer-magic-dress" style="display:none">
+            <path d="M200 228 C168 228 156 248 158 270 L140 376 L172 356 L188 384 L200 360 L212 384 L228 356 L260 376 L242 270 C244 248 232 228 200 228 Z" fill="#7c4dff"/>
+            <path d="M158 270 L140 376 L172 356 L188 384 L200 360 L212 384 L228 356 L260 376 L242 270 C226 286 174 286 158 270 Z" fill="#9b6bff"/>
+            <path d="M166 234 Q200 254 234 234 L228 260 Q200 274 172 260 Z" fill="#ffd6ec"/>
+            <text x="156" y="322" font-size="22">⭐</text><text x="222" y="318" font-size="22">🌙</text>
+            <text x="188" y="342" font-size="20">✨</text><text x="168" y="292" font-size="16">💫</text>
+            <text x="218" y="290" font-size="16">⭐</text>
+            <path d="M184 252 L200 238 L216 252 L208 270 L192 270 Z" fill="#ffb020"/>
+            <circle cx="200" cy="254" r="6" fill="#ff6fb5"/>
+          </g>
+          <!-- dress: bear -->
+          <g id="layer-bear-dress" style="display:none">
+            <path d="M162 252 L238 252 L262 378 C228 394 172 394 138 378 Z" fill="#ffb3d9"/>
+            <path d="M138 378 C172 394 228 394 262 378 L258 358 C226 372 174 372 142 358 Z" fill="#ff8fc0"/>
+            <rect x="168" y="228" width="18" height="34" rx="8" fill="#ff8fc0"/>
+            <rect x="214" y="228" width="18" height="34" rx="8" fill="#ff8fc0"/>
+            <circle cx="177" cy="262" r="7" fill="#fff"/><circle cx="223" cy="262" r="7" fill="#fff"/>
+            <path d="M170 252 Q200 272 230 252 L230 240 Q200 258 170 240 Z" fill="#ffffff"/>
+            <g>
+              <circle cx="178" cy="306" r="13" fill="#c98a5a"/><circle cx="222" cy="306" r="13" fill="#c98a5a"/>
+              <circle cx="178" cy="306" r="6.5" fill="#f3d3ae"/><circle cx="222" cy="306" r="6.5" fill="#f3d3ae"/>
+              <circle cx="200" cy="322" r="27" fill="#c98a5a"/>
+              <ellipse cx="200" cy="332" rx="13" ry="10" fill="#f7e3c8"/>
+              <circle cx="190" cy="318" r="3.6" fill="#4a2c14"/><circle cx="210" cy="318" r="3.6" fill="#4a2c14"/>
+              <ellipse cx="200" cy="328" rx="4.5" ry="3.4" fill="#4a2c14"/>
+              <circle cx="182" cy="328" r="5" fill="#ffb3d9" opacity=".8"/><circle cx="218" cy="328" r="5" fill="#ffb3d9" opacity=".8"/>
+            </g>
+          </g>
+
+          <!-- dress: mermaid tail -->
+          <g id="layer-mermaid" style="display:none">
+            <path d="M164 232 Q200 254 236 232 L232 272 Q200 288 168 272 Z" fill="#ff8fc0"/>
+            <circle cx="182" cy="250" r="9" fill="#ffb3d9"/><circle cx="218" cy="250" r="9" fill="#ffb3d9"/>
+            <text x="190" y="260" font-size="18">🐚</text>
+            <path d="M166 268 C158 330 166 392 188 438 L212 438 C234 392 242 330 234 268 Q200 286 166 268 Z" fill="#2bb3a3"/>
+            <path d="M166 268 C158 330 166 392 188 438 L200 438 C186 384 182 326 186 278 Q174 276 166 268 Z" fill="#3ec6a7"/>
+            <g fill="none" stroke="#b8f2e4" stroke-width="3.5" opacity=".9">
+              <path d="M172 302 a14 14 0 0 0 28 0 a14 14 0 0 0 28 0"/>
+              <path d="M176 336 a13 13 0 0 0 26 0 a13 13 0 0 0 26 0"/>
+              <path d="M182 368 a12 12 0 0 0 24 0 a12 12 0 0 0 24 0"/>
+              <path d="M188 400 a11 11 0 0 0 22 0 a11 11 0 0 0 22 0"/>
+            </g>
+            <path d="M188 436 C160 428 138 442 132 470 C154 478 182 470 200 452 C218 470 246 478 268 470 C262 442 240 428 212 436 Q200 446 188 436 Z" fill="#7ee2d8" stroke="#2bb3a3" stroke-width="4" stroke-linejoin="round"/>
+            <text x="146" y="330" font-size="18">🫧</text><text x="238" y="356" font-size="16">🫧</text>
+            <text x="156" y="402" font-size="16">⭐</text>
+          </g>
+          <!-- dress: sakura dress -->
+          <g id="layer-sakura" style="display:none">
+            <path d="M200 228 C168 228 156 248 158 270 C136 298 122 336 118 378 C154 398 246 398 282 378 C278 336 264 298 242 270 C244 248 232 228 200 228 Z" fill="#ffe3f2"/>
+            <path d="M158 270 C136 298 122 336 118 378 C154 398 246 398 282 378 C278 336 264 298 242 270 C228 286 172 286 158 270 Z" fill="#ffc7e0"/>
+            <path d="M166 234 Q200 256 234 234 L228 262 Q200 278 172 262 Z" fill="#ffffff"/>
+            <path d="M164 272 Q200 290 236 272 L236 290 Q200 306 164 290 Z" fill="#ff6fb5"/>
+            <text x="188" y="298" font-size="24">🎀</text>
+            <text x="136" y="330" font-size="26">🌸</text><text x="238" y="326" font-size="26">🌸</text>
+            <text x="184" y="356" font-size="30">🌸</text><text x="150" y="368" font-size="20">🌸</text>
+            <text x="228" y="366" font-size="20">🌸</text><text x="202" y="322" font-size="18">🌸</text>
+          </g>
+
+          <!-- arms -->
+          <path d="M162 248 C138 262 124 292 128 322 C130 336 146 338 152 326 C160 308 164 282 170 264 Z" fill="#ffd9c2"/>
+          <path d="M238 248 C262 262 276 292 272 322 C270 336 254 338 248 326 C240 308 236 282 230 264 Z" fill="#ffd9c2"/>
+          <circle cx="140" cy="330" r="13" fill="#ffd9c2"/>
+          <circle cx="260" cy="330" r="13" fill="#ffd9c2"/>
+          <path d="M154 242 C140 250 132 262 130 276 L156 286 C160 270 164 256 168 248 Z" fill="#ffffff" opacity=".92"/>
+          <path d="M246 242 C260 250 268 262 270 276 L244 286 C240 270 236 256 232 248 Z" fill="#ffffff" opacity=".92"/>
+
+          <!-- head / face -->
+          <ellipse cx="200" cy="150" rx="66" ry="62" fill="#ffe3cf"/>
+          <path d="M134 148 C130 92 162 62 200 62 C238 62 270 92 266 148 C252 112 232 100 214 108 C222 96 218 86 206 82 C196 98 168 100 154 116 C144 126 138 136 134 148 Z" fill="#8a4b2a"/>
+          <path d="M132 140 C126 190 130 232 142 258 L158 250 C148 214 146 176 150 146 Z" fill="#8a4b2a"/>
+          <path d="M268 140 C274 190 270 232 258 258 L242 250 C252 214 254 176 250 146 Z" fill="#8a4b2a"/>
+          <ellipse cx="172" cy="156" rx="10" ry="14" fill="#3a2140"/>
+          <ellipse cx="228" cy="156" rx="10" ry="14" fill="#3a2140"/>
+          <circle cx="176" cy="150" r="4" fill="#fff"/><circle cx="232" cy="150" r="4" fill="#fff"/>
+          <circle cx="169" cy="162" r="2.2" fill="#fff"/><circle cx="225" cy="162" r="2.2" fill="#fff"/>
+          <path d="M158 138 Q172 130 186 138" stroke="#8a4b2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M214 138 Q228 130 242 138" stroke="#8a4b2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M160 146 l-8 -5 M240 146 l8 -5" stroke="#3a2140" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="152" cy="182" rx="14" ry="8" fill="#ffb3d9" opacity=".85"/>
+          <ellipse cx="248" cy="182" rx="14" ry="8" fill="#ffb3d9" opacity=".85"/>
+          <path d="M186 184 Q200 198 214 184 Q200 192 186 184 Z" fill="#ff6b9d"/>
+          <path d="M188 185 Q200 196 212 185" stroke="#e84e7e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+          <!-- head: crown -->
+          <g id="layer-crown" style="display:none">
+            <path d="M158 92 L150 48 L180 72 L200 38 L220 72 L250 48 L242 92 Z" fill="#ffd23c" stroke="#e8a90c" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="156" y="88" width="88" height="16" rx="8" fill="#ffb020" stroke="#e8a90c" stroke-width="3"/>
+            <circle cx="200" cy="96" r="7" fill="#ff4f9a"/><circle cx="174" cy="96" r="5.5" fill="#4db6ff"/><circle cx="226" cy="96" r="5.5" fill="#3ec6a7"/>
+            <circle cx="150" cy="46" r="7" fill="#ffd23c"/><circle cx="200" cy="36" r="8" fill="#ffd23c"/><circle cx="250" cy="46" r="7" fill="#ffd23c"/>
+            <text x="132" y="60" font-size="18">✨</text><text x="252" y="60" font-size="18">✨</text>
+          </g>
+          <!-- head: bow veil -->
+          <g id="layer-veil" style="display:none">
+            <path d="M146 92 C120 150 118 230 134 292 L160 282 C148 220 150 150 162 104 Z" fill="#ffd6ec" opacity=".55"/>
+            <path d="M254 92 C280 150 282 230 266 292 L240 282 C252 220 250 150 238 104 Z" fill="#ffd6ec" opacity=".55"/>
+            <path d="M200 84 L158 58 C146 52 136 64 140 80 L146 104 C148 116 162 120 172 112 L200 94 Z" fill="#ff6fb5"/>
+            <path d="M200 84 L242 58 C254 52 264 64 260 80 L254 104 C252 116 238 120 228 112 L200 94 Z" fill="#ff6fb5"/>
+            <path d="M200 84 L166 68 L172 104 L200 94 Z" fill="#ff8fc0"/>
+            <path d="M200 84 L234 68 L228 104 L200 94 Z" fill="#ff8fc0"/>
+            <circle cx="200" cy="88" r="13" fill="#e84e9b"/>
+            <circle cx="200" cy="88" r="6" fill="#ffd6ec"/>
+          </g>
+          <!-- head: star-moon clip -->
+          <g id="layer-clip" style="display:none">
+            <path d="M262 92 A30 30 0 1 0 262 140 A23 23 0 1 1 262 92 Z" fill="#ffd23c" stroke="#e8a90c" stroke-width="3"/>
+            <path d="M238 78 l5.5 12 13 1.6 -9.6 8.9 2.6 12.8 -11.5 -6.4 -11.5 6.4 2.6 -12.8 -9.6 -8.9 13 -1.6 Z" fill="#ff6fb5" stroke="#e84e9b" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="238" cy="96" r="4" fill="#fff"/>
+            <text x="196" y="72" font-size="17">✨</text><text x="268" y="66" font-size="15">⭐</text>
+          </g>
+          <!-- head: cat ears -->
+          <g id="layer-catears" style="display:none">
+            <path d="M146 96 L132 40 L188 66 Z" fill="#ffffff" stroke="#f0c9dd" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M254 96 L268 40 L212 66 Z" fill="#ffffff" stroke="#f0c9dd" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M150 84 L142 56 L172 70 Z" fill="#ffb3d9"/>
+            <path d="M250 84 L258 56 L228 70 Z" fill="#ffb3d9"/>
+            <path d="M146 92 Q200 66 254 92" stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <circle cx="200" cy="76" r="8" fill="#ffd23c"/><circle cx="200" cy="76" r="3" fill="#e8a90c"/>
+          </g>
+          <!-- head: bunny band -->
+          <g id="layer-bunnyband" style="display:none">
+            <path d="M162 84 C138 40 128 8 140 2 C156 -4 172 44 176 80 Z" fill="#ffffff" stroke="#f0c9dd" stroke-width="4"/>
+            <path d="M238 84 C262 40 272 8 260 2 C244 -4 228 44 224 80 Z" fill="#ffffff" stroke="#f0c9dd" stroke-width="4"/>
+            <path d="M160 72 C146 42 140 20 146 14 C156 10 164 44 166 70 Z" fill="#ffb3d9"/>
+            <path d="M240 72 C254 42 260 20 254 14 C244 10 236 44 234 70 Z" fill="#ffb3d9"/>
+            <path d="M146 94 Q200 64 254 94" stroke="#ff8fc0" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <text x="188" y="82" font-size="20">🎀</text>
+          </g>
+
+          <!-- head: unicorn band -->
+          <g id="layer-unicorn" style="display:none">
+            <path d="M148 94 L138 52 L176 72 Z" fill="#ffffff" stroke="#f0c9dd" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M252 94 L262 52 L224 72 Z" fill="#ffffff" stroke="#f0c9dd" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M152 84 L146 64 L166 74 Z" fill="#ffb3d9"/>
+            <path d="M248 84 L254 64 L234 74 Z" fill="#ffb3d9"/>
+            <path d="M200 8 L182 84 L218 84 Z" fill="#ffd23c" stroke="#e8a90c" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M191 44 L210 36 M186 64 L214 54" stroke="#ff6fb5" stroke-width="6" stroke-linecap="round"/>
+            <path d="M146 96 Q200 66 254 96" stroke="#c9b3ff" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <text x="152" y="96" font-size="22">🌸</text><text x="226" y="96" font-size="22">🌼</text>
+            <text x="188" y="92" font-size="18">⭐</text>
+          </g>
+
+          <!-- hand: bouquet -->
+          <g id="layer-bouquet" style="display:none">
+            <path d="M260 330 L238 396 L286 396 Z" fill="#fff3d6" stroke="#f0d9a8" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M260 330 L248 368 M260 330 L260 372 M260 330 L272 368" stroke="#3ec6a7" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="236" cy="316" r="17" fill="#ff4f7e"/><circle cx="262" cy="302" r="19" fill="#ff6fb5"/>
+            <circle cx="286" cy="318" r="16" fill="#ff8fc0"/><circle cx="248" cy="332" r="14" fill="#ffb3d9"/>
+            <circle cx="276" cy="336" r="13" fill="#ff4f7e"/>
+            <path d="M254 302 a8 8 0 1 1 12 6 a6 6 0 1 0 -8 -8" fill="none" stroke="#c2185b" stroke-width="3"/>
+            <path d="M230 316 a7 7 0 1 1 10 5" fill="none" stroke="#c2185b" stroke-width="3"/>
+            <ellipse cx="222" cy="338" rx="13" ry="7" fill="#3ec6a7" transform="rotate(-30 222 338)"/>
+            <ellipse cx="298" cy="340" rx="13" ry="7" fill="#3ec6a7" transform="rotate(30 298 340)"/>
+            <text x="252" y="392" font-size="17">🎀</text>
+          </g>
+          <!-- hand: magic wand -->
+          <g id="layer-wand" style="display:none">
+            <rect x="254" y="238" width="11" height="104" rx="5.5" fill="#ffb020" transform="rotate(14 260 290)"/>
+            <path d="M292 176 l11 25 27 3.4 -20 18.4 5.4 26.6 -23.4 -13.2 -23.4 13.2 5.4 -26.6 -20 -18.4 27 -3.4 Z" fill="#ffd23c" stroke="#e8a90c" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M292 200 c-6 -9 -22 -4 -22 7 c0 10 12 15 22 23 c10 -8 22 -13 22 -23 c0 -11 -16 -16 -22 -7 Z" fill="#ff4f9a"/>
+            <path d="M330 196 a17 17 0 1 0 0 30 a13 13 0 1 1 0 -30 Z" fill="#9b6bff"/>
+            <text x="238" y="196" font-size="20">✨</text><text x="322" y="160" font-size="18">⭐</text>
+            <text x="312" y="262" font-size="16">✨</text>
+          </g>
+          <!-- hand: bunny doll (held) -->
+          <g id="layer-bunnydoll" style="display:none">
+            <ellipse cx="182" cy="262" rx="13" ry="34" fill="#ffb3d9" transform="rotate(-14 182 262)"/>
+            <ellipse cx="218" cy="262" rx="13" ry="34" fill="#ffb3d9" transform="rotate(14 218 262)"/>
+            <ellipse cx="182" cy="264" rx="6" ry="22" fill="#ffe3f2" transform="rotate(-14 182 264)"/>
+            <ellipse cx="218" cy="264" rx="6" ry="22" fill="#ffe3f2" transform="rotate(14 218 264)"/>
+            <ellipse cx="200" cy="348" rx="34" ry="30" fill="#ffb3d9"/>
+            <ellipse cx="200" cy="354" rx="19" ry="18" fill="#fff0f7"/>
+            <circle cx="200" cy="306" r="30" fill="#ffc7e0"/>
+            <circle cx="189" cy="302" r="4" fill="#5b2a5e"/><circle cx="211" cy="302" r="4" fill="#5b2a5e"/>
+            <circle cx="190.5" cy="300.5" r="1.4" fill="#fff"/><circle cx="212.5" cy="300.5" r="1.4" fill="#fff"/>
+            <ellipse cx="200" cy="311" rx="5" ry="3.6" fill="#ff6b9d"/>
+            <path d="M200 315 Q200 320 194 320 M200 315 Q200 320 206 320" stroke="#e84e7e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <circle cx="178" cy="314" r="6.5" fill="#ff8fc0" opacity=".8"/><circle cx="222" cy="314" r="6.5" fill="#ff8fc0" opacity=".8"/>
+            <ellipse cx="170" cy="338" rx="11" ry="8" fill="#ffb3d9" transform="rotate(28 170 338)"/>
+            <ellipse cx="230" cy="338" rx="11" ry="8" fill="#ffb3d9" transform="rotate(-28 230 338)"/>
+            <ellipse cx="180" cy="376" rx="13" ry="8" fill="#ffb3d9"/>
+            <ellipse cx="220" cy="376" rx="13" ry="8" fill="#ffb3d9"/>
+            <text x="214" y="286" font-size="17">🎀</text>
+          </g>
+
+          <!-- hand: heart bag -->
+          <g id="layer-heartbag" style="display:none">
+            <path d="M262 322 C286 336 300 354 302 376" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>
+            <path d="M302 382 c-10 -18 -44 -12 -44 10 c0 20 24 30 44 46 c20 -16 44 -26 44 -46 c0 -22 -34 -28 -44 -10 Z" fill="#ff4f9a" stroke="#c2185b" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M302 394 c-6 -10 -26 -7 -26 6 c0 12 14 18 26 27 c12 -9 26 -15 26 -27 c0 -13 -20 -16 -26 -6 Z" fill="#ff8fc0"/>
+            <circle cx="302" cy="380" r="7" fill="#ffd23c" stroke="#e8a90c" stroke-width="3"/>
+            <text x="290" y="420" font-size="18">⭐</text>
+            <text x="330" y="372" font-size="16">✨</text>
+          </g>
+
+          <!-- pet: white cat at feet -->
+          <g id="layer-catpet" style="display:none">
+            <path d="M96 452 C72 446 62 424 74 406" stroke="#ffffff" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <path d="M96 452 C72 446 62 424 74 406" stroke="#f0c9dd" stroke-width="15" fill="none" stroke-linecap="round" stroke-dasharray="0 999" opacity="0"/>
+            <ellipse cx="104" cy="448" rx="38" ry="27" fill="#ffffff"/>
+            <circle cx="80" cy="420" r="25" fill="#ffffff"/>
+            <path d="M62 406 L56 384 L78 396 Z" fill="#ffffff"/>
+            <path d="M96 404 L104 382 L112 402 Z" fill="#ffffff"/>
+            <path d="M64 402 L61 390 L74 397 Z" fill="#ffb3d9"/>
+            <path d="M98 400 L103 389 L108 400 Z" fill="#ffb3d9"/>
+            <circle cx="72" cy="420" r="3.6" fill="#5b2a5e"/><circle cx="90" cy="420" r="3.6" fill="#5b2a5e"/>
+            <ellipse cx="81" cy="428" rx="4" ry="2.8" fill="#ff6b9d"/>
+            <path d="M58 428 l-13 -3 M59 434 l-12 3 M104 428 l13 -3 M103 434 l12 3" stroke="#d9a7c4" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="62" cy="430" r="5.5" fill="#ffb3d9" opacity=".8"/><circle cx="100" cy="430" r="5.5" fill="#ffb3d9" opacity=".8"/>
+            <ellipse cx="86" cy="470" rx="13" ry="7" fill="#ffffff"/>
+            <ellipse cx="120" cy="470" rx="13" ry="7" fill="#ffffff"/>
+            <path d="M66 442 Q81 452 96 442" stroke="#ff6fb5" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="81" cy="450" r="6" fill="#ffd23c"/>
+          </g>
+        </svg>
+        <div class="flash" id="flash"></div>
+        <div class="photo-banner" id="photoBanner">💖 超級可愛！滿分造型！ 💖</div>
+      </div>
+
+      <div class="bg-switch" role="group" aria-label="切換背景場景">
+        <button type="button" data-bg="castle">🏰 公主城堡</button>
+        <button type="button" data-bg="starry">🌌 魔法星空</button>
+        <button type="button" data-bg="forest">🌳 森林草地</button>
+      </div>
+      <button type="button" class="photo-btn" id="photoBtn">📸 魔法拍照</button>
+    </section>
+
+    <!-- ===== right panel ===== -->
+    <section class="panel" aria-label="遊戲功能區">
+      <div class="status">
+        <div class="stat"><div class="big">✨ <span id="starCount">0</span></div><div class="lbl">魔法星星</div></div>
+        <div class="stat"><div class="big">👗 <span id="collectCount">3 / 21</span></div><div class="lbl">服飾收集</div></div>
+        <button type="button" class="sound-test" id="soundTestBtn">🔊<br>測試聲音</button>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" data-tab="quiz" class="active">⭐ 闖關賺星星</button>
+        <button type="button" data-tab="wardrobe">👗 我的魔法衣櫥</button>
+        <button type="button" data-tab="gacha">🎁 夢幻扭蛋機</button>
+      </div>
+
+      <!-- quiz tab -->
+      <div class="tabpage show" id="tab-quiz">
+        <div class="subjects">
+          <button type="button" class="subj-chinese active" data-subject="chinese">📖 國語城堡</button>
+          <button type="button" class="subj-math" data-subject="math">🔢 數學森林</button>
+          <button type="button" class="subj-english" data-subject="english">🔤 英文花園</button>
+        </div>
+        <div class="levels-title" id="levelsTitle">選一個關卡開始吧！（不用照順序喔）</div>
+        <div class="levels" id="levelSelect"></div>
+        <div id="quizArea" style="display:none">
+        <div class="q-meta"><span id="qProgress">第 1 / 8 題</span><button type="button" class="back-levels" id="backLevelsBtn">🗺️ 選關卡</button></div>
+        <div class="q-card" id="qCard">
+          <div class="q-visual" id="qVisual">🍎</div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-hint" id="qHint"></div>
+          <button type="button" class="speak-btn" id="speakBtn">🔊 唸給我聽</button>
+        </div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <button type="button" class="next-btn" id="nextBtn">下一題 ➔</button>
+        </div>
+        <div class="done-panel" id="donePanel">
+          <div class="big-icon">🏆</div>
+          <div class="done-title" id="doneTitle">過關啦！</div>
+          <div class="done-sub" id="doneSub">⭐ 已完成，拿到過關徽章！</div>
+          <div class="done-btns">
+            <button type="button" id="replayBtn">🔁 再玩一次這一關</button>
+            <button type="button" class="alt" id="nextLevelBtn">下一關 ➔</button>
+            <button type="button" class="alt" id="chooseLevelBtn">🗺️ 選其他關卡</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- wardrobe tab -->
+      <div class="tabpage" id="tab-wardrobe">
+        <div id="wardrobeList"></div>
+        <p class="wardrobe-tip">點一下穿上，再點一下脫下。<br>公主裙＋貓耳朵＋魔法棒，跨系列自由混搭！💖</p>
+      </div>
+
+      <!-- gacha tab -->
+      <div class="tabpage" id="tab-gacha">
+        <div class="gacha-box">
+          <div class="machine" id="machine">
+            <div class="globe" id="globe"></div>
+            <div class="machine-base">
+              <div class="knob" id="knob"></div>
+              <div class="slot"><div class="drop-ball" id="dropBall"></div></div>
+            </div>
+          </div>
+          <button type="button" class="gacha-btn" id="gachaBtn">🎁 轉扭蛋（30 顆 ✨）</button>
+          <div class="gacha-msg" id="gachaMsg" aria-live="polite">保證抽到還沒收集的新服飾，不會重複喔！</div>
+          <button type="button" class="go-quiz-btn" id="goQuizBtn">⭐ 去答題賺星星</button>
+          <div class="reveal" id="reveal">
+            <div style="font-size:19px;font-weight:900">🎉 恭喜抽到新服飾！</div>
+            <div class="icon" id="revealIcon">👑</div>
+            <div class="name" id="revealName"></div>
+            <div class="series" id="revealSeries"></div>
+            <button type="button" class="wear-btn" id="wearBtn">💖 馬上穿上看看</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="parent-zone">
+        <summary>家長區（清除進度）</summary>
+        <button type="button" class="clear-btn" id="clearBtn">清除全部進度，重新開始</button>
+        <div class="parent-note">題目範圍：南一版小一基礎（國語注音拼音、常用字與造詞連線／填空、數學 20 以內數與加減、時鐘與錢幣、英文字母 A–Z 與生活單字）。三科各五關、共 15 關，每關隨機抽 8 題：第一關每題 10 顆星、第二關 15 顆、第三關 20 顆、第四關 25 顆、第五關 30 顆；服飾共 21 件。星星、服飾、穿搭與關卡徽章會保存在這台裝置的瀏覽器裡，重新整理不會消失。</div>
+      </details>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= data ================= */
+  var SERIES = [
+    {id:"princess", name:"👑 夢幻公主系列"},
+    {id:"magic",    name:"🪄 魔法少女系列"},
+    {id:"animal",   name:"🐾 可愛小動物系列"},
+    {id:"dream",    name:"🌈 夢幻新品系列"}
+  ];
+  /* slot: head / dress / shoes / back / hand / pet */
+  var ITEMS = [
+    {id:"crown",         name:"閃亮金皇冠",       icon:"👑", series:"princess", slot:"head",  layer:"layer-crown"},
+    {id:"veil",          name:"粉紅蝴蝶結頭紗",   icon:"🎀", series:"princess", slot:"head",  layer:"layer-veil"},
+    {id:"princessDress", name:"蕾絲蓬蓬公主裙",   icon:"👗", series:"princess", slot:"dress", layer:"layer-princess-dress"},
+    {id:"crystal",       name:"玻璃水晶鞋",       icon:"👠", series:"princess", slot:"shoes", layer:"layer-crystal"},
+    {id:"bouquet",       name:"玫瑰花束",         icon:"💐", series:"princess", slot:"hand",  layer:"layer-bouquet"},
+    {id:"clip",          name:"星月魔法髮夾",     icon:"🌙", series:"magic",    slot:"head",  layer:"layer-clip"},
+    {id:"magicDress",    name:"星光百褶魔法裙",   icon:"✨", series:"magic",    slot:"dress", layer:"layer-magic-dress"},
+    {id:"wings",         name:"彩虹夢幻翅膀",     icon:"🦋", series:"magic",    slot:"back",  layer:"layer-wings"},
+    {id:"wand",          name:"愛心星月魔法棒",   icon:"🪄", series:"magic",    slot:"hand",  layer:"layer-wand"},
+    {id:"boots",         name:"閃亮魔法長靴",     icon:"👢", series:"magic",    slot:"shoes", layer:"layer-boots"},
+    {id:"catears",       name:"毛茸茸白貓耳朵",   icon:"🐱", series:"animal",   slot:"head",  layer:"layer-catears"},
+    {id:"bunnyband",     name:"垂耳小兔髮箍",     icon:"🐰", series:"animal",   slot:"head",  layer:"layer-bunnyband"},
+    {id:"bearDress",     name:"蓬鬆小熊吊帶裙",   icon:"🧸", series:"animal",   slot:"dress", layer:"layer-bear-dress"},
+    {id:"catpet",        name:"白色小貓咪夥伴",   icon:"🐈", series:"animal",   slot:"pet",   layer:"layer-catpet"},
+    {id:"bunnydoll",     name:"粉紅小兔子玩偶",   icon:"🐇", series:"animal",   slot:"hand",  layer:"layer-bunnydoll"},
+    {id:"mermaid",       name:"美人魚尾巴",       icon:"🧜‍♀️", series:"dream",    slot:"dress", layer:"layer-mermaid"},
+    {id:"unicorn",       name:"獨角獸髮箍",       icon:"🦄", series:"dream",    slot:"head",  layer:"layer-unicorn"},
+    {id:"fairyWings",    name:"蝴蝶仙子翅膀",     icon:"🧚", series:"dream",    slot:"back",  layer:"layer-fairywings"},
+    {id:"heartBag",      name:"愛心小提包",       icon:"👜", series:"dream",    slot:"hand",  layer:"layer-heartbag"},
+    {id:"sakuraDress",   name:"櫻花小洋裝",       icon:"🌸", series:"dream",    slot:"dress", layer:"layer-sakura"},
+    {id:"balletShoes",   name:"彩虹芭蕾舞鞋",     icon:"🩰", series:"dream",    slot:"shoes", layer:"layer-ballet"}
+  ];
+  var ITEM_BY_ID = {};
+  ITEMS.forEach(function(it){ ITEM_BY_ID[it.id] = it; });
+  var INITIAL_OWNED = ["veil","bearDress","crystal"];
+
+  function q(visual, text, hint, options, answer, speak, lang, tip, small){
+    return {visual:visual, text:text, hint:hint, options:options, answer:answer,
+            speak:speak, lang:lang, tip:tip, small:!!small};
+  }
+  function rep(icon, n){ var a = []; for(var i = 0; i < n; i++) a.push(icon); return a.join(" "); }
+  function tq(type, question){ question.type = type; return question; }
+  /* 語詞連線：pairs = [[左字,左注音,右字,右注音,造詞,圖示], ...] */
+  function matchQ(pairs){
+    var leftWords = pairs.map(function(pr){ return pr[0]; }).join("、");
+    return {
+      type:"match", visual:"🧩", text:"語詞連線拼一拼", small:false, lang:"zh-TW",
+      options:[], answer:0,
+      hint:"點左邊的字，再點右邊正確的字，連成造詞！",
+      pairs:pairs.map(function(pr){
+        return {left:pr[0], leftZhuyin:pr[1], right:pr[2], rightZhuyin:pr[3], word:pr[4], emoji:pr[5]};
+      }),
+      speak:"語詞連線拼一拼。左邊有" + leftWords + "。點左邊的字，再點右邊正確的字，把它們連成一個造詞喔！",
+      tip:"💡 慢慢想，這個字可以跟哪個字做朋友？"
+    };
+  }
+  /* 生活情境選造詞：options = [[造詞,注音],...]，sentence 用 ＿＿ 留空 */
+  function fillQ(visual, sentence, options, answer, tip){
+    var word = options[answer][0];
+    var full = sentence.replace("＿＿", word);
+    var spokenOptions = options.map(function(o, i){
+      return "選項" + ["一","二","三"][i] + "，" + o[0] + "。";
+    }).join("");
+    return {
+      type:"fill", visual:visual, text:sentence, small:false, lang:"zh-TW",
+      hint:"選一個正確的造詞放進空格裡",
+      options:options.map(function(o){ return o[0] + "\n" + o[1]; }),
+      answer:answer,
+      speak:"選正確的造詞。" + sentence.replace("＿＿", "什麼呢") + spokenOptions,
+      correctSpeak:"答對了！" + word + "。" + full + "太棒了，獲得{stars}顆星星！",
+      tip:tip
+    };
+  }
+  var ZH = "zh-TW", EN = "en-US";
+  var LEVELS = {
+    chinese: [
+      {name:"第一關：初級練習", topic:"看圖認國字", stars:10, icon:"🍎", questions:[
+        q("🍎","這是什麼？選正確的國字","ㄆㄧㄥˊ ㄍㄨㄛˇ",["蘋果","香蕉","西瓜"],0,"看圖片，選正確的國字。這是什麼水果？蘋果。",ZH,"💡 紅紅圓圓的，是蘋果喔！"),
+        q("🐱","這是什麼動物？選正確的國字","ㄇㄠ",["貓","狗","鳥"],0,"看圖片，選正確的國字。這是什麼動物？貓。",ZH,"💡 喵喵叫的是貓！"),
+        q("🐶","這是什麼動物？選正確的國字","ㄍㄡˇ",["狗","貓","魚"],0,"看圖片，選正確的國字。這是什麼動物？狗。",ZH,"💡 汪汪叫的是狗！"),
+        q("🌸","這是什麼？選正確的國字","ㄏㄨㄚ",["花","草","樹"],0,"看圖片，選正確的國字。粉紅色香香的是什麼？花。",ZH,"💡 香香美美的是花！"),
+        q("☀️","這是什麼？選正確的國字","ㄊㄞˋ ㄧㄤˊ",["太陽","月亮","星星"],0,"看圖片，選正確的國字。白天亮亮暖暖的是什麼？太陽。",ZH,"💡 白天出來的是太陽！"),
+        q("🌙","這是什麼？選正確的國字","ㄩㄝˋ ㄌㄧㄤˋ",["月亮","太陽","雲"],0,"看圖片，選正確的國字。晚上彎彎掛在天上的是什麼？月亮。",ZH,"💡 晚上彎彎的是月亮！"),
+        q("🐟","這是什麼動物？選正確的國字","ㄩˊ",["魚","鳥","貓"],0,"看圖片，選正確的國字。在水裡游泳的是什麼？魚。",ZH,"💡 在水裡游泳的是魚！"),
+        q("🐦","這是什麼動物？選正確的國字","ㄋㄧㄠˇ",["鳥","魚","狗"],0,"看圖片，選正確的國字。在天上飛的是什麼？鳥。",ZH,"💡 在天上飛的是鳥！")
+      ]},
+      {name:"第二關：進階挑戰", topic:"注音拼音配對", stars:15, icon:"ㄅ", questions:[
+        q("🐱","ㄇ ＋ ㄠ 拼起來是？","貓的注音",["ㄇㄠ","ㄍㄡˇ","ㄋㄧㄠˇ"],0,"ㄇ，加，ㄠ，拼起來是貓的注音，選哪一個？",ZH,"💡 ㄇ 加 ㄠ，就是貓！"),
+        q("🐶","ㄍ ＋ ㄡˇ 拼起來是？","狗的注音",["ㄍㄡˇ","ㄇㄠ","ㄏㄨㄚ"],0,"ㄍ，加，ㄡˇ，拼起來是狗的注音，選哪一個？",ZH,"💡 ㄍ 加 ㄡˇ，就是狗！"),
+        q("🌸","ㄏ ＋ ㄨㄚ 拼起來是？","花的注音",["ㄏㄨㄚ","ㄩˊ","ㄕㄨ"],0,"ㄏ，加，ㄨㄚ，拼起來是花的注音，選哪一個？",ZH,"💡 ㄏ 加 ㄨㄚ，就是花！"),
+        q("🐦","ㄋ ＋ ㄧㄠˇ 拼起來是？","鳥的注音",["ㄋㄧㄠˇ","ㄇㄠ","ㄊㄨˋ"],0,"ㄋ，加，ㄧㄠˇ，拼起來是鳥的注音，選哪一個？",ZH,"💡 ㄋ 加 ㄧㄠˇ，就是鳥！"),
+        q("🐰","ㄊ ＋ ㄨˋ 拼起來是？","兔的注音",["ㄊㄨˋ","ㄍㄡˇ","ㄒㄧㄥ"],0,"ㄊ，加，ㄨˋ，拼起來是兔的注音，選哪一個？",ZH,"💡 ㄊ 加 ㄨˋ，就是兔！"),
+        q("⭐","ㄒ ＋ ㄧㄥ 拼起來是？","星的注音",["ㄒㄧㄥ","ㄏㄨㄚ","ㄇㄚˇ"],0,"ㄒ，加，ㄧㄥ，拼起來是星的注音，選哪一個？",ZH,"💡 ㄒ 加 ㄧㄥ，就是星！"),
+        q("📖","ㄕ ＋ ㄨ 拼起來是？","書的注音",["ㄕㄨ","ㄩˊ","ㄋㄧㄠˇ"],0,"ㄕ，加，ㄨ，拼起來是書的注音，選哪一個？",ZH,"💡 ㄕ 加 ㄨ，就是書！"),
+        q("🐴","ㄇ ＋ ㄚˇ 拼起來是？","馬的注音",["ㄇㄚˇ","ㄇㄠ","ㄊㄨˋ"],0,"ㄇ，加，ㄚˇ，拼起來是馬的注音，選哪一個？",ZH,"💡 ㄇ 加 ㄚˇ，就是馬！"),
+      ]},
+      {name:"第三關：魔法大師", topic:"量詞＋語詞連線造詞", stars:20, icon:"🐶", questions:[
+        q("🐶","一（　）小狗","想一想量詞",["隻","朵","顆"],0,"一什麼小狗？選正確的量詞。",ZH,"💡 小動物用「隻」，一隻小狗！"),
+        q("🌸","一（　）花","想一想量詞",["朵","隻","本"],0,"一什麼花？選正確的量詞。",ZH,"💡 花用「朵」，一朵花！"),
+        q("⭐","一（　）星星","想一想量詞",["顆","條","雙"],0,"一什麼星星？選正確的量詞。",ZH,"💡 星星用「顆」，一顆星星！"),
+        q("🍎","一（　）蘋果","想一想量詞",["個","朵","杯"],0,"一什麼蘋果？選正確的量詞。",ZH,"💡 蘋果用「個」，一個蘋果！"),
+        q("📖","一（　）書","想一想量詞",["本","隻","顆"],0,"一什麼書？選正確的量詞。",ZH,"💡 書用「本」，一本書！"),
+        q("🐟","一（　）魚","想一想量詞",["條","朵","個"],0,"一什麼魚？選正確的量詞。",ZH,"💡 魚用「條」，一條魚！"),
+        q("🥛","一（　）牛奶","想一想量詞",["杯","本","隻"],0,"一什麼牛奶？選正確的量詞。",ZH,"💡 牛奶用「杯」，一杯牛奶！"),
+        q("👟👟","一（　）鞋子","想一想量詞",["雙","顆","朵"],0,"一什麼鞋子？選正確的量詞。",ZH,"💡 兩隻鞋子是「一雙」！"),
+        matchQ([["花","ㄏㄨㄚ","朵","ㄉㄨㄛˇ","花朵","🌸"],["星","ㄒㄧㄥ","星","ㄒㄧㄥ","星星","⭐"],["水","ㄕㄨㄟˇ","果","ㄍㄨㄛˇ","水果","🍎"]]),
+        matchQ([["蘋","ㄆㄧㄥˊ","果","ㄍㄨㄛˇ","蘋果","🍎"],["月","ㄩㄝˋ","亮","ㄌㄧㄤˋ","月亮","🌙"],["小","ㄒㄧㄠˇ","狗","ㄍㄡˇ","小狗","🐶"]]),
+        matchQ([["書","ㄕㄨ","包","ㄅㄠ","書包","🎒"],["鉛","ㄑㄧㄢ","筆","ㄅㄧˇ","鉛筆","✏️"],["橡","ㄒㄧㄤˋ","皮","ㄆㄧˊ","橡皮","🧽"]]),
+        matchQ([["太","ㄊㄞˋ","陽","ㄧㄤˊ","太陽","☀️"],["雲","ㄩㄣˊ","朵","ㄉㄨㄛˇ","雲朵","☁️"],["雨","ㄩˇ","傘","ㄙㄢˇ","雨傘","☂️"]]),
+        matchQ([["媽","ㄇㄚ","媽","ㄇㄚ","媽媽","👩"],["爸","ㄅㄚˋ","爸","ㄅㄚˋ","爸爸","👨"],["哥","ㄍㄜ","哥","ㄍㄜ","哥哥","👦"]]),
+      ]},
+      {name:"第四關：夢幻挑戰", topic:"生活情境選造詞", stars:25, icon:"💬", questions:[
+        fillQ("🏃‍♀️","妹妹開心地在草地上＿＿。",[["跑步","ㄆㄠˇ ㄅㄨˋ"],["睡覺","ㄕㄨㄟˋ ㄐㄧㄠˋ"],["洗澡","ㄒㄧˇ ㄗㄠˇ"]],0,"💡 在草地上開心地動一動，是跑步！"),
+        fillQ("🪥","牙齒髒髒的，我要＿＿。",[["刷牙","ㄕㄨㄚ ㄧㄚˊ"],["洗頭","ㄒㄧˇ ㄊㄡˊ"],["穿鞋","ㄔㄨㄢ ㄒㄧㄝˊ"]],0,"💡 牙齒要用牙刷刷一刷！"),
+        fillQ("🍚","肚子餓了，我想＿＿。",[["吃飯","ㄔ ㄈㄢˋ"],["睡覺","ㄕㄨㄟˋ ㄐㄧㄠˋ"],["跑步","ㄆㄠˇ ㄅㄨˋ"]],0,"💡 肚子餓了要吃飯！"),
+        fillQ("☂️","下雨了，媽媽撐起＿＿。",[["雨傘","ㄩˇ ㄙㄢˇ"],["書包","ㄕㄨ ㄅㄠ"],["水杯","ㄕㄨㄟˇ ㄅㄟ"]],0,"💡 下雨天要撐雨傘，才不會淋濕！"),
+        fillQ("🎨","我用彩色筆在紙上＿＿。",[["畫畫","ㄏㄨㄚˋ ㄏㄨㄚˋ"],["唱歌","ㄔㄤˋ ㄍㄜ"],["跳舞","ㄊㄧㄠˋ ㄨˇ"]],0,"💡 用彩色筆在紙上，是畫畫！"),
+        fillQ("📖","睡覺前，媽媽唸＿＿給我聽。",[["故事","ㄍㄨˋ ㄕˋ"],["歌曲","ㄍㄜ ㄑㄩˇ"],["圖畫","ㄊㄨˊ ㄏㄨㄚˋ"]],0,"💡 睡覺前聽媽媽唸故事！"),
+        fillQ("🍦","天氣好熱，我想吃＿＿。",[["冰淇淋","ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ"],["米飯","ㄇㄧˇ ㄈㄢˋ"],["麵包","ㄇㄧㄢˋ ㄅㄠ"]],0,"💡 天氣熱，吃冰冰涼涼的冰淇淋！"),
+        fillQ("🎒","我把課本放進＿＿裡。",[["書包","ㄕㄨ ㄅㄠ"],["鞋子","ㄒㄧㄝˊ ㄗ˙"],["水杯","ㄕㄨㄟˇ ㄅㄟ"]],0,"💡 課本要放進書包裡！"),
+        fillQ("🧼","手髒了，我要用肥皂＿＿。",[["洗手","ㄒㄧˇ ㄕㄡˇ"],["洗頭","ㄒㄧˇ ㄊㄡˊ"],["洗澡","ㄒㄧˇ ㄗㄠˇ"]],0,"💡 手髒了要用肥皂洗手！"),
+        fillQ("🏫","早上太陽出來了，我們一起去＿＿。",[["上學","ㄕㄤˋ ㄒㄩㄝˊ"],["睡覺","ㄕㄨㄟˋ ㄐㄧㄠˋ"],["洗澡","ㄒㄧˇ ㄗㄠˇ"]],0,"💡 早上要背書包去上學！"),
+      ]},
+      {name:"第五關：公主學院", topic:"句子理解與反義詞", stars:30, icon:"👑", questions:[
+        q("🐘 🐭","「大」的相反詞是什麼？","大象大，老鼠…",["小\nㄒㄧㄠˇ","多\nㄉㄨㄛ","上\nㄕㄤˋ"],0,"大的相反詞是什麼？大象很大，老鼠很小。",ZH,"💡 大的相反是小！"),
+        q("⬆️ ⬇️","「上」的相反詞是什麼？","上面和…面",["下\nㄒㄧㄚˋ","左\nㄗㄨㄛˇ","大\nㄉㄚˋ"],0,"上的相反詞是什麼？上面，下面。",ZH,"💡 上的相反是下！"),
+        q("🍎🍎🍎🍎🍎 🍎","「多」的相反詞是什麼？","很多和很…",["少\nㄕㄠˇ","大\nㄉㄚˋ","快\nㄎㄨㄞˋ"],0,"多的相反詞是什麼？很多，很少。",ZH,"💡 多的相反是少！"),
+        q("🐰 🐢","「快」的相反詞是什麼？","小兔跑得快，烏龜爬得…",["慢\nㄇㄢˋ","小\nㄒㄧㄠˇ","少\nㄕㄠˇ"],0,"快的相反詞是什麼？小兔跑得快，烏龜爬得慢。",ZH,"💡 快的相反是慢！"),
+        q("🐦","小鳥在天上＿＿。","選正確的詞語",["飛\nㄈㄟ","游\nㄧㄡˊ","跑\nㄆㄠˇ"],0,"小鳥在天上什麼呢？飛，游，還是跑？",ZH,"💡 小鳥用翅膀在天上飛！"),
+        q("🐟","小魚在水裡＿＿。","選正確的詞語",["游泳\nㄧㄡˊ ㄩㄥˇ","飛翔\nㄈㄟ ㄒㄧㄤˊ","跑步\nㄆㄠˇ ㄅㄨˋ"],0,"小魚在水裡什麼呢？游泳，飛翔，還是跑步？",ZH,"💡 小魚在水裡游泳！"),
+        q("🌅","早上到學校，我跟老師說＿＿。","選正確的詞語",["早安\nㄗㄠˇ ㄢ","晚安\nㄨㄢˇ ㄢ","再見\nㄗㄞˋ ㄐㄧㄢˋ"],0,"早上到學校，我跟老師說什麼？早安，晚安，還是再見？",ZH,"💡 早上要說早安！"),
+        q("🍚","媽媽煮飯給我吃，我說＿＿。","選正確的詞語",["謝謝\nㄒㄧㄝˋ ㄒㄧㄝ˙","對不起\nㄉㄨㄟˋ ㄅㄨˋ ㄑㄧˇ","沒關係\nㄇㄟˊ ㄍㄨㄢ ㄒㄧˋ"],0,"媽媽煮飯給我吃，我說什麼？謝謝，對不起，還是沒關係？",ZH,"💡 別人幫忙，要說謝謝！"),
+        q("👀","我們用眼睛＿＿東西。","選正確的詞語",["看\nㄎㄢˋ","聽\nㄊㄧㄥ","吃\nㄔ"],0,"我們用眼睛什麼東西？看，聽，還是吃？",ZH,"💡 眼睛是用來看的！"),
+        q("👂","我們用耳朵＿＿音樂。","選正確的詞語",["聽\nㄊㄧㄥ","看\nㄎㄢˋ","聞\nㄨㄣˊ"],0,"我們用耳朵什麼音樂？聽，看，還是聞？",ZH,"💡 耳朵是用來聽的！")
+      ]}
+    ],
+    math: [
+      {name:"第一關：初級練習", topic:"數一數", stars:10, icon:"🍓", questions:[
+        q(rep("🍓",5),"數一數，有幾顆草莓？","用手指慢慢數",["4","5","6"],1,"數一數，有幾顆草莓？",ZH,"💡 一顆一顆數：1、2、3、4、5！",true),
+        q(rep("🎀",7),"數一數，有幾個蝴蝶結？","用手指慢慢數",["6","7","8"],1,"數一數，有幾個蝴蝶結？",ZH,"💡 慢慢數：1、2、3、4、5、6、7！",true),
+        q(rep("🐱",3),"數一數，有幾隻小貓？","用手指慢慢數",["2","3","4"],1,"數一數，有幾隻小貓？",ZH,"💡 數一數：1、2、3！",true),
+        q(rep("⭐",8),"數一數，有幾顆星星？","用手指慢慢數",["7","8","9"],1,"數一數，有幾顆星星？",ZH,"💡 慢慢數到 8 喔！",true),
+        q(rep("🍎",6),"數一數，有幾顆蘋果？","用手指慢慢數",["5","6","7"],1,"數一數，有幾顆蘋果？",ZH,"💡 數一數：1、2、3、4、5、6！",true),
+        q(rep("🦋",4),"數一數，有幾隻蝴蝶？","用手指慢慢數",["3","4","5"],1,"數一數，有幾隻蝴蝶？",ZH,"💡 數一數：1、2、3、4！",true),
+        q(rep("🍬",9),"數一數，有幾顆糖果？","用手指慢慢數",["8","9","10"],1,"數一數，有幾顆糖果？",ZH,"💡 慢慢數到 9 喔！",true),
+        q(rep("🌸",2),"數一數，有幾朵花？","用手指慢慢數",["1","2","3"],1,"數一數，有幾朵花？",ZH,"💡 數一數：1、2！",true)
+      ]},
+      {name:"第二關：進階挑戰", topic:"加法減法", stars:15, icon:"🍬", questions:[
+        q("🍬🍬🍬🍬 ➕ 🍬🍬🍬","公主有 4 顆糖果，小兔又送她 3 顆，現在有幾顆？","4 ＋ 3 ＝ ？",["6","7","8"],1,"公主有四顆糖果，小兔又送她三顆，現在一共有幾顆？四加三等於多少？",ZH,"💡 從 4 往後數 3 個：5、6、7！",true),
+        q(rep("🎈",9),"有 9 顆氣球，飛走了 4 顆，還剩幾顆？","9 － 4 ＝ ？",["4","5","6"],1,"有九顆氣球，飛走了四顆，還剩下幾顆？九減四等於多少？",ZH,"💡 從 9 往回數 4 個：8、7、6、5！",true),
+        q("🐱🐱🐱🐱🐱🐱 ➕ 🐱🐱","有 6 隻小貓，又來了 2 隻，現在有幾隻？","6 ＋ 2 ＝ ？",["7","8","9"],1,"有六隻小貓，又來了兩隻，現在一共有幾隻？六加二等於多少？",ZH,"💡 從 6 往後數 2 個：7、8！",true),
+        q("🌸🌸🌸🌸🌸 ➕ 🌸🌸🌸🌸","花園有 5 朵花，又開了 4 朵，現在有幾朵？","5 ＋ 4 ＝ ？",["8","9","10"],1,"花園有五朵花，又開了四朵，現在一共有幾朵？五加四等於多少？",ZH,"💡 從 5 往後數 4 個：6、7、8、9！",true),
+        q(rep("⭐",8),"天上有 8 顆星星，躲起來 3 顆，還看得到幾顆？","8 － 3 ＝ ？",["4","5","6"],1,"天上有八顆星星，躲起來三顆，還看得到幾顆？八減三等於多少？",ZH,"💡 從 8 往回數 3 個：7、6、5！",true),
+        q("🍓🍓🍓 ➕ 🍓🍓🍓🍓🍓","盤子有 3 顆草莓，媽媽又放了 5 顆，現在有幾顆？","3 ＋ 5 ＝ ？",["7","8","9"],1,"盤子有三顆草莓，媽媽又放了五顆，現在一共有幾顆？三加五等於多少？",ZH,"💡 從 5 往後數 3 個：6、7、8！",true),
+        q(rep("🍪",10),"有 10 片餅乾，吃掉 6 片，還剩幾片？","10 － 6 ＝ ？",["3","4","5"],1,"有十片餅乾，吃掉六片，還剩下幾片？十減六等於多少？",ZH,"💡 從 10 往回數 6 個，剩下 4！",true),
+        q(rep("🐦",7),"樹上有 7 隻小鳥，飛走 2 隻，還剩幾隻？","7 － 2 ＝ ？",["4","5","6"],1,"樹上有七隻小鳥，飛走兩隻，還剩下幾隻？七減二等於多少？",ZH,"💡 從 7 往回數 2 個：6、5！",true)
+      ]},
+      {name:"第三關：魔法大師", topic:"形狀與規律", stars:20, icon:"🔺", questions:[
+        q("🍩","甜甜圈是什麼形狀？","圓圓的形狀",["○ 圓形","△ 三角形","□ 正方形"],0,"甜甜圈是什麼形狀？",ZH,"💡 甜甜圈圓圓的，是圓形！"),
+        q("🍕","一片披薩是什麼形狀？","有三個尖尖的角",["△ 三角形","○ 圓形","▭ 長方形"],0,"一片披薩是什麼形狀？",ZH,"💡 披薩有三個角，是三角形！"),
+        q("🪟","窗戶是什麼形狀？","四邊一樣長",["□ 正方形","△ 三角形","○ 圓形"],0,"窗戶是什麼形狀？",ZH,"💡 窗戶四邊一樣長，是正方形！"),
+        q("🚪","門是什麼形狀？","長長方方的",["▭ 長方形","○ 圓形","△ 三角形"],0,"門是什麼形狀？",ZH,"💡 門長長方方的，是長方形！"),
+        q("🍓🍓🍓\n🍓🍓🍓🍓🍓","哪一排草莓比較多？","上面 3 顆，下面 5 顆",["下面比較多","上面比較多","一樣多"],0,"上面有三顆草莓，下面有五顆草莓，哪一排比較多？",ZH,"💡 5 比 3 多，下面比較多！",true),
+        q("━━━━━━━━\n━━━","哪一條線比較長？","看一看長短",["上面比較長","下面比較長","一樣長"],0,"上面一條線，下面一條線，哪一條比較長？",ZH,"💡 上面的線長長的，比較長！",true),
+        q("🔴 🔵 🔴 🔵 ❓","下一個是什麼顏色？","紅、藍、紅、藍…",["🔴 紅色","🔵 藍色","🟢 綠色"],0,"紅色、藍色、紅色、藍色，下一個是什麼顏色？",ZH,"💡 紅藍輪流，下一個是紅色！",true),
+        q("⭐ 🌙 ⭐ 🌙 ❓","下一個是什麼？","星星、月亮輪流",["⭐ 星星","🌙 月亮","☀️ 太陽"],0,"星星、月亮、星星、月亮，下一個是什麼？",ZH,"💡 星星月亮輪流，下一個是星星！",true)
+      ]},
+      {name:"第四關：夢幻挑戰", topic:"20 以內加減與十位個位", stars:25, icon:"🔢", questions:[
+        q(rep("⭐",13),"數一數，有幾顆星星？","10 顆再多 3 顆",["12","13","14"],1,"數一數，有幾顆星星？先數十顆，再往後數。",ZH,"💡 10 再往後數 3 個：11、12、13！",true),
+        q("🧮 15","15 裡面有 1 個十和幾個一？","15 ＝ 10 ＋ ？",["5","4","6"],0,"十五裡面有一個十，和幾個一？",ZH,"💡 15 是 10 加 5，有 5 個一！"),
+        q("18","18 的十位數字是幾？","左邊的數字是十位",["1","8","18"],0,"十八的十位數字是幾？",ZH,"💡 18 左邊的 1 是十位！"),
+        q("19","19 的個位數字是幾？","右邊的數字是個位",["9","1","19"],0,"十九的個位數字是幾？",ZH,"💡 19 右邊的 9 是個位！"),
+        q("🎀","公主有 12 張貼紙，媽媽又送她 5 張，現在有幾張？","12 ＋ 5 ＝ ？",["16","17","18"],1,"公主有十二張貼紙，媽媽又送她五張，現在一共有幾張？十二加五等於多少？",ZH,"💡 從 12 往後數 5 個：13、14、15、16、17！"),
+        q("🍬","有 16 顆糖果，分給朋友 4 顆，還剩幾顆？","16 － 4 ＝ ？",["11","12","13"],1,"有十六顆糖果，分給朋友四顆，還剩下幾顆？十六減四等於多少？",ZH,"💡 從 16 往回數 4 個：15、14、13、12！"),
+        q("🌸","花園有 9 朵花，又開了 6 朵，現在有幾朵？","9 ＋ 6 ＝ ？",["14","15","16"],1,"花園有九朵花，又開了六朵，現在一共有幾朵？九加六等於多少？",ZH,"💡 9 加 1 是 10，再加 5，就是 15！"),
+        q("🎈","有 20 顆氣球，飛走了 5 顆，還剩幾顆？","20 － 5 ＝ ？",["14","15","16"],1,"有二十顆氣球，飛走了五顆，還剩下幾顆？二十減五等於多少？",ZH,"💡 從 20 往回數 5 個，剩下 15！"),
+        q("17　13","17 和 13，哪一個比較大？","先比十位，再比個位",["17 比較大","13 比較大","一樣大"],0,"十七和十三，哪一個比較大？",ZH,"💡 十位都一樣，個位 7 比 3 大，17 比較大！",true),
+        q("10 ＋ 8","10 ＋ 8 ＝ ？","1 個十和 8 個一",["17","18","19"],1,"十加八等於多少？",ZH,"💡 1 個十和 8 個一，合起來是 18！",true)
+      ]},
+      {name:"第五關：公主學院", topic:"時鐘、長度與錢幣", stars:30, icon:"🕒", questions:[
+        q("🕒","時鐘的短針指著 3，長針指著 12，現在幾點？","短針指幾就是幾點",["3 點","12 點","6 點"],0,"時鐘的短針指著三，長針指著十二，現在幾點？",ZH,"💡 短針指著 3，就是 3 點！"),
+        q("🕕","時鐘的短針指著 6，長針指著 12，現在幾點？","短針指幾就是幾點",["6 點","12 點","3 點"],0,"時鐘的短針指著六，長針指著十二，現在幾點？",ZH,"💡 短針指著 6，就是 6 點！"),
+        q("🕛","時鐘的短針和長針都指著 12，現在幾點？","兩根針都指著 12",["12 點","1 點","6 點"],0,"時鐘的短針和長針都指著十二，現在幾點？",ZH,"💡 兩根針都指著 12，就是 12 點！"),
+        q("🕘","時鐘的短針指著 9，長針指著 12，現在幾點？","短針指幾就是幾點",["9 點","12 點","3 點"],0,"時鐘的短針指著九，長針指著十二，現在幾點？",ZH,"💡 短針指著 9，就是 9 點！"),
+        q("━━━━━━━━━━\n━━━━","哪一枝鉛筆比較長？","看一看長短",["上面比較長","下面比較長","一樣長"],0,"上面一枝鉛筆，下面一枝鉛筆，哪一枝比較長？",ZH,"💡 上面的鉛筆長長的，比較長！",true),
+        q("🦒 🐰","長頸鹿和小兔子，誰比較高？","比一比高矮",["長頸鹿比較高","小兔子比較高","一樣高"],0,"長頸鹿和小兔子，誰比較高？",ZH,"💡 長頸鹿脖子長長的，比較高！"),
+        q("🪙","一個 10 元，可以換幾個 1 元？","10 元裡面有幾個 1 元",["10 個","5 個","2 個"],0,"一個十元，可以換幾個一元？",ZH,"💡 10 個 1 元合起來是 10 元！"),
+        q("5 元 ＋ 5 元","5 元加 5 元，一共是幾元？","5 ＋ 5 ＝ ？",["10 元","5 元","15 元"],0,"五元加五元，一共是幾元？",ZH,"💡 5 加 5 等於 10，是 10 元！",true),
+        q("🍬","買糖果 3 元，給老闆 5 元，要找回幾元？","5 － 3 ＝ ？",["2 元","3 元","8 元"],0,"買糖果三元，給老闆五元，要找回幾元？五減三等於多少？",ZH,"💡 5 減 3 等於 2，找回 2 元！"),
+        q("1 元　5 元　10 元","1 元、5 元和 10 元合起來是幾元？","先算 5 ＋ 10，再加 1",["16 元","15 元","11 元"],0,"一元、五元和十元合起來是幾元？",ZH,"💡 5 加 10 是 15，再加 1 是 16 元！",true)
+      ]}
+    ],
+    english: [
+      {name:"第一關：初級練習", topic:"字母 A–H 大小寫配對", stars:10, icon:"🔤", questions:[
+        q("A","大寫 A 的小寫是哪一個？","Big A, small…?",["a","b","d"],0,"A. Which one is small a?",EN,"💡 Big A, small a!"),
+        q("B","大寫 B 的小寫是哪一個？","Big B, small…?",["d","b","p"],1,"B. Which one is small b?",EN,"💡 Big B, small b!"),
+        q("C","大寫 C 的小寫是哪一個？","Big C, small…?",["c","e","o"],0,"C. Which one is small c?",EN,"💡 Big C, small c!"),
+        q("D","大寫 D 的小寫是哪一個？","Big D, small…?",["b","d","a"],1,"D. Which one is small d?",EN,"💡 Big D, small d!"),
+        q("E","大寫 E 的小寫是哪一個？","Big E, small…?",["e","f","a"],0,"E. Which one is small e?",EN,"💡 Big E, small e!"),
+        q("F","大寫 F 的小寫是哪一個？","Big F, small…?",["t","f","e"],1,"F. Which one is small f?",EN,"💡 Big F, small f!"),
+        q("G","大寫 G 的小寫是哪一個？","Big G, small…?",["g","q","c"],0,"G. Which one is small g?",EN,"💡 Big G, small g!"),
+        q("H","大寫 H 的小寫是哪一個？","Big H, small…?",["n","h","m"],1,"H. Which one is small h?",EN,"💡 Big H, small h!")
+      ]},
+      {name:"第二關：進階挑戰", topic:"顏色與水果", stars:15, icon:"🩷", questions:[
+        q("🩷","Which one is pink?","粉紅色是 Pink",["Pink","Blue","Yellow"],0,"Pink. I love pink. Which one is pink?",EN,"💡 粉紅色是 Pink!"),
+        q("💙","Which one is blue?","藍色是 Blue",["Blue","Pink","Green"],0,"Blue. The sky is blue. Which one is blue?",EN,"💡 藍色是 Blue!"),
+        q("💛","Which one is yellow?","黃色是 Yellow",["Yellow","Red","Blue"],0,"Yellow. The sun is yellow. Which one is yellow?",EN,"💡 黃色是 Yellow!"),
+        q("❤️","Which one is red?","紅色是 Red",["Red","Green","Pink"],0,"Red. I see red. Which one is red?",EN,"💡 紅色是 Red!"),
+        q("💚","Which one is green?","綠色是 Green",["Green","Yellow","Blue"],0,"Green. The leaf is green. Which one is green?",EN,"💡 綠色是 Green!"),
+        q("🍎","這個水果英文怎麼說？","紅紅的水果",["Apple","Banana","Orange"],0,"Apple. I eat an apple. Which one is apple?",EN,"💡 蘋果是 Apple!"),
+        q("🍌","這個水果英文怎麼說？","黃黃彎彎的",["Banana","Apple","Orange"],0,"Banana. I eat a banana. Which one is banana?",EN,"💡 香蕉是 Banana!"),
+        q("🍊","這個水果英文怎麼說？","橘色的水果",["Orange","Apple","Banana"],0,"Orange. I eat an orange. Which one is orange?",EN,"💡 橘子是 Orange!")
+      ]},
+      {name:"第三關：魔法大師", topic:"動物與生活", stars:20, icon:"🐱", questions:[
+        q("🐱","這隻動物英文怎麼說？","喵～",["Cat","Dog","Rabbit"],0,"Cat. I see a cat. Which one is cat?",EN,"💡 小貓是 Cat!"),
+        q("🐶","這隻動物英文怎麼說？","汪汪～",["Dog","Cat","Bird"],0,"Dog. I see a dog. Which one is dog?",EN,"💡 小狗是 Dog!"),
+        q("🐰","這隻動物英文怎麼說？","長長的耳朵",["Rabbit","Fish","Cat"],0,"Rabbit. I see a rabbit. Which one is rabbit?",EN,"💡 小兔子是 Rabbit!"),
+        q("🐦","這隻動物英文怎麼說？","在天上飛",["Bird","Dog","Fish"],0,"Bird. I see a bird. Which one is bird?",EN,"💡 小鳥是 Bird!"),
+        q("🐟","這隻動物英文怎麼說？","在水裡游泳",["Fish","Bird","Rabbit"],0,"Fish. I see a fish. Which one is fish?",EN,"💡 魚是 Fish!"),
+        q("📖","這個東西英文怎麼說？","可以看的故事書",["Book","Ball","Cake"],0,"Book. I read a book. Which one is book?",EN,"💡 書是 Book!"),
+        q("⚽","這個東西英文怎麼說？","圓圓的可以踢",["Ball","Book","Cake"],0,"Ball. I play with a ball. Which one is ball?",EN,"💡 球是 Ball!"),
+        q("🍰","這個東西英文怎麼說？","生日吃的甜點",["Cake","Ball","Book"],0,"Cake. I eat cake. Which one is cake?",EN,"💡 蛋糕是 Cake!")
+      ]},
+      {name:"第四關：夢幻挑戰", topic:"字母 I–P 與身體部位", stars:25, icon:"👁️", questions:[
+        tq("letter", q("I","大寫 I 的小寫是哪一個？","Big I, small…?",["i","j","l"],0,"I. Which one is small i?",EN,"💡 Big I, small i!")),
+        tq("letter", q("J","大寫 J 的小寫是哪一個？","Big J, small…?",["j","i","g"],0,"J. Which one is small j?",EN,"💡 Big J, small j!")),
+        tq("letter", q("K","大寫 K 的小寫是哪一個？","Big K, small…?",["k","h","x"],0,"K. Which one is small k?",EN,"💡 Big K, small k!")),
+        tq("letter", q("L","大寫 L 的小寫是哪一個？","Big L, small…?",["l","i","t"],0,"L. Which one is small l?",EN,"💡 Big L, small l!")),
+        tq("letter", q("M","大寫 M 的小寫是哪一個？","Big M, small…?",["m","n","w"],0,"M. Which one is small m?",EN,"💡 Big M, small m!")),
+        tq("letter", q("N","大寫 N 的小寫是哪一個？","Big N, small…?",["n","m","h"],0,"N. Which one is small n?",EN,"💡 Big N, small n!")),
+        tq("letter", q("O","大寫 O 的小寫是哪一個？","Big O, small…?",["o","c","a"],0,"O. Which one is small o?",EN,"💡 Big O, small o!")),
+        tq("letter", q("P","大寫 P 的小寫是哪一個？","Big P, small…?",["p","q","b"],0,"P. Which one is small p?",EN,"💡 Big P, small p!")),
+        tq("word", q("👁️","這個身體部位英文怎麼說？","用來看東西",["Eye","Ear","Nose"],0,"Eye. Touch your eye. Which one is eye?",EN,"💡 眼睛是 Eye!")),
+        tq("word", q("👃","這個身體部位英文怎麼說？","用來聞香味",["Nose","Mouth","Eye"],0,"Nose. Touch your nose. Which one is nose?",EN,"💡 鼻子是 Nose!")),
+        tq("word", q("👄","這個身體部位英文怎麼說？","用來說話吃東西",["Mouth","Nose","Ear"],0,"Mouth. Open your mouth. Which one is mouth?",EN,"💡 嘴巴是 Mouth!")),
+        tq("word", q("✋","這個身體部位英文怎麼說？","可以拍拍手",["Hand","Foot","Eye"],0,"Hand. Wave your hand. Which one is hand?",EN,"💡 手是 Hand!")),
+        tq("word", q("👂","這個身體部位英文怎麼說？","用來聽聲音",["Ear","Eye","Mouth"],0,"Ear. Touch your ear. Which one is ear?",EN,"💡 耳朵是 Ear!")),
+        tq("word", q("🦶","這個身體部位英文怎麼說？","穿鞋子的地方",["Foot","Hand","Nose"],0,"Foot. Touch your foot. Which one is foot?",EN,"💡 腳是 Foot!"))
+      ]},
+      {name:"第五關：公主學院", topic:"字母 Q–Z、數字與招呼語", stars:30, icon:"👋", questions:[
+        tq("letter", q("Q","大寫 Q 的小寫是哪一個？","Big Q, small…?",["q","p","g"],0,"Q. Which one is small q?",EN,"💡 Big Q, small q!")),
+        tq("letter", q("R","大寫 R 的小寫是哪一個？","Big R, small…?",["r","n","k"],0,"R. Which one is small r?",EN,"💡 Big R, small r!")),
+        tq("letter", q("S","大寫 S 的小寫是哪一個？","Big S, small…?",["s","c","z"],0,"S. Which one is small s?",EN,"💡 Big S, small s!")),
+        tq("letter", q("T","大寫 T 的小寫是哪一個？","Big T, small…?",["t","f","l"],0,"T. Which one is small t?",EN,"💡 Big T, small t!")),
+        tq("letter", q("U","大寫 U 的小寫是哪一個？","Big U, small…?",["u","v","n"],0,"U. Which one is small u?",EN,"💡 Big U, small u!")),
+        tq("letter", q("V","大寫 V 的小寫是哪一個？","Big V, small…?",["v","u","w"],0,"V. Which one is small v?",EN,"💡 Big V, small v!")),
+        tq("letter", q("W","大寫 W 的小寫是哪一個？","Big W, small…?",["w","m","v"],0,"W. Which one is small w?",EN,"💡 Big W, small w!")),
+        tq("letter", q("X","大寫 X 的小寫是哪一個？","Big X, small…?",["x","k","s"],0,"X. Which one is small x?",EN,"💡 Big X, small x!")),
+        tq("letter", q("Y","大寫 Y 的小寫是哪一個？","Big Y, small…?",["y","v","g"],0,"Y. Which one is small y?",EN,"💡 Big Y, small y!")),
+        tq("letter", q("Z","大寫 Z 的小寫是哪一個？","Big Z, small…?",["z","s","x"],0,"Z. Which one is small z?",EN,"💡 Big Z, small z!")),
+        tq("word", q(rep("🍎",3),"How many apples?","數一數蘋果",["Three","Five","Two"],0,"Three apples. How many apples? One, two, three.",EN,"💡 3 顆蘋果是 Three!",true)),
+        tq("word", q(rep("⭐",5),"How many stars?","數一數星星",["Five","Three","Ten"],0,"Five stars. How many stars? One, two, three, four, five.",EN,"💡 5 顆星星是 Five!",true)),
+        tq("word", q(rep("🎈",2),"How many balloons?","數一數氣球",["Two","Four","One"],0,"Two balloons. How many balloons? One, two.",EN,"💡 2 顆氣球是 Two!",true)),
+        tq("word", q(rep("🐱",4),"How many cats?","數一數小貓",["Four","Two","Six"],0,"Four cats. How many cats? One, two, three, four.",EN,"💡 4 隻小貓是 Four!",true)),
+        tq("word", q("🖐️🖐️","兩隻手一共有幾根手指？","Ten fingers!",["Ten","Five","Eight"],0,"Ten fingers. I have ten fingers. Which one is ten?",EN,"💡 10 是 Ten!")),
+        tq("word", q("👋","看到朋友，要說什麼？","打招呼",["Hello","Good night","Thank you"],0,"Hello! Hello, my friend. Which one is hello?",EN,"💡 打招呼說 Hello!")),
+        tq("word", q("🌅","早上看到老師，要說什麼？","早安的英文",["Good morning","Good night","Hello"],0,"Good morning! Good morning, teacher. Which one is good morning?",EN,"💡 早安是 Good morning!")),
+        tq("word", q("🙏","別人幫忙，要說什麼？","謝謝的英文",["Thank you","Hello","Good morning"],0,"Thank you! Thank you so much. Which one is thank you?",EN,"💡 謝謝是 Thank you!"))
+      ]}
+    ]
+  };
+  var SUBJECT_NAMES = {chinese:"📖 國語城堡", math:"🔢 數學森林", english:"🔤 英文花園"};
+
+  var SCENERY = {
+    castle: [
+      ["☁️",6,4,54],["☁️",72,2,44],["🏰",2,16,86],["🏰",80,20,64],
+      ["🌸",8,86,34],["🌷",84,88,34],["💖",16,40,24],["✨",88,48,24],["🦋",78,64,30]
+    ],
+    starry: [
+      ["🌙",80,4,58],["⭐",8,8,30],["✨",22,20,24],["⭐",62,14,22],["💫",10,36,28],
+      ["✨",88,38,24],["⭐",4,60,22],["🌟",90,62,30],["✨",16,80,22],["⭐",84,84,24]
+    ],
+    forest: [
+      ["☀️",82,3,52],["☁️",6,4,48],["🌳",1,22,84],["🌲",84,26,76],
+      ["🌸",10,70,30],["🌼",86,72,30],["🍄",6,88,34],["🌷",88,88,32],["🦋",76,52,28],["🐦",14,34,30]
+    ]
+  };
+
+  /* ================= state ================= */
+  var SAVE_KEY = "princess-wardrobe-g1-v1";
+  function defaultState(){
+    return {
+      stars: 0,
+      owned: INITIAL_OWNED.slice(),
+      equipped: {head:"veil", dress:"bearDress", shoes:"crystal", back:null, hand:null, pet:null},
+      bg: "castle",
+      levels: {}
+    };
+  }
+  var state = defaultState();
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(raw){
+      var parsed = JSON.parse(raw);
+      if(parsed && typeof parsed.stars === "number" && Array.isArray(parsed.owned)){
+        state = parsed;
+        state.owned = state.owned.filter(function(id){ return ITEM_BY_ID[id]; });
+        INITIAL_OWNED.forEach(function(id){ if(state.owned.indexOf(id) < 0) state.owned.push(id); });
+        if(!state.equipped) state.equipped = defaultState().equipped;
+        if(!SCENERY[state.bg]) state.bg = "castle";
+        if(!state.levels || typeof state.levels !== "object") state.levels = {};
+      }
+    }
+  }catch(e){ /* storage unavailable: play in-memory */ }
+
+  function save(){
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ================= helpers ================= */
+  function $(id){ return document.getElementById(id); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 4200);
+  }
+
+  /* ================= audio (Web Audio, unlocked on tap) ================= */
+  var audioCtx = null;
+  function unlockAudio(){
+    try{
+      if(!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(AC) audioCtx = new AC();
+      }
+      if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }catch(e){}
+  }
+  function tone(freq, start, dur, type, vol){
+    if(!audioCtx) return;
+    var t = audioCtx.currentTime + start;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function sndPop(){ unlockAudio(); tone(660, 0, 0.12, "sine", 0.12); tone(880, 0.06, 0.14, "sine", 0.12); }
+  function sndCorrect(){
+    unlockAudio();
+    [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, i * 0.11, 0.32, "triangle", 0.2); });
+    tone(1318.5, 0.46, 0.45, "sine", 0.16);
+  }
+  function sndGentle(){ unlockAudio(); tone(392, 0, 0.22, "sine", 0.1); tone(440, 0.14, 0.26, "sine", 0.1); }
+  function sndSparkle(){
+    unlockAudio();
+    [880, 1108.7, 1318.5, 1760, 2093].forEach(function(f, i){ tone(f, i * 0.09, 0.3, "sine", 0.14); });
+  }
+  function sndShutter(){
+    unlockAudio();
+    tone(1568, 0, 0.08, "square", 0.05); tone(2093, 0.09, 0.12, "square", 0.05);
+    [659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, 0.18 + i * 0.1, 0.3, "triangle", 0.16); });
+  }
+
+  /* ================= speech ================= */
+  var voices = [];
+  function loadVoices(){
+    try{ voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }catch(e){ voices = []; }
+  }
+  if(window.speechSynthesis){
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  function pickVoice(lang){
+    if(!voices.length) loadVoices();
+    var want = lang.toLowerCase();
+    var exact = null, prefix = null, anyZh = null;
+    voices.forEach(function(v){
+      var vl = (v.lang || "").replace("_", "-").toLowerCase();
+      if(vl === want && !exact) exact = v;
+      if(vl.indexOf(want.split("-")[0]) === 0 && !prefix) prefix = v;
+      if(vl.indexOf("zh") === 0 && !anyZh) anyZh = v;
+    });
+    if(exact) return exact;
+    if(lang === "zh-TW" && anyZh) return anyZh;
+    return prefix;
+  }
+  function speak(text, lang){
+    unlockAudio();
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
+      toast("🔇 這台裝置的瀏覽器不支援朗讀，請換 Chrome 或 Safari 試試看喔！");
+      return;
+    }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = lang === "en-US" ? 0.92 : 0.9;
+      u.pitch = 1.05;
+      var v = pickVoice(lang);
+      if(v) u.voice = v;
+      var spoke = false;
+      u.onstart = function(){ spoke = true; };
+      u.onerror = function(){
+        toast("🔇 聲音好像出不來，請檢查平板有沒有靜音、音量有沒有開大聲喔！");
+      };
+      window.speechSynthesis.speak(u);
+      setTimeout(function(){
+        if(!spoke && !window.speechSynthesis.speaking && !window.speechSynthesis.pending){
+          toast("🔇 沒有聽到聲音嗎？請檢查平板有沒有靜音、音量有沒有開大聲，再按一次試試看！");
+        }
+      }, 1600);
+    }catch(e){
+      toast("🔇 聲音播放被擋住了，請檢查靜音和音量，再按一次試試看！");
+    }
+  }
+
+  /* ================= rendering ================= */
+  function renderStatus(){
+    $("starCount").textContent = state.stars;
+    $("collectCount").textContent = state.owned.length + " / " + ITEMS.length;
+    $("progressFill").style.width = (state.owned.length / ITEMS.length * 100) + "%";
+    renderGachaButton();
+  }
+  function renderStage(){
+    ITEMS.forEach(function(it){
+      var el = $(it.layer);
+      if(el) el.style.display = (state.equipped[it.slot] === it.id) ? "" : "none";
+    });
+    var stage = $("stage");
+    stage.className = "stage bg-" + state.bg;
+    var sc = $("scenery");
+    sc.innerHTML = "";
+    (SCENERY[state.bg] || []).forEach(function(s){
+      var span = document.createElement("span");
+      span.textContent = s[0];
+      span.style.left = s[1] + "%";
+      span.style.top = s[2] + "%";
+      span.style.fontSize = s[3] + "px";
+      sc.appendChild(span);
+    });
+    document.querySelectorAll(".bg-switch button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-bg") === state.bg);
+    });
+  }
+  function renderWardrobe(){
+    var host = $("wardrobeList");
+    host.innerHTML = "";
+    SERIES.forEach(function(series){
+      var title = document.createElement("div");
+      title.className = "series-title";
+      title.textContent = series.name;
+      host.appendChild(title);
+      var grid = document.createElement("div");
+      grid.className = "wardrobe";
+      ITEMS.filter(function(it){ return it.series === series.id; }).forEach(function(it){
+        var owned = state.owned.indexOf(it.id) >= 0;
+        var equipped = state.equipped[it.slot] === it.id;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item" + (equipped ? " equipped" : "") + (owned ? "" : " locked");
+        btn.setAttribute("aria-label", owned ? (equipped ? "脫下" : "穿上") + it.name : it.name + "，還沒收集到");
+        var badge = equipped ? '<span class="badge">穿著中 💖</span>'
+                  : owned ? '<span class="badge" style="background:var(--mint)">點我穿上</span>'
+                  : '<span class="badge" style="background:#b9a8c9">🔒 扭蛋抽</span>';
+        btn.innerHTML = '<span class="icon">' + (owned ? it.icon : "❓") + "</span>" +
+          (owned ? it.name : "？？？") + "<br>" + badge;
+        btn.addEventListener("click", function(){
+          unlockAudio();
+          if(!owned){
+            sndGentle();
+            toast("🔒 這件還沒收集到喔！去轉夢幻扭蛋機，就有機會抽到它！");
+            return;
+          }
+          if(state.equipped[it.slot] === it.id){
+            state.equipped[it.slot] = null;
+            toast("脫下了「" + it.name + "」");
+          }else{
+            state.equipped[it.slot] = it.id;
+            sndPop();
+            toast("穿上了「" + it.name + "」" + it.icon + " 好可愛！");
+          }
+          save(); renderStage(); renderWardrobe();
+        });
+        grid.appendChild(btn);
+      });
+      host.appendChild(grid);
+    });
+  }
+
+  /* ================= tabs ================= */
+  function switchTab(name){
+    document.querySelectorAll(".tabs button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-tab") === name);
+    });
+    ["quiz", "wardrobe", "gacha"].forEach(function(t){
+      $("tab-" + t).classList.toggle("show", t === name);
+    });
+  }
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ unlockAudio(); sndPop(); switchTab(b.getAttribute("data-tab")); });
+  });
+
+  /* ================= quiz ================= */
+  var currentSubject = "chinese", currentLevel = 0;
+  var queue = [], qPos = 0, qAnswered = false, currentQ = null, currentOptions = [];
+
+  function levelProgress(subject, idx){
+    var key = subject + "-" + idx;
+    if(!state.levels[key]) state.levels[key] = {done:false, best:0};
+    return state.levels[key];
+  }
+  function renderLevels(){
+    var host = $("levelSelect");
+    host.innerHTML = "";
+    LEVELS[currentSubject].forEach(function(level, idx){
+      var prog = levelProgress(currentSubject, idx);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "level-btn" + (prog.done ? " done" : "");
+      var badge = prog.done ? "⭐ 已完成・過關徽章" : (prog.best > 0 ? "答對進度 " + prog.best + " / 8" : "還沒玩過，來挑戰！");
+      btn.innerHTML = '<span class="licon">' + level.icon + "</span>" + level.name +
+        '<span class="ltopic">' + level.topic + "</span>" +
+        '<span class="lstars">每題 ' + level.stars + " 顆星 ✨</span>" +
+        '<span class="lprog">' + badge + "</span>";
+      btn.addEventListener("click", function(){
+        unlockAudio(); sndPop();
+        startLevel(currentSubject, idx);
+      });
+      host.appendChild(btn);
+    });
+  }
+  function showLevelSelect(subject){
+    currentSubject = subject;
+    document.querySelectorAll(".subjects button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-subject") === subject);
+    });
+    $("levelsTitle").textContent = SUBJECT_NAMES[subject] + "：選一個關卡開始吧！（不用照順序喔）";
+    renderLevels();
+    $("quizArea").style.display = "none";
+    $("donePanel").classList.remove("show");
+  }
+  function startLevel(subject, idx){
+    currentSubject = subject;
+    currentLevel = idx;
+    var questions = LEVELS[subject][idx].questions;
+    var allIdx = questions.map(function(_, i){ return i; });
+    if(allIdx.length <= 8){
+      queue = shuffle(allIdx);
+    }else{
+      /* 題庫大於 8 題時每局隨機抽 8 題不重複；有兩種題型時各抽 4 題，保證都出現 */
+      var groups = {};
+      allIdx.forEach(function(i){
+        var t = questions[i].type || "normal";
+        if(!groups[t]) groups[t] = [];
+        groups[t].push(i);
+      });
+      var groupKeys = Object.keys(groups);
+      if(groupKeys.length === 2){
+        queue = shuffle(
+          shuffle(groups[groupKeys[0]]).slice(0, 4)
+            .concat(shuffle(groups[groupKeys[1]]).slice(0, 4))
+        );
+      }else{
+        queue = shuffle(allIdx).slice(0, 8);
+      }
+    }
+    qPos = 0;
+    $("donePanel").classList.remove("show");
+    $("quizArea").style.display = "";
+    renderLevels();
+    showQuestion();
+    $("quizArea").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function finishLevel(){
+    var prog = levelProgress(currentSubject, currentLevel);
+    prog.done = true;
+    prog.best = queue.length;
+    save();
+    renderLevels();
+    $("quizArea").style.display = "none";
+    var level = LEVELS[currentSubject][currentLevel];
+    $("doneTitle").textContent = "🎉 " + level.name + " 過關啦！";
+    $("doneSub").textContent = "⭐ " + level.topic + "已完成，拿到過關徽章！這一關賺了 " + (queue.length * level.stars) + " 顆星星 ✨";
+    $("nextLevelBtn").style.display = currentLevel < LEVELS[currentSubject].length - 1 ? "" : "none";
+    $("donePanel").classList.add("show");
+    sndCorrect();
+    burst($("stage"), 30);
+    speak("太棒了！這一關過關啦，拿到過關徽章！", "zh-TW");
+  }
+  function showQuestion(){
+    if(qPos >= queue.length){ finishLevel(); return; }
+    currentQ = LEVELS[currentSubject][currentLevel].questions[queue[qPos]];
+    qAnswered = false;
+    /* shuffle options so the answer is not always in the same spot */
+    currentOptions = shuffle((currentQ.options || []).map(function(text, i){
+      return {text: text, correct: i === currentQ.answer};
+    }));
+    var levelNow = LEVELS[currentSubject][currentLevel];
+    $("qProgress").textContent = levelNow.name + "（每題 " + levelNow.stars + " 顆星）・第 " + (qPos + 1) + " / " + queue.length + " 題";
+    var visual = $("qVisual");
+    visual.textContent = currentQ.visual;
+    visual.className = "q-visual" + (currentQ.small ? " small" : "");
+    $("qText").textContent = currentQ.text;
+    $("qHint").textContent = currentQ.hint || "";
+    var fb = $("feedback");
+    fb.textContent = "";
+    fb.className = "feedback";
+    $("nextBtn").classList.remove("show");
+    var host = $("options");
+    host.innerHTML = "";
+    if(currentQ.type === "match"){ renderMatch(host); return; }
+    currentOptions.forEach(function(opt){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      var parts = opt.text.split("\n");
+      btn.textContent = parts[0];
+      if(parts[1]){
+        var zy = document.createElement("span");
+        zy.className = "opt-zhuyin";
+        zy.textContent = parts[1];
+        btn.appendChild(zy);
+      }
+      btn.addEventListener("click", function(){ answer(btn, opt); });
+      host.appendChild(btn);
+    });
+  }
+  function renderMatch(host){
+    var board = document.createElement("div");
+    board.className = "match-board";
+    var leftCol = document.createElement("div"); leftCol.className = "match-col";
+    var mid = document.createElement("div"); mid.className = "match-mid"; mid.textContent = "💖";
+    var rightCol = document.createElement("div"); rightCol.className = "match-col";
+    var lt = document.createElement("div"); lt.className = "match-col-title"; lt.textContent = "先點這邊 👇";
+    var rt = document.createElement("div"); rt.className = "match-col-title"; rt.textContent = "再點這邊 👇";
+    leftCol.appendChild(lt); rightCol.appendChild(rt);
+    var doneRow = document.createElement("div"); doneRow.className = "match-done";
+    var selected = null, matchedCount = 0;
+    function tile(charText, zhuyin){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "match-tile";
+      b.textContent = charText;
+      var zy = document.createElement("span");
+      zy.className = "opt-zhuyin";
+      zy.textContent = zhuyin;
+      b.appendChild(zy);
+      return b;
+    }
+    currentQ.pairs.forEach(function(pair, i){
+      var b = tile(pair.left, pair.leftZhuyin);
+      b.setAttribute("aria-label", "生字" + pair.left);
+      b.addEventListener("click", function(){
+        unlockAudio();
+        if(qAnswered || b.classList.contains("matched")) return;
+        sndPop();
+        leftCol.querySelectorAll(".match-tile").forEach(function(t){ t.classList.remove("selected"); });
+        b.classList.add("selected");
+        selected = {index:i, btn:b};
+        var fb = $("feedback");
+        fb.textContent = "選了「" + pair.left + "」，再點右邊正確的字吧！";
+        fb.className = "feedback";
+      });
+      leftCol.appendChild(b);
+    });
+    shuffle(currentQ.pairs.map(function(pair, i){ return {pair:pair, index:i}; })).forEach(function(entry){
+      var pair = entry.pair;
+      var b = tile(pair.right, pair.rightZhuyin);
+      b.setAttribute("aria-label", "搭配字" + pair.right);
+      b.addEventListener("click", function(){
+        unlockAudio();
+        if(qAnswered || b.classList.contains("matched")) return;
+        if(!selected){
+          sndGentle();
+          var fb0 = $("feedback");
+          fb0.textContent = "💖 先點左邊的字，再點右邊的字喔！";
+          fb0.className = "feedback gentle";
+          return;
+        }
+        if(entry.index === selected.index){
+          selected.btn.classList.remove("selected");
+          selected.btn.classList.add("matched");
+          selected.btn.disabled = true;
+          b.classList.add("matched");
+          b.disabled = true;
+          selected = null;
+          matchedCount++;
+          var chip = document.createElement("span");
+          chip.className = "match-chip";
+          chip.textContent = pair.emoji + " " + pair.word;
+          var zy = document.createElement("span");
+          zy.className = "opt-zhuyin";
+          zy.textContent = pair.leftZhuyin + " " + pair.rightZhuyin;
+          chip.appendChild(zy);
+          doneRow.appendChild(chip);
+          sndCorrect();
+          burst($("stage"), 8);
+          if(matchedCount >= currentQ.pairs.length){
+            awardStars();
+          }else{
+            var fb = $("feedback");
+            fb.textContent = "🎉 「" + pair.word + "」連對了！還剩 " + (currentQ.pairs.length - matchedCount) + " 組，加油！";
+            fb.className = "feedback good";
+            speak(pair.word + "！連對了！", "zh-TW");
+          }
+        }else{
+          sndGentle();
+          b.classList.add("shake");
+          setTimeout(function(){ b.classList.remove("shake"); }, 500);
+          var fb2 = $("feedback");
+          fb2.textContent = "💖 差一點點喔，這兩個字不是好朋友，再試一次看看！";
+          fb2.className = "feedback gentle";
+        }
+      });
+      rightCol.appendChild(b);
+    });
+    board.appendChild(leftCol);
+    board.appendChild(mid);
+    board.appendChild(rightCol);
+    host.appendChild(board);
+    host.appendChild(doneRow);
+  }
+  function awardStars(){
+    if(qAnswered) return;
+    qAnswered = true;
+    var stars = LEVELS[currentSubject][currentLevel].stars;
+    state.stars += stars;
+    var prog = levelProgress(currentSubject, currentLevel);
+    if(qPos + 1 > prog.best) prog.best = qPos + 1;
+    save(); renderStatus(); renderLevels();
+    sndCorrect();
+    var fb = $("feedback");
+    fb.textContent = "🎉 太棒了！獲得 " + stars + " 顆星星 ✨";
+    fb.className = "feedback good celebrate";
+    $("qCard").classList.remove("celebrate");
+    void $("qCard").offsetWidth;
+    $("qCard").classList.add("celebrate");
+    burst($("stage"), 14);
+    var next = $("nextBtn");
+    next.textContent = (qPos >= queue.length - 1) ? "完成這一關 🎉" : "下一題 ➔";
+    next.classList.add("show");
+    if(currentQ.correctSpeak){
+      speak(currentQ.correctSpeak.replace("{stars}", stars), currentQ.lang);
+    }else if(currentQ.type === "match"){
+      var words = currentQ.pairs.map(function(pr){ return pr.word; }).join("、");
+      speak("全部連對了！" + words + "。太棒了，獲得" + stars + "顆星星！", "zh-TW");
+    }else{
+      speak(currentQ.lang === "en-US"
+        ? "Great job! You got " + stars + " stars!"
+        : "太棒了！獲得" + stars + "顆星星！", currentQ.lang);
+    }
+  }
+  function answer(btn, opt){
+    unlockAudio();
+    if(qAnswered) return;
+    if(opt.correct){
+      btn.classList.add("correct");
+      awardStars();
+    }else{
+      sndGentle();
+      btn.classList.add("tried", "shake");
+      btn.disabled = true;
+      setTimeout(function(){ btn.classList.remove("shake"); }, 500);
+      var fb2 = $("feedback");
+      fb2.textContent = "💖 差一點點喔，再試一次看看！" + (currentQ.tip ? " " + currentQ.tip : "");
+      fb2.className = "feedback gentle";
+    }
+  }
+  document.querySelectorAll(".subjects button").forEach(function(b){
+    b.addEventListener("click", function(){
+      unlockAudio(); sndPop();
+      showLevelSelect(b.getAttribute("data-subject"));
+    });
+  });
+  $("nextBtn").addEventListener("click", function(){
+    unlockAudio(); sndPop();
+    qPos++;
+    showQuestion();
+  });
+  $("speakBtn").addEventListener("click", function(){
+    if(currentQ) speak(currentQ.speak, currentQ.lang);
+  });
+  $("soundTestBtn").addEventListener("click", function(){
+    speak("你好！我是魔法小精靈，聽得到我的聲音嗎？", "zh-TW");
+    toast("🔊 正在播放測試聲音…如果沒聽到，請檢查平板靜音和音量喔！");
+  });
+
+  /* ================= particles / photo ================= */
+  function burst(host, count){
+    var icons = ["💖", "⭐", "✨", "🌸", "💫", "🩷"];
+    for(var i = 0; i < count; i++){
+      var p = document.createElement("span");
+      p.className = "particle";
+      p.textContent = icons[Math.floor(Math.random() * icons.length)];
+      p.style.left = (38 + Math.random() * 24) + "%";
+      p.style.top = (34 + Math.random() * 22) + "%";
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 90 + Math.random() * 150;
+      p.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      p.style.setProperty("--dy", (Math.sin(angle) * dist - 70) + "px");
+      p.style.setProperty("--rot", (Math.random() * 260 - 130) + "deg");
+      p.style.fontSize = (20 + Math.random() * 20) + "px";
+      host.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1600); })(p);
+    }
+  }
+  $("photoBtn").addEventListener("click", function(){
+    unlockAudio(); sndShutter();
+    var flash = $("flash");
+    flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+    var banner = $("photoBanner");
+    banner.classList.add("show");
+    burst($("stage"), 30);
+    setTimeout(function(){ burst($("stage"), 18); }, 350);
+    speak("超級可愛！滿分造型！", "zh-TW");
+    setTimeout(function(){ banner.classList.remove("show"); }, 2600);
+  });
+  document.querySelectorAll(".bg-switch button").forEach(function(b){
+    b.addEventListener("click", function(){
+      unlockAudio(); sndPop();
+      state.bg = b.getAttribute("data-bg");
+      save(); renderStage();
+    });
+  });
+
+  $("backLevelsBtn").addEventListener("click", function(){
+    unlockAudio(); sndPop();
+    showLevelSelect(currentSubject);
+  });
+  $("replayBtn").addEventListener("click", function(){
+    unlockAudio(); sndPop();
+    startLevel(currentSubject, currentLevel);
+  });
+  $("nextLevelBtn").addEventListener("click", function(){
+    unlockAudio(); sndPop();
+    if(currentLevel < LEVELS[currentSubject].length - 1) startLevel(currentSubject, currentLevel + 1);
+  });
+  $("chooseLevelBtn").addEventListener("click", function(){
+    unlockAudio(); sndPop();
+    showLevelSelect(currentSubject);
+  });
+
+  /* ================= gacha ================= */
+  var CAPSULE_COLORS = ["#ff6fb5", "#9b6bff", "#4db6ff", "#3ec6a7", "#ffb020", "#ff8a5c", "#ff4f7e", "#7ee2a8"];
+  (function fillGlobe(){
+    var globe = $("globe");
+    var spots = [[18,58],[52,66],[86,56],[120,68],[152,54],[34,96],[74,104],[112,98],[148,104],[56,138],[98,142],[136,136],[82,168],[124,166]];
+    spots.forEach(function(s, i){
+      var c = document.createElement("div");
+      c.className = "capsule";
+      c.style.left = s[0] + "px";
+      c.style.top = s[1] + "px";
+      c.style.background = "linear-gradient(180deg," + CAPSULE_COLORS[i % CAPSULE_COLORS.length] + " 50%,#ffffff 50%)";
+      globe.appendChild(c);
+    });
+  })();
+
+  var gachaBusy = false, lastWon = null;
+  function renderGachaButton(){
+    var btn = $("gachaBtn");
+    if(state.owned.length >= ITEMS.length){
+      btn.disabled = true;
+      btn.textContent = "🎉 " + ITEMS.length + " 件服飾全部集滿啦！";
+    }else{
+      btn.disabled = gachaBusy;
+      btn.textContent = "🎁 轉扭蛋（30 顆 ✨）";
+    }
+  }
+  $("gachaBtn").addEventListener("click", function(){
+    unlockAudio();
+    if(gachaBusy) return;
+    if(state.owned.length >= ITEMS.length){
+      $("gachaMsg").textContent = "🎉 太厲害了！" + ITEMS.length + " 件服飾全部集滿，去衣櫥自由混搭吧！";
+      return;
+    }
+    if(state.stars < 30){
+      var need = 30 - state.stars;
+      var questions = Math.ceil(need / 10);
+      sndGentle();
+      $("gachaMsg").textContent = "✨ 星星還差 " + need + " 顆喔！再答對 " + questions + " 題，就可以轉扭蛋啦！";
+      $("goQuizBtn").classList.add("show");
+      $("reveal").classList.remove("show");
+      return;
+    }
+    gachaBusy = true;
+    renderGachaButton();
+    $("goQuizBtn").classList.remove("show");
+    $("reveal").classList.remove("show");
+    $("gachaMsg").textContent = "🌀 扭蛋轉轉轉…會抽到什麼呢？";
+    state.stars -= 30;
+    save(); renderStatus();
+
+    var machine = $("machine"), knob = $("knob"), ball = $("dropBall");
+    machine.classList.add("shaking");
+    knob.classList.remove("turn"); void knob.offsetWidth; knob.classList.add("turn");
+    ball.classList.remove("fall");
+    ball.style.background = "linear-gradient(180deg," +
+      CAPSULE_COLORS[Math.floor(Math.random() * CAPSULE_COLORS.length)] + " 50%,#ffffff 50%)";
+    sndSparkle();
+    setTimeout(function(){ sndSparkle(); }, 450);
+
+    setTimeout(function(){
+      machine.classList.remove("shaking");
+      ball.classList.add("fall");
+      sndPop();
+    }, 1100);
+
+    setTimeout(function(){
+      var unowned = ITEMS.filter(function(it){ return state.owned.indexOf(it.id) < 0; });
+      var won = unowned[Math.floor(Math.random() * unowned.length)];
+      lastWon = won;
+      state.owned.push(won.id);
+      save(); renderStatus(); renderWardrobe();
+      var seriesName = "";
+      SERIES.forEach(function(s){ if(s.id === won.series) seriesName = s.name; });
+      $("revealIcon").textContent = won.icon;
+      $("revealName").textContent = won.name;
+      $("revealSeries").textContent = seriesName + "（收集 " + state.owned.length + " / " + ITEMS.length + " 件）";
+      $("reveal").classList.add("show");
+      $("gachaMsg").textContent = state.owned.length >= ITEMS.length
+        ? "🎉 最後一件也集滿了！妳是夢幻衣櫥小達人！"
+        : "🎁 新服飾已經放進妳的魔法衣櫥囉！";
+      sndCorrect();
+      burst($("stage"), 22);
+      speak("恭喜抽到" + won.name + "！", "zh-TW");
+      gachaBusy = false;
+      renderGachaButton();
+    }, 2000);
+  });
+  $("wearBtn").addEventListener("click", function(){
+    if(!lastWon) return;
+    unlockAudio(); sndPop();
+    state.equipped[lastWon.slot] = lastWon.id;
+    save(); renderStage(); renderWardrobe();
+    toast("穿上了「" + lastWon.name + "」" + lastWon.icon + " 快按魔法拍照！");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+  $("goQuizBtn").addEventListener("click", function(){
+    unlockAudio(); sndPop();
+    switchTab("quiz");
+  });
+
+  /* ================= parent zone: clear progress ================= */
+  var clearArmed = false, clearTimer = null;
+  $("clearBtn").addEventListener("click", function(){
+    var btn = $("clearBtn");
+    if(!clearArmed){
+      clearArmed = true;
+      btn.classList.add("confirm");
+      btn.textContent = "確定要清除嗎？星星和服飾都會不見，再按一次確認";
+      clearTimer = setTimeout(function(){
+        clearArmed = false;
+        btn.classList.remove("confirm");
+        btn.textContent = "清除全部進度，重新開始";
+      }, 5000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    btn.classList.remove("confirm");
+    btn.textContent = "清除全部進度，重新開始";
+    state = defaultState();
+    save();
+    renderStatus(); renderStage(); renderWardrobe();
+    $("reveal").classList.remove("show");
+    $("gachaMsg").textContent = "保證抽到還沒收集的新服飾，不會重複喔！";
+    showLevelSelect("chinese");
+    toast("進度已清除，重新開始囉！先送妳 3 件基礎服飾 🎀🧸👠");
+  });
+
+  /* ================= init ================= */
+  renderStatus();
+  renderStage();
+  renderWardrobe();
+  showLevelSelect("chinese");
+})();
+</script>
+</body>
+</html>
