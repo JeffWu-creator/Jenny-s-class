@@ -353,7 +353,7 @@
       <span class="subject-ico" aria-hidden="true">🔤</span>
       <span class="subject-text">
         <span class="subject-label">英文</span>
-        <small>阿姨陪你在這裡</small>
+        <small>正在玩</small>
       </span>
     </button>
     <button type="button" class="subject-btn is-coming" data-subject="數學"
@@ -376,20 +376,20 @@
     </button>
     <a class="subject-btn is-party" href="party/"
        data-subject="闖關派對" data-href="party/" data-enabled="true"
-       aria-label="闖關派對，跟阿姨去玩">
+       aria-label="闖關派對">
       <span class="subject-ico" aria-hidden="true">👑</span>
       <span class="subject-text">
         <span class="subject-label">闖關派對</span>
-        <small>跟阿姨去玩 ➜</small>
+        <small>去玩 ➜</small>
       </span>
     </a>
   </nav>
   <p class="subject-note" id="subjectNote" role="status" aria-live="polite"></p>
 
   <div class="topbar">
-    <h1 class="hello"><span class="wave" aria-hidden="true">👋</span> 小公主，我們一起找字母，好不好？</h1>
+    <h1 class="hello"><span class="wave" aria-hidden="true">👋</span> 我們一起找字母吧！</h1>
     <span class="pill" aria-label="星星數量"><span class="star-ico" aria-hidden="true">⭐</span><span id="starCount">0</span></span>
-    <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="阿姨的聲音開關" title="阿姨的聲音開關">🔊</button>
+    <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="聲音開關" title="聲音開關">🔊</button>
   </div>
 
   <div class="progress-row">
@@ -403,7 +403,7 @@
   <h2 class="section"><span class="badge">1</span>我們先看看，這一週有哪些字母朋友？</h2>
   <div class="weeks" id="weekPicker" role="group" aria-label="選擇週次"></div>
 
-  <h2 class="section"><span class="badge">2</span>小公主想怎麼玩呢？</h2>
+  <h2 class="section"><span class="badge">2</span>想玩哪一種呢？</h2>
   <div class="modes" id="modePicker" role="group" aria-label="選擇玩法">
     <button type="button" class="mode-btn" data-mode="listen" aria-pressed="true">
       <span class="mode-ico" aria-hidden="true">👂</span>聽音找字母
@@ -419,7 +419,7 @@
     </button>
     <button type="button" class="mode-btn" data-mode="word" aria-pressed="false">
       <span class="mode-ico" aria-hidden="true">🔊</span>聽單字選圖片
-      <small>聽阿姨念，找找圖片</small>
+      <small>按喇叭聽單字，找圖片</small>
     </button>
     <button type="button" class="mode-btn" data-mode="memory" aria-pressed="false">
       <span class="mode-ico" aria-hidden="true">🃏</span>翻牌記憶配對
@@ -434,12 +434,12 @@
       <small>顏色、數字、動物朋友</small>
     </button>
     <button type="button" class="mode-btn" data-mode="speak" aria-pressed="false">
-      <span class="mode-ico" aria-hidden="true">🎤</span>跟阿姨念
-      <small>阿姨念一次，你跟著念</small>
+      <span class="mode-ico" aria-hidden="true">🎤</span>跟我念
+      <small>按聽示範，再跟著念</small>
     </button>
     <button type="button" class="mode-btn" data-mode="challenge" aria-pressed="false">
       <span class="mode-ico" aria-hidden="true">🏆</span>本週小挑戰
-      <small>陪阿姨走完 10 小步</small>
+      <small>完成 10 題小挑戰</small>
     </button>
   </div>
 
@@ -459,17 +459,18 @@
     </div>
   </section>
 
-  <h2 class="section"><span class="badge">3</span>字母朋友表（點一點，阿姨念給你聽）</h2>
+  <h2 class="section"><span class="badge">3</span>字母朋友表（點一點，唸給你聽）</h2>
   <div class="alpha-grid" id="alphaGrid"></div>
-  <p class="alpha-note">每個字母都有三個單字朋友，輕輕點同一張卡，阿姨會輪流念給你聽。變成綠色的字母，是你已經認識的好朋友。X 有點害羞，常常躲在單字最後面，像 box、fox、six，我們一起把牠找出來。</p>
+  <p class="alpha-note">每個字母都有三個單字朋友，輕輕點同一張卡，會輪流唸給你聽。變成綠色的字母，是你已經認識的好朋友。X 有點害羞，常常躲在單字最後面，像 box、fox、six，我們一起把牠找出來。</p>
 
   <details class="parent">
     <summary>給家長的小提醒</summary>
     <ul>
       <li>學習節奏：每週學 5 個字母（第 5 週 6 個），5 週學完 26 個字母；每個字母有 3 個單字，每週再加一個主題單字（顏色、數字、動物、身體、食物）。</li>
       <li>配合每週兩次、每次 30 分鐘：第 1 次教本週字母，玩聽音、配對、選圖片；第 2 次複習，玩翻牌、排排看、主題單字，最後用「本週小挑戰」10 題收尾。</li>
+      <li>語音只有按下喇叭、「唸給我聽」或「聽示範」才會朗讀，開場、換題、答對答錯都不會自動說話。中文用台灣國語女聲、英文用美式女聲（依裝置內建聲音而定）。</li>
       <li>答錯不會扣分，只會溫柔地陪她再試一次；答對得星星，字母會在字母表變綠色。小挑戰會數「第一次就答對」的題數，陪她慢慢走完就好。</li>
-      <li>「跟阿姨念」會用瀏覽器內建語音辨識陪她檢查發音：請用平板上的 Chrome 或 Safari 開 GitHub Pages 網址（HTTPS 才能用麥克風），第一次按麥克風時請按「允許」。辨識需要網路，聲音由瀏覽器處理，本頁不會錄音或保存；瀏覽器不支援時，家長可以聽孩子念完後按「👍 念對了」手動給星星。畫面會顯示「我聽到你念：…」，方便判斷是孩子唸錯還是辨識聽錯。</li>
+      <li>「跟我念」會用瀏覽器內建語音辨識陪她檢查發音：請用平板上的 Chrome 或 Safari 開 GitHub Pages 網址（HTTPS 才能用麥克風），第一次按麥克風時請按「允許」。辨識需要網路，聲音由瀏覽器處理，本頁不會錄音或保存；瀏覽器不支援時，家長可以聽孩子念完後按「👍 念對了」手動給星星。畫面會顯示「我聽到你念：…」，方便判斷是孩子唸錯還是辨識聽錯。</li>
       <li>星星和認識的字母存在這台裝置的瀏覽器裡，換裝置不會同步；清除瀏覽器資料也會一起清掉。舊版進度會自動沿用。</li>
       <li>這是單一 HTML 檔、沒有外部圖片和音檔，可以放上 GitHub Pages 用網址開啟。提醒一下，公開頁面不要放孩子的姓名和照片喔。</li>
     </ul>
@@ -530,13 +531,13 @@
     {label:"總複習", letters:LETTERS.map(function(l){return l.u;}), review:true}
   ];
   var CHEERS = ["Great job!","Well done!","Excellent!","You did it!","Super!","Wonderful!"];
-  var CHEERS_ZH = ["哇，小公主好厲害，星星都亮起來了！","你看，你做到了，阿姨好開心！",
-                   "慢慢想，真的想對了，你真棒！","好厲害，這個字母朋友被你找到了！",
-                   "你聽得多仔細，阿姨為你拍拍手！","太好了，我們又往前走了一步！"];
-  var TRY_AGAIN_ZH = ["沒關係，我們再仔細看一次，你一定可以的。",
-                      "差一點點而已，慢慢來，阿姨陪著你。",
-                      "不用急，我們一起再找找看，好不好？",
-                      "沒關係，這個有點難。我們再試一次看看。"];
+  var CHEERS_ZH = ["哇，你好厲害，星星都亮起來了！","你做到了，太棒了！",
+                   "慢慢想，真的想對了！","好厲害，你找到了！",
+                   "你聽得很仔細，拍拍手！","太好了，又往前走了一步！"];
+  var TRY_AGAIN_ZH = ["沒關係，再仔細看一次，你可以的。",
+                      "差一點點，慢慢來。",
+                      "不用急，再找找看。",
+                      "沒關係，這題有點難，再試一次。"];
   var COLORS = ["#ff6b6b","#f59e0b","#12b5a5","#7c5cd6","#ef6fb0","#3b82f6","#2fbf71","#e05299"];
   var STORE_KEY = "zi-mu-da-mou-xian-v1"; /* 沿用舊版儲存鍵，進度不消失 */
 
@@ -566,60 +567,54 @@
     try{ localStorage.setItem(STORE_KEY, JSON.stringify({stars:stars, mastered:Object.keys(mastered)})); }catch(e){}
   }
 
-  /* ---------- speech: natural American English ---------- */
+  /* ---------- speech: only from explicit listen buttons ----------
+     中文：台灣國語女性聲音優先（HsiaoChen／HsiaoYu／Yating／Meijia／
+     Google 國語（臺灣）…），再退回任何 zh-TW、zh-Hant；大陸腔 zh-CN
+     只在裝置完全沒有台灣聲音時才用。
+     英文：en-US 女性自然聲音，完整句示範。 */
   var soundOn = true, enVoice = null, zhVoice = null;
-  /* 優先挑自然的美式聲音，其次任何 en-US，最後才退回其他英文聲音 */
-  var PREFERRED_VOICES = ["Google US English", "Samantha", "Microsoft Aria",
-                          "Microsoft Jenny", "Microsoft Zira"];
+  var PREFERRED_ZH_VOICES = ["HsiaoChen", "曉臻", "HsiaoYu", "曉雨", "Yating", "雅婷",
+                             "Meijia", "美佳", "Google 國語（臺灣）", "Google 國語 (臺灣)"];
+  var PREFERRED_EN_VOICES = ["Samantha", "Microsoft Aria", "Microsoft Jenny",
+                             "Microsoft Zira", "Google US English"];
+  function findVoice(voices, names, langTest){
+    var i, j;
+    if(names){
+      for(i=0;i<names.length;i++){
+        for(j=0;j<voices.length;j++){
+          if(voices[j].name.indexOf(names[i]) !== -1 && langTest(voices[j])) return voices[j];
+        }
+      }
+      return null;
+    }
+    for(j=0;j<voices.length;j++){ if(langTest(voices[j])) return voices[j]; }
+    return null;
+  }
   function pickVoice(){
     if(!("speechSynthesis" in window)) return;
     var voices = window.speechSynthesis.getVoices() || [];
-    enVoice = null;
-    function isUS(v){ return /^en[-_]US/i.test(v.lang || ""); }
-    function isEn(v){ return /^en/i.test(v.lang || ""); }
-    var i, j;
-    for(i=0;i<PREFERRED_VOICES.length && !enVoice;i++){
-      for(j=0;j<voices.length;j++){
-        if(isUS(voices[j]) && voices[j].name.indexOf(PREFERRED_VOICES[i]) !== -1){
-          enVoice = voices[j]; break;
-        }
-      }
-    }
-    if(!enVoice){
-      for(i=0;i<PREFERRED_VOICES.length && !enVoice;i++){
-        for(j=0;j<voices.length;j++){
-          if(voices[j].name.indexOf(PREFERRED_VOICES[i]) !== -1){
-            enVoice = voices[j]; break;
-          }
-        }
-      }
-    }
-    if(!enVoice){
-      for(j=0;j<voices.length;j++){
-        if(isUS(voices[j])){ enVoice = voices[j]; break; }
-      }
-    }
-    if(!enVoice){
-      for(j=0;j<voices.length;j++){
-        if(isEn(voices[j])){ enVoice = voices[j]; break; }
-      }
-    }
-    zhVoice = null;
-    for(j=0;j<voices.length;j++){
-      if(/^zh[-_]TW/i.test(voices[j].lang || "")){ zhVoice = voices[j]; break; }
-    }
-    if(!zhVoice){
-      for(j=0;j<voices.length;j++){
-        if(/^zh/i.test(voices[j].lang || "")){ zhVoice = voices[j]; break; }
-      }
-    }
+    function lang(v){ return (v.lang || "").replace(/_/g, "-"); }
+    function isTW(v){ return /^zh-TW$/i.test(lang(v)); }
+    function isHant(v){ return /^zh-Hant/i.test(lang(v)); }
+    function isZhNotCN(v){ return /^zh/i.test(lang(v)) && !/^zh-CN/i.test(lang(v)); }
+    function isZh(v){ return /^zh/i.test(lang(v)); }
+    function isUS(v){ return /^en-US$/i.test(lang(v)); }
+    function isEn(v){ return /^en/i.test(lang(v)); }
+    zhVoice = findVoice(voices, PREFERRED_ZH_VOICES, function(v){ return isTW(v) || isHant(v); }) ||
+              findVoice(voices, PREFERRED_ZH_VOICES, isZhNotCN) ||
+              findVoice(voices, null, isTW) ||
+              findVoice(voices, null, isHant) ||
+              findVoice(voices, null, isZhNotCN) ||
+              findVoice(voices, null, isZh);
+    enVoice = findVoice(voices, PREFERRED_EN_VOICES, isUS) ||
+              findVoice(voices, PREFERRED_EN_VOICES, isEn) ||
+              findVoice(voices, null, isUS) ||
+              findVoice(voices, null, isEn);
   }
   if("speechSynthesis" in window){
     pickVoice();
     window.speechSynthesis.onvoiceschanged = pickVoice;
   }
-  /* 一句一個 utterance 依序排隊，句子之間有自然停頓；
-     語速接近正常說話，單字本身只稍微放慢一點點 */
   function speakParts(parts){
     if(!soundOn || !("speechSynthesis" in window)) return;
     try{
@@ -632,15 +627,15 @@
         utter.lang = isZh ? "zh-TW" : "en-US";
         if(isZh && zhVoice) utter.voice = zhVoice;
         if(!isZh && enVoice) utter.voice = enVoice;
-        utter.rate = (!isText && part.rate) ? part.rate : 0.94;
-        utter.pitch = isZh ? 1.08 : 1.0;
+        utter.rate = (!isText && part.rate) ? part.rate : (isZh ? 0.95 : 0.9);
+        utter.pitch = 1.0;
         window.speechSynthesis.speak(utter);
       });
     }catch(e){}
   }
   function speak(text){ speakParts([text]); }
-  /* 童話阿姨的中文引導：短短一句說故事的話，再接英文示範 */
-  function aunt(text){ return {text:text, lang:"zh-TW", rate:0.92}; }
+  /* 中文題目說明：一般自然口語，台灣國語女聲，rate 0.95、pitch 1.0 */
+  function zhLine(text){ return {text:text, lang:"zh-TW", rate:0.95}; }
   function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   /* 自然句型，不用英文拼寫硬湊字母音 */
   function letterWordSentence(l, wordObj){
@@ -661,26 +656,26 @@
   }
   /* 聽音找字母題目：「Find the letter C. C is for cat.」 */
   function speakListenPrompt(l){
-    speakParts([aunt("小公主，你聽聽看，是哪個字母朋友來了？"),
+    speakParts([zhLine("聽聽看，是哪個字母？"),
                 "Find the letter " + l.u + ".", letterWordSentence(l)]);
   }
   /* 大小寫配對 / 看字母選圖片的喇叭提示 */
   function speakLetterHint(l, type){
     if(type === "match"){
-      speakParts([aunt("你看，這個大寫字母有點想牠的小寫好朋友了。我們幫牠找找，好不好？"),
+      speakParts([zhLine("請找出這個字母的小寫。"),
                   "This is the letter " + l.u + ".",
                   "Can you find the little " + l.lower + "?"]);
     }else if(l.tail){
-      speakParts([aunt("X 有點害羞，常常躲在單字最後面。我們慢慢找，好不好？"),
+      speakParts([zhLine("請找出結尾是這個字母的圖片。"),
                     "Which picture ends with the letter " + l.u + "?"]);
     }else{
-      speakParts([aunt("哪張圖和這個字母是好朋友呢？慢慢看喔。"),
+      speakParts([zhLine("請找出開頭是這個字母的圖片。"),
                     "Which picture starts with the letter " + l.u + "?"]);
     }
   }
   /* 聽單字 / 主題單字：「Listen. Cat.」 */
   function speakWord(word){
-    speakParts([aunt("你聽聽看，阿姨念的是什麼呢？"),
+    speakParts([zhLine("聽聽看，這是什麼單字？"),
                 {text: capitalize(word) + ".", rate: 0.9}]);
   }
 
@@ -806,7 +801,7 @@
       btn.addEventListener("click", function(){
         weekIndex = i;
         renderWeeks();
-        startCurrent(true);
+        startCurrent();
       });
       box.appendChild(btn);
     });
@@ -818,7 +813,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".mode-btn"), function(b){
       b.setAttribute("aria-pressed", b === btn ? "true" : "false");
     });
-    startCurrent(true);
+    startCurrent();
     var reduceMotion = window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     $("stage").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
@@ -883,13 +878,13 @@
 
   /* ---------- letter questions: listen / match / picture / word ---------- */
   var PROMPTS = {
-    listen:  {title:"聽聽看，是哪個字母朋友來了？", sub:"慢慢聽，不用急。想再聽一次，就點紅色喇叭喔。"},
+    listen:  {title:"聽聽看，是哪個字母？", sub:"按紅色喇叭聽題目，聽完再選答案。"},
     match:   {title:"幫大寫字母找好朋友，好不好？", sub:"你看上面這個大寫，牠的小寫好朋友是哪一個呢？"},
-    picture: {title:"哪張圖和這個字母是好朋友？",   sub:"慢慢看，也可以點喇叭，聽阿姨念給你聽。"},
-    word:    {title:"阿姨念了一個單字，你聽聽看",   sub:"慢慢聽，不用急。想再聽一次，就點紅色喇叭喔。"}
+    picture: {title:"哪張圖和這個字母是好朋友？",   sub:"慢慢看，也可以按喇叭，唸給你聽。"},
+    word:    {title:"聽單字，選圖片",   sub:"按紅色喇叭聽單字，聽完再選答案。"}
   };
 
-  function newLetterQuestion(type, pool, autoSpeak, inChallenge){
+  function newLetterQuestion(type, pool, inChallenge){
     currentType = type;
     answered = false;
     questionMistakes = 0;
@@ -913,8 +908,6 @@
     renderLetterDisplay(type);
     renderLetterOptions(type, optionUs);
 
-    if(autoSpeak && type === "listen") speakListenPrompt(target);
-    if(autoSpeak && type === "word") speakWord(targetWord.word);
   }
 
   function speakerButton(small, label, onClick){
@@ -928,9 +921,9 @@
   function renderLetterDisplay(type){
     var box = $("bigDisplay");
     if(type === "listen"){
-      box.appendChild(speakerButton(false, "阿姨再念一次題目給你聽", function(){ speakListenPrompt(target); }));
+      box.appendChild(speakerButton(false, "唸給我聽", function(){ speakListenPrompt(target); }));
     }else if(type === "word"){
-      box.appendChild(speakerButton(false, "阿姨再念一次單字給你聽", function(){ speakWord(targetWord.word); }));
+      box.appendChild(speakerButton(false, "唸給我聽", function(){ speakWord(targetWord.word); }));
     }else{
       var big = el("div","big-letter letter-font");
       big.style.color = target.color;
@@ -941,7 +934,7 @@
         big.appendChild(el("span","lower", target.lower));
       }
       box.appendChild(big);
-      box.appendChild(speakerButton(true, "聽阿姨念這個字母", function(){ speakLetterHint(target, type); }));
+      box.appendChild(speakerButton(true, "唸給我聽", function(){ speakLetterHint(target, type); }));
     }
   }
 
@@ -984,8 +977,7 @@
       var c = cheer();
       var w = shownWord || targetWord;
       setFeedback("🎉 " + c.zh + "  " +
-        target.u + target.lower + " — " + w.emoji + " " + w.word + "，阿姨送你 1 顆星星 ⭐", "good");
-      speakParts([aunt(c.zh), c.en, letterWordSentence(target, w)]);
+        target.u + target.lower + " — " + w.emoji + " " + w.word + "，得到 1 顆星星 ⭐", "good");
       confetti();
       setSkip("", false);
       if(mode === "challenge" && challenge){
@@ -1001,7 +993,6 @@
       questionMistakes += 1;
       var comfortLine = comfort();
       setFeedback(comfortLine + " 💪", "try");
-      speakParts([aunt(comfortLine)]);
     }
   }
 
@@ -1016,7 +1007,7 @@
     });
     return all;
   }
-  function newThemeQuestion(autoSpeak){
+  function newThemeQuestion(){
     currentType = "theme";
     answered = false;
     questionMistakes = 0;
@@ -1033,9 +1024,9 @@
       shuffle(pool.filter(function(item){ return item.word !== themeTarget.word; })).slice(0, 3)));
 
     setPrompt(isReview() ? "我們來認識好多好朋友" : "我們來認識" + THEMES[weekIndex].name + "朋友",
-              "阿姨念一個單字，你慢慢找，看看是哪張圖，好不好？");
+              "按紅色喇叭聽單字，再找找看是哪張圖。");
     $("bigDisplay").appendChild(
-      speakerButton(false, "阿姨再念一次單字給你聽", function(){ speakWord(themeTarget.word); }));
+      speakerButton(false, "唸給我聽", function(){ speakWord(themeTarget.word); }));
 
     var box = $("options");
     options.forEach(function(item){
@@ -1048,7 +1039,6 @@
       box.appendChild(btn);
     });
 
-    if(autoSpeak) speakWord(themeTarget.word);
   }
   function chooseTheme(btn, chosen){
     if(answered || btn.disabled) return;
@@ -1058,8 +1048,7 @@
       Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){ b.disabled = true; });
       awardStars(1);
       var c = cheer();
-      setFeedback("🎉 " + c.zh + "  " + themeTarget.emoji + " " + themeTarget.word + "，阿姨送你 1 顆星星 ⭐", "good");
-      speakParts([aunt(c.zh), c.en, {text: capitalize(themeTarget.word) + ".", rate: 0.9}]);
+      setFeedback("🎉 " + c.zh + "  " + themeTarget.emoji + " " + themeTarget.word + "，得到 1 顆星星 ⭐", "good");
       confetti();
       setSkip("", false);
       showNext("我們去下一題 ➜");
@@ -1069,7 +1058,6 @@
       questionMistakes += 1;
       var comfortLine = comfort();
       setFeedback(comfortLine + " 💪", "try");
-      speakParts([aunt(comfortLine)]);
     }
   }
 
@@ -1103,13 +1091,13 @@
   function speakDemo(){
     if(!speakLetter || !speakWordObj) return;
     if(speakDifficulty === "sentence"){
-      speakParts([aunt("先聽阿姨念一次喔。"), {text:speakSentence(speakWordObj.word), rate:0.9}]);
+      speakParts([{text:speakSentence(speakWordObj.word), rate:0.9}]);
     }else{
       speakLetterIntro(speakLetter, speakWordObj);
     }
   }
 
-  function startSpeak(autoSpeak){
+  function startSpeak(){
     currentType = "speak";
     answered = false;
     speakStarAwarded = false;
@@ -1131,14 +1119,13 @@
     targetWord = speakWordObj;
 
     renderSpeak();
-    if(autoSpeak) speakDemo();
   }
 
   function renderSpeak(){
-    setPrompt("跟阿姨念，好不好？🎤",
+    setPrompt("跟我念 🎤",
       speakDifficulty === "sentence"
-        ? "先聽阿姨念一次，準備好了，再按麥克風念整個句子。我們慢慢來。"
-        : "先聽阿姨念一次，準備好了，再按麥克風念這個單字。我們慢慢來。");
+        ? "按「聽示範」聽一次，準備好了，再按麥克風念整個句子。"
+        : "按「聽示範」聽一次，準備好了，再按麥克風念這個單字。");
     var box = $("bigDisplay");
     box.innerHTML = "";
     box.className = "big-display speak-display";
@@ -1163,7 +1150,6 @@
         setSkip("換一個念念看", true);
         setFeedback("", "");
         renderSpeak();
-        speakDemo();
       });
       diff.appendChild(btn);
     });
@@ -1202,10 +1188,10 @@
 
     /* 聽示範 + 麥克風 */
     var actions = el("div","speak-actions");
-    var listenBtn = el("button","listen-btn","🔊 阿姨念給你聽");
+    var listenBtn = el("button","listen-btn","🔊 聽示範");
     listenBtn.type = "button";
     listenBtn.id = "speakListenBtn";
-    listenBtn.setAttribute("aria-label","聽阿姨念一次");
+    listenBtn.setAttribute("aria-label","聽示範");
     listenBtn.addEventListener("click", speakDemo);
     actions.appendChild(listenBtn);
     if(SpeechRecognitionCtor){
@@ -1227,9 +1213,9 @@
 
     if(!SpeechRecognitionCtor){
       var unsupported = el("div","speak-unsupported",
-        "哎呀，這個瀏覽器還聽不懂小公主的聲音，沒辦法陪你檢查發音 🙏 " +
-        "我們換平板上的 Chrome 或 Safari，打開遊戲的網址，就可以跟阿姨一起念了。" +
-        "現在也沒關係，先請家長聽你念，念對了就按下面的按鈕，阿姨一樣送你星星。");
+        "哎呀，這個瀏覽器沒辦法檢查發音 🙏 " +
+        "換平板上的 Chrome 或 Safari，打開遊戲的網址，就可以用麥克風念了。" +
+        "現在也沒關係，先請家長聽你念，念對了就按下面的按鈕，一樣可以得到星星。");
       box.appendChild(unsupported);
     }
 
@@ -1249,7 +1235,7 @@
 
     box.appendChild(el("p","speak-note",
       "第一次按麥克風時，瀏覽器會問可不可以聽你念，請家長幫忙按「允許」。" +
-      "阿姨需要網路才能聽清楚，聲音由瀏覽器處理，這一頁不會錄音，也不會把你的聲音留下來。"));
+      "語音辨識需要網路，聲音由瀏覽器處理，這一頁不會錄音，也不會把你的聲音留下來。"));
 
     updateSpeakButtons();
   }
@@ -1274,7 +1260,7 @@
     if(micBtn){
       micBtn.disabled = recognizing || answered;
       micBtn.classList.toggle("listening", recognizing);
-      micBtn.textContent = recognizing ? "👂 阿姨在聽喔，慢慢念"
+      micBtn.textContent = recognizing ? "👂 正在聽，慢慢念"
         : answered ? "⭐ 你念對了，好厲害！" : "🎤 準備好了，按我念念看";
     }
     var manualBtn = $("speakManualBtn");
@@ -1323,7 +1309,7 @@
     };
     recognizing = true;
     setFeedback("", "");
-    setHeard("阿姨在聽喔，慢慢念就好 👂", false);
+    setHeard("正在聽，慢慢念就好 👂", false);
     updateSpeakButtons();
     try{
       recognition.start();
@@ -1332,7 +1318,7 @@
       recognition = null;
       updateSpeakButtons();
       setHeard("", false);
-      setFeedback("阿姨剛剛沒聽清楚，沒關係。我們再按一次麥克風，慢慢念一次，好不好？🔊", "try");
+      setFeedback("剛剛沒聽清楚，沒關係。再按一次麥克風，慢慢念一次。🔊", "try");
       return;
     }
     /* 保險：辨識卡住太久就主動停止，畫面不會一直停在「正在聽」 */
@@ -1354,7 +1340,7 @@
     }
     if(!transcripts.length){
       setHeard("", false);
-      setFeedback("阿姨剛剛沒聽清楚，沒關係。我們再按一次麥克風，慢慢念一次，好不好？🔊", "try");
+      setFeedback("剛剛沒聽清楚，沒關係。再按一次麥克風，慢慢念一次。🔊", "try");
       return;
     }
     var best = null;
@@ -1371,12 +1357,10 @@
       completeSpeakCorrect(false);
     }else if(best.level === 1){
       questionMistakes += 1;
-      setFeedback("好接近了，你念得很好！我們再聽阿姨念一次，跟著念看看，好不好？💪", "try");
-      pendingAfterRecognition = speakDemo;
+      setFeedback("好接近了，你念得很好！可以按「聽示範」再聽一次，再跟著念。💪", "try");
     }else{
       questionMistakes += 1;
-      setFeedback("沒關係，慢慢來。我們先聽阿姨念一次，再跟著念，好不好？💪", "try");
-      pendingAfterRecognition = speakDemo;
+      setFeedback("沒關係，慢慢來。可以按「聽示範」聽一次，再跟著念。💪", "try");
     }
   }
 
@@ -1386,19 +1370,19 @@
     if(error === "not-allowed" || error === "service-not-allowed"){
       setHeard("", false);
       setFeedback("哎呀，麥克風好像被擋住了 🙏 請家長幫忙，到瀏覽器設定裡允許這個網站使用麥克風，我們再按一次。" +
-        "也可以先請家長聽你念，念對了按「👍 念對了」，阿姨一樣送你星星。", "try");
+        "也可以先請家長聽你念，念對了按「👍 念對了」，一樣可以得到星星。", "try");
       var wrap = $("speakManualWrap");
       if(wrap) wrap.classList.remove("hidden");
     }else if(error === "audio-capture"){
       setHeard("", false);
-      setFeedback("阿姨找不到麥克風 🎤 請家長幫忙看看平板的麥克風，我們再試一次，好不好？", "try");
+      setFeedback("找不到麥克風 🎤 請家長幫忙看看平板的麥克風，再試一次。", "try");
     }else if(error === "network"){
       setHeard("", false);
-      setFeedback("阿姨現在連不上網路，聽不清楚 🌐 請家長幫忙看看網路，我們再按一次麥克風，好不好？", "try");
+      setFeedback("現在連不上網路，沒辦法辨識 🌐 請家長幫忙看看網路，再按一次麥克風。", "try");
     }else{
       /* no-speech 和其他錯誤 */
       setHeard("", false);
-      setFeedback("阿姨剛剛沒聽清楚，沒關係。我們再按一次麥克風，慢慢念一次，好不好？🔊", "try");
+      setFeedback("剛剛沒聽清楚，沒關係。再按一次麥克風，慢慢念一次。🔊", "try");
     }
   }
 
@@ -1412,19 +1396,12 @@
     }
     markMastered(speakLetter.u);
     var c = cheer();
-    setFeedback("🎉 " + c.zh + " 你念對了，阿姨聽得好清楚！" +
-      (firstStar ? " 阿姨送你 1 顆星星 ⭐" : ""), "good");
+    setFeedback("🎉 " + c.zh + " 你念對了，念得很清楚！" +
+      (firstStar ? " 得到 1 顆星星 ⭐" : ""), "good");
     confetti();
     setSkip("", false);
     showNext("我們去下一題 ➜");
     updateSpeakButtons();
-    var cheerSpeak = function(){
-      speakParts([aunt(c.zh), c.en, speakDifficulty === "sentence"
-        ? {text:speakSentence(speakWordObj.word), rate:0.9}
-        : letterWordSentence(speakLetter, speakWordObj)]);
-    };
-    if(manual) cheerSpeak();
-    else pendingAfterRecognition = cheerSpeak;
   }
 
   /* ----- 比對：正規化、同音字、常見辨識變體、相似度 ----- */
@@ -1536,7 +1513,7 @@
     answered = false;
     memoryGameId += 1;
     hideNext();
-    setSkip("阿姨重新洗牌", true);
+    setSkip("重新洗牌", true);
     clearStage(true);
 
     var letters = isReview() ? shuffle(weekLetters()).slice(0, 6) : weekLetters().slice();
@@ -1556,7 +1533,7 @@
     };
 
     setPrompt("翻翻牌，找好朋友",
-      isReview() ? "阿姨藏了 6 個字母朋友，我們把字母和圖片配成一對，好不好？"
+      isReview() ? "這裡藏了 6 個字母，把字母和圖片配成一對吧。"
                  : "我們把這一週的字母和圖片，一對一對配起來，好不好？");
     var status = el("div","game-status");
     status.id = "memoryStatus";
@@ -1615,14 +1592,12 @@
         answered = true;
         awardStars(memory.totalPairs);
         var c = cheer();
-        setFeedback("🎉 " + c.zh + " 全部好朋友都找到了！阿姨送你 " + memory.totalPairs + " 顆星星 ⭐", "good");
-        speakParts([aunt(c.zh), c.en, "You matched them all!"]);
+        setFeedback("🎉 " + c.zh + " 全部都找到了！得到 " + memory.totalPairs + " 顆星星 ⭐", "good");
         confetti();
         setSkip("", false);
         showNext("我們再玩一次 ↻");
       }else{
         setFeedback("找到了！牠們是好朋友喔：" + l.u + l.lower + " — " + a.wordObj.emoji + " " + a.wordObj.word, "good");
-        speakParts([aunt("找到了，牠們是好朋友！"), letterWordSentence(l, a.wordObj)]);
       }
     }else{
       memory.lock = true;
@@ -1644,7 +1619,7 @@
     currentType = "order";
     answered = false;
     hideNext();
-    setSkip("阿姨重新打散", true);
+    setSkip("重新打散", true);
     clearStage(true);
 
     var sequence;
@@ -1708,19 +1683,16 @@
         answered = true;
         awardStars(orderGame.sequence.length);
         var c = cheer();
-        setFeedback("🎉 " + c.zh + " 你看，大家都牽好手了！阿姨送你 " + orderGame.sequence.length + " 顆星星 ⭐", "good");
-        speakParts([aunt(c.zh), u + ".", c.en, "You put the letters in order!"]);
+        setFeedback("🎉 " + c.zh + " 你看，全部排好了！得到 " + orderGame.sequence.length + " 顆星星 ⭐", "good");
         confetti();
         setSkip("", false);
         showNext("我們再玩一次 ↻");
       }else{
         setFeedback(u + " 排好了，你真細心。下一個朋友是誰呢？", "good");
-        speakParts([aunt("排好了，你真細心。"), letterWordSentence(l)]);
       }
     }else{
       btn.classList.add("shake");
       setFeedback("沒關係，慢慢來。我們先找 " + expected + expected.toLowerCase() + "，好不好？💪", "try");
-      speakParts([aunt("沒關係，慢慢來。我們先找下一個朋友，好不好？")]);
       setTimeout(function(){ btn.classList.remove("shake"); }, 500);
     }
   }
@@ -1737,59 +1709,57 @@
       $("challengeProgressFill").style.width = (challenge.index / 10 * 100) + "%";
     }
   }
-  function startChallenge(autoSpeak){
+  function startChallenge(){
     challenge = {index:1, score:0, starsEarned:0};
     challengeComplete = false;
-    nextChallengeQuestion(autoSpeak);
+    nextChallengeQuestion();
   }
-  function nextChallengeQuestion(autoSpeak){
+  function nextChallengeQuestion(){
     updateChallengeProgress(false);
     var type = randomItem(["listen","match","picture"]);
-    newLetterQuestion(type, learnedPool(), autoSpeak, true);
+    newLetterQuestion(type, learnedPool(), true);
   }
   function finishChallenge(){
     challengeComplete = true;
     answered = true;
     updateChallengeProgress(true);
     clearStage(false);
-    setPrompt("小公主，我們走完了！", "這是" + WEEKS[weekIndex].label + "，我們一起走過的 10 小步");
+    setPrompt("完成了！", "這是" + WEEKS[weekIndex].label + "的 10 題小挑戰");
     $("bigDisplay").appendChild(el("div","big-trophy","🏆"));
-    setFeedback("🏆 你第一次就答對 " + challenge.score + " 題，阿姨送你 " + challenge.starsEarned + " 顆星星。慢慢來，你真的很棒！", "good");
-    speakParts([aunt("小公主，我們走完了！阿姨好開心。"), "Great job!", "You finished the challenge!",
-      "You got " + challenge.score + " out of 10!"]);
+    setFeedback("🏆 你第一次就答對 " + challenge.score + " 題，得到 " + challenge.starsEarned + " 顆星星。慢慢來，你真的很棒！", "good");
     confetti();
     setSkip("", false);
     showNext("我們再走一次 ↻");
   }
 
   /* ---------- mode dispatch ---------- */
-  function startCurrent(autoSpeak){
+  function startCurrent(){
     stopRecognition(); /* 換玩法／週次／題目時，先關掉麥克風 */
     challengeComplete = false;
     if(mode !== "challenge") $("challengeProgress").classList.add("hidden");
     if(mode === "memory") startMemory();
     else if(mode === "order") startOrder();
-    else if(mode === "theme") newThemeQuestion(autoSpeak);
-    else if(mode === "speak") startSpeak(autoSpeak);
-    else if(mode === "challenge") startChallenge(autoSpeak);
-    else newLetterQuestion(mode, weekLetters(), autoSpeak, false);
+    else if(mode === "theme") newThemeQuestion();
+    else if(mode === "speak") startSpeak();
+    else if(mode === "challenge") startChallenge();
+    else newLetterQuestion(mode, weekLetters(), false);
   }
 
   $("nextBtn").addEventListener("click", function(){
     if(mode === "challenge"){
-      if(challengeComplete) startChallenge(true);
+      if(challengeComplete) startChallenge();
       else if(challenge.index >= 10) finishChallenge();
-      else { challenge.index += 1; nextChallengeQuestion(true); }
+      else { challenge.index += 1; nextChallengeQuestion(); }
     }else{
-      startCurrent(true);
+      startCurrent();
     }
   });
   $("skipBtn").addEventListener("click", function(){
     if(mode === "challenge" && challenge && !challengeComplete){
       if(challenge.index >= 10) finishChallenge();
-      else { challenge.index += 1; nextChallengeQuestion(true); }
+      else { challenge.index += 1; nextChallengeQuestion(); }
     }else{
-      startCurrent(true);
+      startCurrent();
     }
   });
 
@@ -1804,12 +1774,12 @@
       btn.removeAttribute("aria-disabled");
       btn.setAttribute("aria-label", btn.getAttribute("data-subject"));
       var small = btn.querySelector("small");
-      if(small) small.textContent = "跟阿姨去玩 ➜";
+      if(small) small.textContent = "去玩 ➜";
     }
     btn.addEventListener("click", function(){
       var note = $("subjectNote");
       if(btn.classList.contains("is-current")){
-        note.textContent = "🔤 小公主，我們現在就在英文大冒險裡，繼續找字母朋友吧！";
+        note.textContent = "🔤 我們現在就在英文大冒險裡，繼續找字母吧！";
         note.classList.add("show");
         return;
       }
@@ -1832,13 +1802,6 @@
     this.textContent = soundOn ? "🔊" : "🔇";
     this.setAttribute("aria-pressed", soundOn ? "true" : "false");
     if(!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    if(soundOn && !answered){
-      if(mode === "speak" && speakLetter && !recognizing) speakDemo();
-      else if(mode === "theme" && themeTarget) speakWord(themeTarget.word);
-      else if(currentType === "listen" && target) speakListenPrompt(target);
-      else if(currentType === "word" && targetWord) speakWord(targetWord.word);
-      else if((currentType === "match" || currentType === "picture") && target) speakLetterHint(target, currentType);
-    }
   });
 
   var resetArmed = false, resetTimer = null;
@@ -1871,7 +1834,7 @@
   renderWeeks();
   renderAlphabet();
   renderProgress();
-  startCurrent(false); /* first sound waits for a tap, so browsers allow speech */
+  startCurrent(); /* 開場不說話：只有按下喇叭／唸給我聽／聽示範才朗讀 */
 })();
 </script>
 </body>
